@@ -1,6 +1,6 @@
 // オフライン用の Service Worker。
 // 教材やコードを変えたら CACHE_VERSION を上げる（古いキャッシュは activate で消える）。
-const CACHE_VERSION = "v2";
+const CACHE_VERSION = "v3";
 const CACHE_NAME = `it-english-${CACHE_VERSION}`;
 const ASSETS = [
   "./",

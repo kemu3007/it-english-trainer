@@ -4,18 +4,17 @@
   const { PHRASES, SCENARIOS } = window.ITEN_DATA;
   const quiz = window.ITEN_QUIZ;
   const STORAGE_KEY = "it-english-progress-v1";
-  const HAS_TTS = "speechSynthesis" in window;
 
   const MODE_LABEL = {
     mixed: "おまかせ（全形式）",
     scenario: "場面対応",
     fill: "穴埋め",
     reorder: "並び替え",
-    listen: "聞き取り",
+    drill: "ドリル（瞬間英作文）",
     translate: "日本語→英語"
   };
   const TYPE_LABEL = {
-    scenario: "場面対応", fill: "穴埋め", reorder: "並び替え", listen: "聞き取り", translate: "日本語→英語"
+    scenario: "場面対応", fill: "穴埋め", reorder: "並び替え", drill: "ドリル", translate: "日本語→英語"
   };
   const CATEGORIES = [...new Set([...PHRASES, ...SCENARIOS].map((p) => p.category))];
 
@@ -26,7 +25,7 @@
   let session = null; // { questions, index, results }
   let keyHandler = null; // 問題ごとのキーボード操作
 
-  // ---------- 保存・音声 ----------
+  // ---------- 保存 ----------
   function loadProgress() {
     try {
       return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
@@ -49,30 +48,6 @@
     else stat.ng += 1;
     progress[id] = stat;
     saveProgress();
-  }
-
-  let voice = null;
-  function pickVoice() {
-    if (!HAS_TTS) return;
-    const voices = window.speechSynthesis.getVoices();
-    voice = voices.find((v) => v.lang === "en-US" && /Samantha|Google US English|Aria|Jenny/.test(v.name))
-      || voices.find((v) => v.lang === "en-US")
-      || voices.find((v) => v.lang && v.lang.startsWith("en"))
-      || null;
-  }
-  if (HAS_TTS) {
-    pickVoice();
-    window.speechSynthesis.addEventListener("voiceschanged", pickVoice);
-  }
-
-  function speak(text, rate) {
-    if (!HAS_TTS) return;
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "en-US";
-    if (voice) u.voice = voice;
-    u.rate = rate || 0.95;
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(u);
   }
 
   // ---------- DOM 補助（テキストは textContent で入れる） ----------
@@ -117,13 +92,6 @@
     else renderSetup();
   }));
 
-  function speakButton(text, label) {
-    return h("button", {
-      class: "btn secondary small", type: "button", text: label || "音声", disabled: !HAS_TTS || undefined,
-      onclick: () => speak(text)
-    });
-  }
-
   function field(label, control) {
     return h("label", { class: "field" }, [label, control]);
   }
@@ -165,7 +133,7 @@
     const weakCount = ALL_ITEMS.filter((p) => quiz.isWeak(progress[p.id])).length;
     if (weakCount === 0) settings.onlyWeak = false;
 
-    const modes = Object.entries(MODE_LABEL).filter(([m]) => HAS_TTS || m !== "listen");
+    const modes = Object.entries(MODE_LABEL);
     const weakCheck = h("input", {
       type: "checkbox",
       checked: settings.onlyWeak || undefined,
@@ -190,8 +158,7 @@
         h("dt", { text: "場面対応" }), h("dd", { text: "状況と相手の発言から、最も適切な返答を選ぶ。丁寧さや伝え方の良し悪しを全選択肢の解説で確認する。" }),
         h("dt", { text: "穴埋め" }), h("dd", { text: "場面に合う語句を選ぶ。前置詞・時制・似た句動詞の違いを確認する。" }),
         h("dt", { text: "並び替え" }), h("dd", { text: "単語を正しい順に並べ、文の骨格を覚える。" }),
-        HAS_TTS ? h("dt", { text: "聞き取り" }) : null,
-        HAS_TTS ? h("dd", { text: "音声を聞いて英文を書き取る。聞き落とした単語を表示する。" }) : null,
+        h("dt", { text: "ドリル" }), h("dd", { text: "日本語を見てすぐに英語で言い、答えを見て自己採点する（瞬間英作文）。言えなかった文は同じ練習の中で3問後にもう一度出る。" }),
         h("dt", { text: "日本語→英語" }), h("dd", { text: "自分で英文を書き、キーフレーズを使えたかを確認してから自己採点する。" })
       ]),
       h("p", { class: "note", text: "キーボード: 1〜4 で選択、Enter で確認・次へ。英文入力中は Ctrl（⌘）+ Enter。" })
@@ -217,10 +184,7 @@
             const st = progress[p.id];
             const mark = !st ? "" : quiz.isWeak(st) ? "苦手" : st.ok > 0 ? "正解済み" : "";
             return h("li", {}, [
-              h("div", { class: "phrase-head" }, [
-                h("span", { class: "model", text: p.en }),
-                speakButton(p.en)
-              ]),
+              h("div", { class: "model", text: p.en }),
               h("div", { text: p.ja }),
               h("div", { class: "note", text: p.note }),
               mark ? h("span", { class: `badge ${mark === "苦手" ? "weak" : "done"}`, text: mark }) : null
@@ -240,13 +204,9 @@
   // ---------- 出題 ----------
   function startSession() {
     const { items, scenarios } = filteredItems();
-    let questions = quiz.buildSession({
+    const questions = quiz.buildSession({
       items, scenarios, mode: settings.mode, count: settings.count, progress, onlyWeak: settings.onlyWeak
     });
-    if (!HAS_TTS) {
-      // 音声が使えない環境では、聞き取りを穴埋めに置き換える。
-      questions = questions.map((q) => (q.type === "listen" ? quiz.makeFill(PHRASES.find((p) => p.id === q.id), Math.random) : q));
-    }
     if (questions.length === 0) {
       renderSetup("該当する問題がありません。分野や「苦手な問題だけ」の条件を変えてください。");
       return;
@@ -256,6 +216,8 @@
   }
 
   function finishQuestion(question, ok) {
+    // ドリルの再出題は練習用。記録と結果は初回の答えだけで付ける。
+    if (question.attempt > 1) return;
     recordResult(question.id, ok);
     session.results.push({ id: question.id, type: question.type, ok, question });
   }
@@ -281,10 +243,11 @@
 
   function renderQuestion() {
     const q = session.questions[session.index];
-    const view = { scenario: scenarioView, fill: fillView, reorder: reorderView, listen: listenView, translate: translateView }[q.type];
+    const view = { scenario: scenarioView, fill: fillView, reorder: reorderView, drill: drillView, translate: translateView }[q.type];
     const card = h("section", { class: "card" }, [
       progressBar(),
       h("span", { class: "tag", text: TYPE_LABEL[q.type] }),
+      q.attempt > 1 ? h("span", { class: "tag retry", text: `再出題（${q.attempt}回目）` }) : null,
       view(q)
     ]);
     render(card, h("div", { class: "actions" }, [
@@ -332,8 +295,7 @@
         h("ul", { class: "why-list" }, q.choices.map((c, j) => h("li", { class: c.best ? "best" : j === i ? "picked" : "" }, [
           h("div", { class: "why-en" }, [c.best ? "◎ " : j === i ? "✕ " : "・", c.en]),
           h("div", { class: "note", text: c.why })
-        ]))),
-        h("div", { class: "actions" }, [speakButton(q.answer, "最適な返答を聞く")])
+        ])))
       ]));
       nextButton(next);
     }));
@@ -342,8 +304,7 @@
       h("p", { class: "ja", text: q.ja }),
       q.message ? h("div", { class: "bubble" }, [
         h("span", { class: "bubble-from", text: "相手" }),
-        h("span", { text: q.message }),
-        speakButton(q.message)
+        h("span", { text: q.message })
       ]) : null,
       h("p", { class: "note", text: "最も適切な返答を選んでください。" }),
       h("div", { class: "choices one-col" }, buttons),
@@ -370,8 +331,7 @@
       finishQuestion(q, ok);
       feedback.append(h("div", { class: `feedback ${ok ? "ok" : "ng"}` }, [
         resultLine(ok, q.en),
-        h("p", { class: "note", text: "ポイント: " + q.note }),
-        h("div", { class: "actions" }, [speakButton(q.en)])
+        h("p", { class: "note", text: "ポイント: " + q.note })
       ]));
       nextButton(next);
     }));
@@ -429,8 +389,7 @@
       [...tokenBtns, checkBtn, undoBtn, resetBtn].forEach((b) => { b.disabled = true; });
       feedback.append(h("div", { class: `feedback ${ok ? "ok" : "ng"}` }, [
         resultLine(ok, q.en),
-        h("p", { class: "note", text: "ポイント: " + q.note }),
-        h("div", { class: "actions" }, [speakButton(q.en)])
+        h("p", { class: "note", text: "ポイント: " + q.note })
       ]));
       nextButton(next);
     }
@@ -463,52 +422,66 @@
     ]);
   }
 
-  // 聞き取り
-  function listenView(q) {
-    const input = h("textarea", { placeholder: "聞こえた英文を入力", "aria-label": "書き取り", autocapitalize: "off", spellcheck: "false" });
-    const checkBtn = h("button", { class: "btn", type: "button", text: "確認" });
-    const jaHint = h("p", { class: "ja hidden", text: q.ja });
-    const feedback = h("div", {});
+  // ドリル（瞬間英作文）
+  // 日本語を見て、すぐに英語で言う。答えを見て「言えた／言えなかった」を付ける。
+  // 言えなかった文は quiz.requeueDrill で3問後に再出題する（最大3回）。
+  function drillView(q) {
+    const answer = h("div", { class: "drill-answer hidden" });
+    const hint = h("p", { class: "drill-hint hidden", text: quiz.initialsHint(q.en) });
+    const revealBtn = h("button", { class: "btn", type: "button", text: "答えを見る" });
+    const hintBtn = h("button", { class: "btn secondary", type: "button", text: "ヒント（頭文字）" });
+    const judge = h("div", { class: "actions" });
     const next = h("div", { class: "actions" });
 
-    function check() {
-      if (checkBtn.disabled) return;
-      checkBtn.disabled = true;
-      input.disabled = true;
-      const r = quiz.checkListen(q, input.value);
-      finishQuestion(q, r.exact);
-      feedback.append(h("div", { class: `feedback ${r.exact ? "ok" : "ng"}` }, [
-        resultLine(r.exact, q.en),
-        r.exact ? null : h("p", { class: "diff" }, [
-          "聞き取れた単語: ",
-          ...r.expected.map((w) => h("span", { class: w.ok ? "w-ok" : "w-miss", text: w.word })),
-          ` （${r.matched} / ${r.total}）`
-        ]),
-        r.extra.length ? h("p", { class: "note", text: "余分な単語: " + r.extra.join(" ") }) : null,
-        h("p", { text: q.ja }),
-        h("p", { class: "note", text: "ポイント: " + q.note })
-      ]));
+    // キーフレーズを太字にして英文を表示する
+    const [before, after] = q.en.split(q.key);
+    answer.append(
+      h("p", { class: "model drill-en" }, [before, h("strong", { class: "key", text: q.key }), after]),
+      h("p", { class: "note", text: "ポイント: " + q.note })
+    );
+
+    hintBtn.addEventListener("click", () => { hint.classList.remove("hidden"); hintBtn.disabled = true; });
+
+    function reveal() {
+      if (revealBtn.disabled) return;
+      revealBtn.disabled = true;
+      hintBtn.disabled = true;
+      answer.classList.remove("hidden");
+      const ok = h("button", { class: "btn", type: "button" }, [h("span", { class: "num", text: "1" }), "言えた"]);
+      const ng = h("button", { class: "btn secondary", type: "button" }, [h("span", { class: "num", text: "2" }), "言えなかった"]);
+      ok.addEventListener("click", () => judged(true));
+      ng.addEventListener("click", () => judged(false));
+      judge.append(ok, ng);
+      ok.focus({ preventScroll: true });
+      setKeys((e) => {
+        if (e.key === "1") { e.preventDefault(); judged(true); }
+        if (e.key === "2") { e.preventDefault(); judged(false); }
+      });
+    }
+
+    function judged(ok) {
+      if (!judge.childElementCount) return;
+      judge.replaceChildren();
+      finishQuestion(q, ok);
+      if (!ok && quiz.requeueDrill(session.questions, session.index)) {
+        judge.append(h("p", { class: "note", text: "少し後にもう一度出題します。" }));
+      }
       nextButton(next);
     }
 
-    checkBtn.addEventListener("click", check);
-    // 書き取りは1文なので、Enter だけで確認する（Shift+Enter は改行）。
-    input.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); e.stopPropagation(); check(); }
+    revealBtn.addEventListener("click", reveal);
+    setKeys((e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); reveal(); }
+      if (e.key === "h" || e.key === "H") { e.preventDefault(); hintBtn.click(); }
     });
-    setKeys((e) => { if (e.key === "Enter") { e.preventDefault(); check(); } });
-    setTimeout(() => { speak(q.en); input.focus({ preventScroll: true }); }, 50);
 
     return h("div", {}, [
-      h("div", { class: "actions" }, [
-        h("button", { class: "btn secondary", type: "button", text: "もう一度聞く", onclick: () => speak(q.en) }),
-        h("button", { class: "btn secondary", type: "button", text: "ゆっくり聞く", onclick: () => speak(q.en, 0.7) }),
-        h("button", { class: "btn secondary", type: "button", text: "日本語訳を見る", onclick: (e) => { jaHint.classList.remove("hidden"); e.target.disabled = true; } })
-      ]),
-      jaHint,
-      input,
-      h("div", { class: "actions" }, [checkBtn]),
-      feedback,
+      h("p", { class: "prompt drill-ja", text: q.ja }),
+      h("p", { class: "note", text: "英語で声に出して言ってから、答えを見てください。" }),
+      hint,
+      h("div", { class: "actions" }, [revealBtn, hintBtn]),
+      answer,
+      judge,
       next
     ]);
   }
@@ -539,8 +512,7 @@
         h("p", { class: used ? "ok-text" : "ng-text", text: used ? `キーフレーズ「${q.key}」を使えています。` : `キーフレーズ「${q.key}」が入っていません。` }),
         r && r.exact ? h("p", { class: "ok-text", text: "模範解答と同じ英文です。" }) : null,
         h("p", { class: "note", text: "ポイント: " + q.note }),
-        h("p", { class: "note", text: "模範解答と違っても、同じ意味で自然なら「できた」にしてかまいません。" }),
-        h("div", { class: "actions" }, [speakButton(q.answer)])
+        h("p", { class: "note", text: "模範解答と違っても、同じ意味で自然なら「できた」にしてかまいません。" })
       ]));
       const ok = h("button", { class: "btn", type: "button", text: "できた" });
       const ng = h("button", { class: "btn secondary", type: "button", text: "できなかった" });
@@ -597,7 +569,7 @@
     const missList = misses.length
       ? h("ul", { class: "miss-list" }, misses.map((r) => h("li", {}, [
           h("div", { text: r.question.ja }),
-          h("div", { class: "phrase-head" }, [h("span", { class: "model", text: r.question.en }), speakButton(r.question.en)]),
+          h("div", { class: "model", text: r.question.en }),
           h("div", { class: "note", text: r.question.note })
         ])))
       : h("p", { text: "ミスはありませんでした。" });

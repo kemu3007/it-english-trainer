@@ -80,16 +80,57 @@ test("正規化: 大文字小文字・句読点・余分な空白・アポスト
   assert.deepEqual(quiz.words("   "), []);
 });
 
-test("聞き取り: 完全一致なら exact、表記ゆれは許容する（正常系）", () => {
-  // 試験の目的: 句読点や大文字の違いだけで誤答にならないこと
-  const q = quiz.makeListen(PHRASES[0]);
-  const r = quiz.checkListen(q, PHRASES[0].en.toUpperCase().replace(".", ""));
+test("単語比較: 完全一致なら exact、表記ゆれは許容する（正常系）", () => {
+  // 試験の目的: 英作文で模範解答と同じ文を書いたとき、句読点や大文字の違いだけで不一致にならないこと
+  const r = quiz.wordDiff(PHRASES[0].en, PHRASES[0].en.toUpperCase().replace(".", ""));
   assert.equal(r.exact, true);
   assert.equal(r.matched, r.total);
 });
 
-test("聞き取り: 抜けた単語は missing、余分な単語は extra として返す（異常系）", () => {
-  // 試験の目的: どの単語を聞き落としたか・余計に書いたかを利用者に示せること
+test("ドリル: 日本語・英文・キーフレーズを持ち、初回は attempt=1", () => {
+  // 試験の目的: ドリル問題が答え表示に必要な情報を持ち、初回の記録対象になること
+  const q = quiz.makeDrill(PHRASES[0]);
+  assert.equal(q.type, "drill");
+  assert.equal(q.ja, PHRASES[0].ja);
+  assert.equal(q.en, PHRASES[0].en);
+  assert.equal(q.key, PHRASES[0].key);
+  assert.equal(q.attempt, 1);
+  for (const p of PHRASES) assert.equal(p.en.split(p.key).length, 2, `key split for highlight: ${p.id}`);
+});
+
+test("ドリル: 頭文字ヒントは各単語の1文字目だけを残し、記号は保つ", () => {
+  // 試験の目的: ヒントで答えがそのまま見えず、語数と頭文字だけが分かること
+  assert.equal(quiz.initialsHint("Let's go over the agenda first."), "L_ g_ o_ t_ a_ f_.");
+  assert.equal(quiz.initialsHint("Heads-up: the build is broken on main."), "H_: t_ b_ i_ b_ o_ m_.");
+  assert.equal(quiz.initialsHint("'real-time'?"), "'r_'?");
+});
+
+test("ドリル: 言えなかった問題は3問後に attempt+1 で再出題される（正常系）", () => {
+  // 試験の目的: 再出題の位置と回数の記録が正しく、元の問題は変わらないこと
+  const qs = PHRASES.slice(0, 6).map((p) => quiz.makeDrill(p));
+  assert.equal(quiz.requeueDrill(qs, 0), true);
+  assert.equal(qs.length, 7);
+  assert.equal(qs[4].id, PHRASES[0].id);
+  assert.equal(qs[4].attempt, 2);
+  assert.equal(qs[0].attempt, 1);
+});
+
+test("ドリル: 終盤では末尾に追加し、3回目以降・ドリル以外は再出題しない（境界値・異常系）", () => {
+  // 試験の目的: 残り問題が少なくても再出題が失われず、無限に繰り返さないこと
+  const qs = [quiz.makeDrill(PHRASES[0]), quiz.makeDrill(PHRASES[1])];
+  assert.equal(quiz.requeueDrill(qs, 1), true);
+  assert.equal(qs.length, 3);
+  assert.equal(qs[2].id, PHRASES[1].id);
+  qs[2].attempt = 3;
+  assert.equal(quiz.requeueDrill(qs, 2), false);
+  assert.equal(qs.length, 3);
+  const fill = [quiz.makeFill(PHRASES[0], Math.random)];
+  assert.equal(quiz.requeueDrill(fill, 0), false);
+  assert.equal(quiz.requeueDrill(fill, 5), false);
+});
+
+test("単語比較: 抜けた単語は missing、余分な単語は extra として返す（異常系）", () => {
+  // 試験の目的: 模範解答との違いを単語単位で取り出せること
   const r = quiz.wordDiff("I fixed a bug", "I fixed the bug today");
   assert.deepEqual(r.expected, [
     { word: "i", ok: true }, { word: "fixed", ok: true }, { word: "a", ok: false }, { word: "bug", ok: true }
@@ -98,7 +139,7 @@ test("聞き取り: 抜けた単語は missing、余分な単語は extra とし
   assert.equal(r.exact, false);
 });
 
-test("聞き取り: 空入力は全単語 missing で一致数0（境界値）", () => {
+test("単語比較: 空入力は全単語 missing で一致数0（境界値）", () => {
   // 試験の目的: 未入力のまま確認しても例外にならず、誤答として扱えること
   const r = quiz.wordDiff("Ship it", "");
   assert.equal(r.matched, 0);
@@ -129,7 +170,7 @@ test("場面対応: 最適解を選ぶと正解、それ以外は不正解。最
 test("出題セッション: 表現のみの mixed では4形式を順番に使う", () => {
   // 試験の目的: 形式の割り当てが偏らないこと
   const qs = quiz.buildSession({ items: PHRASES, mode: "mixed", count: 8, rnd: seeded(5) });
-  assert.deepEqual(qs.map((q) => q.type), ["fill", "reorder", "listen", "translate", "fill", "reorder", "listen", "translate"]);
+  assert.deepEqual(qs.map((q) => q.type), ["fill", "reorder", "drill", "translate", "fill", "reorder", "drill", "translate"]);
 });
 
 test("出題セッション: mixed で場面を渡すと場面対応も含まれ、scenario 指定では場面だけになる", () => {

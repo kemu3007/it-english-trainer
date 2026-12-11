@@ -271,3 +271,15 @@ body { padding-bottom: env(safe-area-inset-bottom); }
   .stat strong { font-size: 1.1rem; }
   .prompt { font-size: 1.1rem; }
 }
+
+/* ドリル（瞬間英作文） */
+.tag.retry { background: #fff1d6; color: #92400e; margin-left: 6px; }
+.drill-ja { font-size: 1.35rem; font-weight: 600; }
+.drill-hint { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.03em; color: var(--muted); }
+.drill-answer { margin-top: 12px; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--line); }
+.drill-en { font-size: 1.2rem; }
+.drill-en .key { color: var(--accent); }
+.btn .num { margin-right: 6px; background: rgba(255, 255, 255, 0.25); color: inherit; }
+@media (prefers-color-scheme: dark) {
+  .tag.retry { background: #422006; color: #fde68a; }
+}

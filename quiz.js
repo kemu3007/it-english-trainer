@@ -1,7 +1,7 @@
 // 出題と採点のロジック（DOM に依存しない）。
 (function (root) {
   // 表現（PHRASES）から作る形式。場面対応は SCENARIOS から作る。
-  const PHRASE_TYPES = ["fill", "reorder", "listen", "translate"];
+  const PHRASE_TYPES = ["fill", "reorder", "drill", "translate"];
   const ALL_TYPES = ["scenario", ...PHRASE_TYPES];
 
   function shuffle(arr, rnd) {
@@ -76,9 +76,25 @@
     return Object.assign(base(item, "reorder"), { tokens: shuffle(item.en.split(" "), rnd) });
   }
 
-  // 聞き取り: 音声を聞いて英文を書き取る。単語単位で自動採点する。
-  function makeListen(item) {
-    return base(item, "listen");
+  // ドリル（瞬間英作文）: 日本語を見てすぐ英語を言い、答えを見て自己採点する。
+  // 言えなかった文は同じ練習の中で後ろに再出題する。
+  function makeDrill(item) {
+    return Object.assign(base(item, "drill"), { key: item.key, attempt: 1 });
+  }
+
+  // 各単語の頭文字だけを残したヒント（例: "Let's go over the agenda first." -> "L_ g_ o_ t_ a_ f_."）
+  function initialsHint(en) {
+    return en.split(" ").map((w) => w.replace(/^([^A-Za-z0-9]*[A-Za-z0-9])(?:[A-Za-z0-9]|['’-](?=[A-Za-z0-9]))*/, "$1_")).join(" ");
+  }
+
+  // 言えなかったドリルを gap 問後に差し込む。attempt が maxAttempts に達したら差し込まない。
+  // 戻り値: 差し込んだら true
+  function requeueDrill(questions, index, gap = 3, maxAttempts = 3) {
+    const q = questions[index];
+    if (!q || q.type !== "drill" || q.attempt >= maxAttempts) return false;
+    const pos = Math.min(index + 1 + gap, questions.length);
+    questions.splice(pos, 0, Object.assign({}, q, { attempt: q.attempt + 1 }));
+    return true;
   }
 
   // 日本語→英語: 自分で書き、キーフレーズを使えたかを自動確認してから自己採点する。
@@ -106,7 +122,7 @@
   function makeQuestion(item, type, rnd) {
     if (type === "fill") return makeFill(item, rnd);
     if (type === "reorder") return makeReorder(item, rnd);
-    if (type === "listen") return makeListen(item);
+    if (type === "drill") return makeDrill(item);
     if (type === "scenario") return makeScenario(item, rnd);
     return makeTranslate(item);
   }
@@ -117,10 +133,6 @@
 
   function checkReorder(question, picked) {
     return normalize(picked.join(" ")) === normalize(question.answer);
-  }
-
-  function checkListen(question, input) {
-    return wordDiff(question.answer, input);
   }
 
   function checkScenario(question, choiceEn) {
@@ -137,7 +149,7 @@
     return Boolean(stat) && stat.ng > stat.ok;
   }
 
-  // mode: "mixed" | "scenario" | "fill" | "reorder" | "listen" | "translate"
+  // mode: "mixed" | "scenario" | "fill" | "reorder" | "drill" | "translate"
   // mixed は表現と場面を混ぜ、表現には4形式を順番に割り当てる。
   // 苦手（誤答が正答より多い）を先頭に寄せ、残りはランダムに並べる。
   function buildSession({ items, scenarios = [], mode = "mixed", count = 10, progress = {}, onlyWeak = false, rnd = Math.random }) {
@@ -161,8 +173,8 @@
 
   const api = {
     PHRASE_TYPES, ALL_TYPES, shuffle, normalize, words, wordDiff,
-    makeFill, makeReorder, makeListen, makeTranslate, makeScenario, makeQuestion,
-    checkFill, checkReorder, checkListen, checkScenario, usesKeyPhrase, isWeak, buildSession
+    makeFill, makeReorder, makeDrill, initialsHint, requeueDrill, makeTranslate, makeScenario, makeQuestion,
+    checkFill, checkReorder, checkScenario, usesKeyPhrase, isWeak, buildSession
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.ITEN_QUIZ = api;
