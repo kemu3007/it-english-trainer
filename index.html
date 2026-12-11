@@ -2,19 +2,32 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>IT英語 定型表現トレーナー</title>
-  <meta name="description" content="IT業界の朝会・レビュー・障害対応・会議・メール・顧客対応で使う英語の定型表現を練習するアプリ。">
+  <meta name="description" content="IT業界の朝会・レビュー・障害対応・会議・Slack・設計議論・顧客対応で使う英語の定型表現を、場面対応・聞き取り・英作文などで練習するアプリ。">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="IT英語">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="site-header">
-    <h1>IT英語 定型表現トレーナー</h1>
-    <p class="lead">朝会・レビュー・障害対応・会議・メール・顧客対応の定型表現を、実際の場面を想定して練習します。</p>
+    <div class="title-row">
+      <h1>IT英語 定型表現トレーナー</h1>
+      <button id="install-btn" class="btn small" type="button" hidden>アプリとして追加</button>
+    </div>
+    <nav class="tabs" aria-label="画面">
+      <button type="button" data-tab="practice" aria-current="page">練習</button>
+      <button type="button" data-tab="phrases" aria-current="false">フレーズ集</button>
+    </nav>
   </header>
   <main id="app" aria-live="polite"></main>
   <footer class="site-footer">
-    <p>学習記録はこのブラウザ内（localStorage）だけに保存されます。</p>
+    <p>学習記録はこのブラウザ内（localStorage）だけに保存されます。一度開けばオフラインでも使えます。</p>
   </footer>
   <script src="data.js"></script>
   <script src="quiz.js"></script>

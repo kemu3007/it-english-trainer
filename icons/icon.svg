@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#2563eb"/>
+  <!-- 吹き出し（会話） -->
+  <path d="M112 136h288a32 32 0 0 1 32 32v152a32 32 0 0 1-32 32H232l-72 56v-56h-48a32 32 0 0 1-32-32V168a32 32 0 0 1 32-32z" fill="#ffffff"/>
+  <!-- コード記号 </> -->
+  <g fill="none" stroke="#2563eb" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M196 196l-48 48 48 48"/>
+    <path d="M316 196l48 48-48 48"/>
+    <path d="M276 180l-40 128"/>
+  </g>
+</svg>
