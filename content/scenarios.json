@@ -1,0 +1,929 @@
+[
+ {
+  "id": "sc-01",
+  "category": "朝会・スクラム",
+  "level": 1,
+  "situation": "朝会で、昨日やったことを話します。ログインフォームを完成させ、テストを書き始めました。",
+  "message": "What did you work on yesterday?",
+  "choices": [
+   {
+    "en": "Yesterday I have finished the login form and I am writing tests for it now.",
+    "why": "yesterday のように過去の時点がはっきりしているときは現在完了（have finished）ではなく過去形を使います。"
+   },
+   {
+    "en": "Yesterday I finished the login form and started writing tests for it.",
+    "best": true,
+    "why": "昨日のことは過去形（finished / started）で言います。やったことが具体的で簡潔です。"
+   },
+   {
+    "en": "Nothing special. Same as always, so you can skip me and move on to the next person.",
+    "why": "報告を飛ばさせようとする言い方で、チームに状況が伝わりません。具体的な作業内容を一言でも言いましょう。"
+   },
+   {
+    "en": "I did some work on yesterday and it was good, so there is no problem for me.",
+    "why": "on yesterday は不自然で、work の中身も分かりません。何を終えたかを具体的に述べます。"
+   }
+  ]
+ },
+ {
+  "id": "sc-02",
+  "category": "朝会・スクラム",
+  "level": 2,
+  "situation": "朝会で進捗を聞かれました。予想外の依存関係のせいで遅れています。",
+  "message": "Can you give us a quick status update?",
+  "choices": [
+   {
+    "en": "I'm a bit behind on the API work because of an unexpected dependency issue. I expect to finish by Thursday.",
+    "best": true,
+    "why": "遅れの事実、理由、新しい見込みを簡潔に伝えています。"
+   },
+   {
+    "en": "Everything is going fine on my side, so I have nothing to report today.",
+    "why": "遅れを隠すと、チームが早めに対策を取れません。"
+   },
+   {
+    "en": "I'm so sorry, I'm really sorry about this. I'll try my best to catch up as soon as possible, so please don't worry about it too much.",
+    "why": "謝罪と意気込みだけで、何が原因でいつ終わるのかが伝わりません。"
+   },
+   {
+    "en": "I am delay on the API work because dependency is unexpected, so Thursday maybe finish.",
+    "why": "delay は名詞・動詞なので I am delay は誤りです。I'm behind schedule. などと言います。文の組み立ても不自然です。"
+   }
+  ]
+ },
+ {
+  "id": "sc-03",
+  "category": "朝会・スクラム",
+  "level": 3,
+  "situation": "朝会でブロッカーを聞かれました。別チーム（Billing）の決済 API 仕様が未確定で、作業が止まっています。スクラムマスターに助けを求めます。",
+  "message": "Any blockers?",
+  "choices": [
+   {
+    "en": "Yes. The Billing team still hasn't finalized the payment API spec, so my task is already late. That's their problem, not mine, so I don't think I should have to deal with it.",
+    "why": "相手チームへの責任転嫁になり、解決策も依頼もありません。"
+   },
+   {
+    "en": "I have a small concern about the payment task because the spec may change, but I think I can manage it somehow on my own.",
+    "why": "止まっているのに small concern と軽く言うと、ブロッカーとして認識されず、支援を得られません。"
+   },
+   {
+    "en": "Yes. I'm blocked on the payment API because the Billing team's spec isn't final. Could you help me set up a quick sync with them today?",
+    "best": true,
+    "why": "何に詰まっているか、原因、依頼したい具体的な支援（今日の打ち合わせ設定）を伝えています。"
+   },
+   {
+    "en": "Yes, I'm blocked on the payment API because the spec isn't final. Someone should talk to the Billing team about it as soon as possible, because I can't move forward until then.",
+    "why": "誰が何をすべきかが曖昧で、他人任せに聞こえます。自分が必要とする支援を具体的に頼みます。"
+   }
+  ]
+ },
+ {
+  "id": "sc-04",
+  "category": "Slack・チャット",
+  "level": 1,
+  "situation": "同僚がビルドキャッシュを消す方法を教えてくれて、問題が解決しました。お礼を伝えます。",
+  "message": "Try clearing the build cache. That usually fixes it.",
+  "choices": [
+   {
+    "en": "Thank for your help. The bug was fixed after I cleared it.",
+    "why": "Thank は動詞なので Thanks か Thank you とします。"
+   },
+   {
+    "en": "I appreciate. The build cache was exactly what I needed to know.",
+    "why": "appreciate は目的語が必要です。I appreciate it. / I appreciate your help. とします。"
+   },
+   {
+    "en": "Good job. You did your job well, and the build cache thing was right.",
+    "why": "「よくやった」は上から目線で、同僚へのお礼として失礼です。"
+   },
+   {
+    "en": "That fixed it. Thanks a lot for your help!",
+    "best": true,
+    "why": "結果（解決した）とお礼を伝えていて、相手も安心できます。"
+   }
+  ]
+ },
+ {
+  "id": "sc-05",
+  "category": "Slack・チャット",
+  "level": 2,
+  "situation": "同僚の説明がよく分かりませんでした。",
+  "message": "So we just need to rehydrate the cache from the event log.",
+  "choices": [
+   {
+    "en": "I understand. I'll rehydrate the cache from the event log, then.",
+    "why": "分かったふりをすると、後で認識のずれが発覚して手戻りになります。"
+   },
+   {
+    "en": "Sorry, I'm not sure I follow. Could you give me an example?",
+    "best": true,
+    "why": "I'm not sure I follow は「話についていけていない」の丁寧な言い方です。具体例を頼むと理解が進みます。"
+   },
+   {
+    "en": "Could you explain it more simply? Your explanation is a little hard to understand for me.",
+    "why": "分からない原因を相手の説明の悪さにしているように聞こえます。自分の理解を主語にします。"
+   },
+   {
+    "en": "What do you mean? I don't get it at all, so please explain it again from the start.",
+    "why": "意味は通じますが、突き放した調子で、どこが分からないのかも伝わりません。"
+   }
+  ]
+ },
+ {
+  "id": "sc-06",
+  "category": "Slack・チャット",
+  "level": 3,
+  "situation": "他チームの先輩から DM で依頼が来ました。今夜はリリース準備で手一杯です。断りつつ、代案を示します。",
+  "message": "Hey, can you fix this migration script tonight? It's pretty urgent.",
+  "choices": [
+   {
+    "en": "Sorry, I can't do that tonight. I'm really busy with the release prep and my other work right now, so maybe try asking somebody else on another team who isn't as busy as I am.",
+    "why": "理由が薄く、代案もないので、相手は次の手を打てません。"
+   },
+   {
+    "en": "Sure, no problem. I'll try to do both tonight, but maybe I can't finish the release prep, so I might have to ask for a delay on that.",
+    "why": "無理な約束です。リリースの方が遅れる恐れを軽く言うと、期待値がずれます。"
+   },
+   {
+    "en": "I can't take it on tonight because I'm finishing the release prep, but I can look at it first thing tomorrow morning. Would that work, or is there someone else who could cover tonight?",
+    "best": true,
+    "why": "断る理由、できる代案（明朝）、急ぎの場合の別の選択肢まで示しています。"
+   },
+   {
+    "en": "I'd like to help, but my manager decides my priorities, so please ask my manager first. If my manager says it's okay to drop the release prep, I can take it tonight.",
+    "why": "判断を上司に押し付けていて、自分で代案を出していません。"
+   }
+  ]
+ },
+ {
+  "id": "sc-07",
+  "category": "報告・メール",
+  "level": 1,
+  "situation": "上司の Sato さんに、週報を添付してメールを送ります。冒頭の文を選びます。",
+  "choices": [
+   {
+    "en": "Hi Sato-san, I send you the weekly report with attachment file. Please to check it.",
+    "why": "with attachment file や Please to check は誤りです。Please to + 動詞は使いません。"
+   },
+   {
+    "en": "Sato-san, here is the weekly report. Check it, please.",
+    "why": "「Check it」は命令口調で、挨拶もなく、上司宛てのメールとしては率直すぎます。"
+   },
+   {
+    "en": "Hi Sato-san, I have attached the weekly report for you. Please confirm it by today.",
+    "why": "confirm は「正式に承認する」意味に近く、期限付きだと命令のように響きます。Please let me know... が自然です。"
+   },
+   {
+    "en": "Hi Sato-san, I've attached the weekly report. Please let me know if you have any questions.",
+    "best": true,
+    "why": "添付したことを現在完了で伝え、質問を促す自然な結びです。"
+   }
+  ]
+ },
+ {
+  "id": "sc-08",
+  "category": "報告・メール",
+  "level": 2,
+  "situation": "上司に月次レポートの進捗を聞かれました。コスト分析がまだ終わっていません。",
+  "message": "Is the monthly report ready?",
+  "choices": [
+   {
+    "en": "Not yet. I need one more day to finish the cost analysis, so I'll send it by end of day tomorrow.",
+    "best": true,
+    "why": "状況、残りの作業、具体的な期限を伝えています。"
+   },
+   {
+    "en": "Almost. I'll send it soon, probably later today or maybe tomorrow, once I finish checking.",
+    "why": "soon は曖昧で、上司が予定を組めません。"
+   },
+   {
+    "en": "Not yet, sorry for the delay. I'll try my best to send it as soon as possible.",
+    "why": "謝意はありますが、いつ届くのかが分かりません。期限を示します。"
+   },
+   {
+    "en": "No. The data from the finance team came late, so I couldn't finish it on time.",
+    "why": "事実でも、先に他チームのせいにすると責任転嫁に聞こえます。見込みの日時が必要です。"
+   }
+  ]
+ },
+ {
+  "id": "sc-09",
+  "category": "報告・メール",
+  "level": 3,
+  "situation": "週末にバッチ処理が失敗し、土曜の売上集計が欠けていました。関係者にメールで報告します。冒頭の文を選びます。",
+  "choices": [
+   {
+    "en": "Unfortunately, some data might possibly be a little different from usual due to a minor technical issue over the weekend, but we do not expect it to affect anyone's work in a serious way.",
+    "why": "事実を薄めた書き方で、影響が伝わりません。数字が欠けていることを明言します。"
+   },
+   {
+    "en": "The batch job failed because the infrastructure team changed the server settings without telling us. We're rerunning it, and the numbers will be fixed soon.",
+    "why": "他チームを非難していて、「soon」も曖昧です。原因分析は確定後に事実だけ書きます。"
+   },
+   {
+    "en": "We are very sorry for the big trouble. We will do our best never to cause this again, and we deeply apologize for any inconvenience.",
+    "why": "謝罪だけで、何が起きたか、いつ直るかがありません。「二度と起こさない」も守れない約束になりがちです。"
+   },
+   {
+    "en": "I'm writing to let you know that the weekend batch job failed, so Saturday's sales figures are incomplete. We're rerunning it now, and I'll confirm the corrected numbers by 10 a.m. tomorrow.",
+    "best": true,
+    "why": "影響範囲、現在の対応、次の報告時刻を事実ベースで伝えています。"
+   }
+  ]
+ },
+ {
+  "id": "sc-10",
+  "category": "コードレビュー",
+  "level": 1,
+  "situation": "チームメイトに PR のレビューをお願いします。",
+  "choices": [
+   {
+    "en": "Review this PR now. It's urgent for me, so please stop what you're doing and look at it before anything else today.",
+    "why": "命令形で、相手の都合を無視しています。"
+   },
+   {
+    "en": "Please do review my PR at once.",
+    "why": "at once（直ちに）は強すぎて、高圧的に聞こえます。"
+   },
+   {
+    "en": "Could you review my PR when you have time? It's a small change to the login validation.",
+    "best": true,
+    "why": "相手の都合に配慮し、変更の規模と内容も伝えています。"
+   },
+   {
+    "en": "Can you look my PR? It is small change for login.",
+    "why": "look は look at とします。a small change と冠詞も必要です。"
+   }
+  ]
+ },
+ {
+  "id": "sc-11",
+  "category": "コードレビュー",
+  "level": 2,
+  "situation": "レビュアーの指摘に同意できません。実装の理由を説明したいです。",
+  "message": "I think this should be split into two queries.",
+  "choices": [
+   {
+    "en": "You're wrong. This approach is fine and I already tested it, so I won't change it.",
+    "why": "相手を否定していて、議論になりません。"
+   },
+   {
+    "en": "I see your point, but I went with this approach because it avoids an extra round trip. What do you think?",
+    "best": true,
+    "why": "相手の意見を受け止め、理由を示し、意見を求めています。"
+   },
+   {
+    "en": "OK, I'll change it. I'll split it into two queries like you said, even though I'm not sure it will actually perform any better.",
+    "why": "同意できないのに理由を言わず従うと、より良い設計の議論ができません。"
+   },
+   {
+    "en": "Thanks for the comment, but I think it's better to keep it as is, so I'll resolve this thread.",
+    "why": "感謝はありますが、理由がなく、一方的にスレッドを閉じていて、相手の意見を聞いていません。"
+   }
+  ]
+ },
+ {
+  "id": "sc-12",
+  "category": "コードレビュー",
+  "level": 3,
+  "situation": "後輩の PR に、ユーザーごとにクエリを発行する N+1 の問題があります。後輩の意欲を損なわず修正してもらいたいです。",
+  "choices": [
+   {
+    "en": "This code is not good. It has an N+1 problem, so please rewrite all of it before I review it again. I'm surprised this got through your own testing.",
+    "why": "全否定で、どこをどう直すかが分かりません。後輩の意欲も下がります。"
+   },
+   {
+    "en": "Thanks for working on this! One concern: this loop runs a query per user, which could get slow with a lot of data. Would batching them into a single query work? Happy to pair on it if that helps.",
+    "best": true,
+    "why": "感謝、具体的な懸念、改善案、手助けの申し出がそろっています。"
+   },
+   {
+    "en": "Nit: maybe consider batching the per-user queries at some point? Anyway, the logic looks good to me, so I'll approve it and we can look at performance in a follow-up later.",
+    "why": "性能の問題を nit（些細な指摘）扱いにして承認すると、問題を持ち越します。"
+   },
+   {
+    "en": "I wonder if there might be some small possibility that this could perhaps affect performance a bit, but it's up to you.",
+    "why": "遠回しすぎて、直すべきかどうか伝わりません。懸念は具体的に言います。"
+   }
+  ]
+ },
+ {
+  "id": "sc-13",
+  "category": "会議・調整",
+  "level": 1,
+  "situation": "オンライン会議で音声が途切れ、聞き取れませんでした。",
+  "choices": [
+   {
+    "en": "Yes, yes. I got it. Please continue the meeting.",
+    "why": "聞き取れていないのに相づちを打つと、誤解の原因になります。"
+   },
+   {
+    "en": "What did you say? I could not hear anything you said.",
+    "why": "通じますが、ぶっきらぼうで、謝意もありません。"
+   },
+   {
+    "en": "Sorry, could you say that again? The audio cut out.",
+    "best": true,
+    "why": "聞き返す理由（音声が途切れた）を添えていて、自然で丁寧です。"
+   },
+   {
+    "en": "Please speak more clearly. Your voice is broken and I can't understand.",
+    "why": "相手のせいにしているように聞こえます。"
+   }
+  ]
+ },
+ {
+  "id": "sc-14",
+  "category": "会議・調整",
+  "level": 2,
+  "situation": "明日の定例会議に別の予定があり出られません。上司にチャットで伝えます。",
+  "choices": [
+   {
+    "en": "Unfortunately, I have a conflict tomorrow and won't be able to join. Could you share the notes afterward?",
+    "best": true,
+    "why": "理由（conflict = 予定の重複）と代わりの依頼まで伝えていて、丁寧です。"
+   },
+   {
+    "en": "I'm sorry, but I can't join tomorrow's meeting because I have another schedule at that time.",
+    "why": "schedule は「予定表」で、「別の予定」は another commitment / a conflict と言います。代わりの提案もなく、そっけないです。"
+   },
+   {
+    "en": "I will absent from the meeting tomorrow, so please share me the notes.",
+    "why": "absent は形容詞で、動詞としては使えません。share me the notes も share the notes with me が正しいです。"
+   },
+   {
+    "en": "I'll skip tomorrow's meeting since it isn't really relevant to my work. Please send me the notes later.",
+    "why": "「自分には関係ない」と欠席を決める言い方は、会議や主催者を軽く見ているように聞こえ、失礼です。"
+   }
+  ]
+ },
+ {
+  "id": "sc-15",
+  "category": "会議・調整",
+  "level": 3,
+  "situation": "会議で、他チームのリードから今週金曜までの API 変更を求められました。通常の対応には 2 週間かかります。",
+  "message": "We need your API change by Friday to hit our launch date.",
+  "choices": [
+   {
+    "en": "We'll try our best to get it done by Friday, even if we have to work late and put our own planned tasks on hold for the rest of the week.",
+    "why": "できないかもしれないのに try our best と言うと、期待値だけが上がり、遅れたときの信頼を失います。"
+   },
+   {
+    "en": "That's not possible. Our team has its own roadmap for this quarter, and you should have asked us much earlier, before your launch plan was fixed.",
+    "why": "断るだけでなく、相手を責めていて、協力関係を損ねます。"
+   },
+   {
+    "en": "I understand the launch date matters. Doing it properly will take about two weeks, but we could ship a minimal version by Friday if we cut the bulk endpoint. Would that unblock you?",
+    "best": true,
+    "why": "相手の事情を受け止め、実際の工数を示し、実現可能な縮小案を出しています。"
+   },
+   {
+    "en": "Two weeks is the minimum for this change. If you want it by Friday, you need to talk to our manager and get our priorities changed first.",
+    "why": "事実は伝えていますが、解決を上司に丸投げしていて、自分から代案を出していません。"
+   }
+  ]
+ },
+ {
+  "id": "sc-16",
+  "category": "見積もり・スケジュール",
+  "level": 1,
+  "situation": "作業にだいたい 2 日かかる見込みです。聞かれたので答えます。",
+  "message": "How long will this take?",
+  "choices": [
+   {
+    "en": "It takes me two days exactly, so please do not ask me again about it.",
+    "why": "exactly と言い切るうえ、命令口調で失礼です。"
+   },
+   {
+    "en": "I think it'll take about two days.",
+    "best": true,
+    "why": "about と I think で見込みであることを示しています。"
+   },
+   {
+    "en": "I think it takes about two days, but maybe I will be finish it earlier than that.",
+    "why": "will be finish は文法誤りです。will finish とします。"
+   },
+   {
+    "en": "Two day. Maybe. I need long time for this work, so please wait for me.",
+    "why": "two day は two days とします。need long time も a long time が必要で、全体に不自然です。"
+   }
+  ]
+ },
+ {
+  "id": "sc-17",
+  "category": "見積もり・スケジュール",
+  "level": 2,
+  "situation": "いつ終わるか聞かれましたが、コードを見ないと分かりません。",
+  "message": "When do you think this will be done?",
+  "choices": [
+   {
+    "en": "It's hard to say right now. I'll have a better estimate after I look into the code today.",
+    "best": true,
+    "why": "今は言えない理由と、いつ見積もれるかを伝えています。"
+   },
+   {
+    "en": "I don't know yet, so I can't say anything about the schedule right now.",
+    "why": "今分からないことしか伝えず、いつ分かるかがないので、相手が計画できません。"
+   },
+   {
+    "en": "Tomorrow, maybe. I'll try to finish it quickly, but I'm not sure about it.",
+    "why": "根拠のない見込みで、外れたときに信頼を失います。"
+   },
+   {
+    "en": "It will be finished soon. Please wait a little bit more for me, because I need to check many things first.",
+    "why": "soon は曖昧で、計画に使えません。"
+   }
+  ]
+ },
+ {
+  "id": "sc-18",
+  "category": "見積もり・スケジュール",
+  "level": 3,
+  "situation": "リリース直前に要件が追加されました。期限を守るのは難しい状況です。",
+  "message": "Can we also add CSV export to this release?",
+  "choices": [
+   {
+    "en": "Impossible. The release date is fixed and the scope was already agreed, so we can't add anything now, and that's final.",
+    "why": "影響や代案を示さず、頭ごなしに断っています。"
+   },
+   {
+    "en": "Sure, we'll do everything we can to include it and still keep the release date. Please don't worry about the schedule.",
+    "why": "無理な約束をすると、品質か期限のどちらかが崩れます。"
+   },
+   {
+    "en": "You always change the requirements at the last minute, so this keeps happening every release.",
+    "why": "相手を責めていて、建設的ではありません。"
+   },
+   {
+    "en": "Adding that would push the release back by about a week. Would you prefer to keep the date and move it to the next release?",
+    "best": true,
+    "why": "影響（1週間の遅れ）を具体的に示し、相手が選べる案を出しています。"
+   }
+  ]
+ },
+ {
+  "id": "sc-19",
+  "category": "要件・仕様確認",
+  "level": 1,
+  "situation": "仕様書に「ユーザーはこのページを編集できる」とあります。誰を指すのか確認したいです。",
+  "message": "The user can edit this page.",
+  "choices": [
+   {
+    "en": "Which user? It's not clear. Your spec is not good, so please write it again.",
+    "why": "仕様を責めていて、確認の質問として失礼です。"
+   },
+   {
+    "en": "Just to confirm, do you mean any logged-in user, or only admins?",
+    "best": true,
+    "why": "対象を具体的な選択肢にして確認していて、答えやすいです。"
+   },
+   {
+    "en": "I see. I will make the page editable for everyone, including users who are not logged in.",
+    "why": "確認せずに自分で解釈して進めると、権限の事故になります。"
+   },
+   {
+    "en": "Please tell me about user. What is user? I do not know about this.",
+    "why": "user の指す範囲を聞きたいのに、質問が漠然としていて、冠詞も欠けています。"
+   }
+  ]
+ },
+ {
+  "id": "sc-20",
+  "category": "要件・仕様確認",
+  "level": 2,
+  "situation": "PM から曖昧な依頼が来ました。",
+  "message": "Can you make the dashboard faster?",
+  "choices": [
+   {
+    "en": "Sure. Which part feels slow, and what load time would you consider acceptable?",
+    "best": true,
+    "why": "対象と目標値を確認しています。曖昧な要件を測れる形にできます。"
+   },
+   {
+    "en": "OK. I'll look into the performance and make it as fast as I can.",
+    "why": "対象も目標も決めずに引き受けると、終わりがなく、手戻りになります。"
+   },
+   {
+    "en": "It's already fast enough. The dashboard loads in a few seconds, so I think it's fine.",
+    "why": "相手が感じている問題を確かめずに否定しています。"
+   },
+   {
+    "en": "That's impossible without a full rewrite, so I think it's better not to touch it.",
+    "why": "調べる前に大きな作業だと決めつけて断っています。"
+   }
+  ]
+ },
+ {
+  "id": "sc-21",
+  "category": "要件・仕様確認",
+  "level": 3,
+  "situation": "PM の要件に矛盾があります。「削除済みアカウントはログイン不可」と「既存セッションは期限まで有効」で、削除後もアクセスできてしまいます。実装前に決めたいです。",
+  "message": "Please make sure deleted accounts can't log in, but existing sessions should keep working until they expire.",
+  "choices": [
+   {
+    "en": "OK, I'll implement it as written. If there's an issue, we can fix it after the release, and QA can check the edge cases later if there's time.",
+    "why": "矛盾を知りながら実装すると、リリース後のセキュリティ問題になります。"
+   },
+   {
+    "en": "I think there is a contradiction in your requirement. Could you rewrite it so that it makes sense, and send it back to me before I start the work?",
+    "why": "矛盾の中身を示さず、書き直しを求めていて、相手に負担を押し付けています。"
+   },
+   {
+    "en": "I'll decide myself and revoke the sessions on deletion since it's safer for the product. I'll let you know when it's done.",
+    "why": "安全側とはいえ、要件の判断を一人で決めて事後報告にするのは、合意なしの仕様変更です。"
+   },
+   {
+    "en": "Those two requirements seem to conflict: if a deleted account's session stays valid, that user can still access the app. Which should take priority, or should we revoke sessions on deletion?",
+    "best": true,
+    "why": "矛盾する点と影響を説明し、判断の選択肢まで示しています。"
+   }
+  ]
+ },
+ {
+  "id": "sc-22",
+  "category": "リリース・デプロイ",
+  "level": 1,
+  "situation": "デプロイが終わりました。チームにチャットで報告します。",
+  "choices": [
+   {
+    "en": "The deployment is complete. Everything looks fine so far.",
+    "best": true,
+    "why": "完了と、現時点の状態を簡潔に伝えています。"
+   },
+   {
+    "en": "I finish the deployment. It is no problem, so please do not worry about it.",
+    "why": "finish は過去形 finished とします。It is no problem も不自然です。"
+   },
+   {
+    "en": "Deploy finish. No problem now, and I did it alone by myself.",
+    "why": "文として成立しておらず、alone by myself も不要な言い方です。"
+   },
+   {
+    "en": "The deployment is complete and I did everything by myself, so please remember my work.",
+    "why": "手柄を主張する言い方で、チームへの報告として不自然です。"
+   }
+  ]
+ },
+ {
+  "id": "sc-23",
+  "category": "リリース・デプロイ",
+  "level": 2,
+  "situation": "リリース前に、QA の承認が出ているかを確認したいです。",
+  "choices": [
+   {
+    "en": "Did QA actually test this? If not, we shouldn't be deploying anything.",
+    "why": "テストの有無を疑う言い方で、QA に失礼です。"
+   },
+   {
+    "en": "QA's testing is finished, right? Then I'll start the deployment now, since everyone is waiting for this release.",
+    "why": "確認ではなく思い込みで進めています。"
+   },
+   {
+    "en": "Can you check about QA for the release? It is the confirmation I need.",
+    "why": "check about や It is the confirmation は直訳調で、何を確認したいのか不明確です。"
+   },
+   {
+    "en": "Has QA signed off on this release yet? I'd like to confirm before we deploy.",
+    "best": true,
+    "why": "sign off（承認する）という自然な語で確認し、理由も添えています。"
+   }
+  ]
+ },
+ {
+  "id": "sc-24",
+  "category": "リリース・デプロイ",
+  "level": 3,
+  "situation": "金曜の夕方にデプロイしようと提案されました。週末は対応できる人が少ないです。",
+  "message": "Let's deploy this on Friday evening.",
+  "choices": [
+   {
+    "en": "OK, let's do it. If something breaks, I'll check it over the weekend from home.",
+    "why": "リスクを伝えず、個人の自己犠牲で補う前提になっています。"
+   },
+   {
+    "en": "Friday evening is a bad idea. Nobody will be around, so I won't join the deployment.",
+    "why": "提案を否定し、参加も拒むと、対立になります。"
+   },
+   {
+    "en": "I'd prefer not to deploy on Friday evening, since we'd have limited support over the weekend. How about Monday morning?",
+    "best": true,
+    "why": "理由を添えて懸念を伝え、代わりの案も出しています。"
+   },
+   {
+    "en": "I'm a little worried about it, but I don't know much about the weekend support, so I'll leave the final decision up to you.",
+    "why": "懸念の中身も代案もなく、判断を相手に丸投げしています。"
+   }
+  ]
+ },
+ {
+  "id": "sc-25",
+  "category": "障害対応",
+  "level": 1,
+  "situation": "同僚から、ステージングサーバーが落ちているようだと連絡がありました。確認します。",
+  "message": "Hey, the staging server seems to be down.",
+  "choices": [
+   {
+    "en": "Thanks for letting me know. I'll look into it right away.",
+    "best": true,
+    "why": "報告へのお礼と、すぐ調べることを伝えています。"
+   },
+   {
+    "en": "I don't know about that. It's not my job to maintain staging.",
+    "why": "担当外と突き放していて、チームで障害に対応する姿勢がありません。"
+   },
+   {
+    "en": "Down? It was working yesterday, so maybe you did something wrong.",
+    "why": "報告者を疑っていて、報告しにくい雰囲気を作ります。"
+   },
+   {
+    "en": "Thank you for tell me. I will look it now.",
+    "why": "for tell は for telling、look it は look into it とします。"
+   }
+  ]
+ },
+ {
+  "id": "sc-26",
+  "category": "障害対応",
+  "level": 2,
+  "situation": "顧客から障害について問い合わせが来ました。原因はまだ分かっていません。",
+  "message": "Our users can't log in. What's going on?",
+  "choices": [
+   {
+    "en": "We're aware of the issue and actively investigating. We'll send an update within 30 minutes.",
+    "best": true,
+    "why": "把握していること、対応中であること、次の連絡時刻を伝えています。"
+   },
+   {
+    "en": "We don't know the cause yet, so we can't say anything about when it will be fixed.",
+    "why": "事実でも、次の連絡の約束がなく、顧客が不安になります。"
+   },
+   {
+    "en": "It's not our fault. Our logs look normal, so the problem may be on your side.",
+    "why": "原因が分からないうちに責任を否定するのは不適切です。"
+   },
+   {
+    "en": "The problem is already fixed. Please try to log in again.",
+    "why": "直っていないのに伝えると、信頼を失います。"
+   }
+  ]
+ },
+ {
+  "id": "sc-27",
+  "category": "障害対応",
+  "level": 3,
+  "situation": "自分のデプロイが原因で障害が起きました。チームに報告します。",
+  "choices": [
+   {
+    "en": "Sorry, I'm really sorry. I caused the incident, and I will be more careful from now on. I feel terrible about this.",
+    "why": "謝罪と反省だけで、復旧状況や再発防止の具体策がありません。"
+   },
+   {
+    "en": "The deploy caused it, but our tests didn't catch the problem, and the review didn't either, so I think our process is the real weakness here.",
+    "why": "自分の責任に触れず、仕組みのせいにしているように聞こえます。"
+   },
+   {
+    "en": "It wasn't only me. The reviewer approved my pull request and the CI passed, too, so I'm not the only one who missed it.",
+    "why": "責任を分散させようとしていて、復旧の情報もありません。"
+   },
+   {
+    "en": "That was my mistake. I've rolled back the change, and I'll write a postmortem to prevent it from happening again.",
+    "best": true,
+    "why": "責任を認め、実施した対応と再発防止策を伝えています。"
+   }
+  ]
+ },
+ {
+  "id": "sc-28",
+  "category": "設計・技術議論",
+  "level": 1,
+  "situation": "同僚の設計案に賛成です。",
+  "message": "I think we should use PostgreSQL for this service.",
+  "choices": [
+   {
+    "en": "Me too agree. I think so also, and I have same opinion with you.",
+    "why": "Me too agree は誤りで、same opinion with you も the same opinion as you とします。"
+   },
+   {
+    "en": "Yes. Postgres is good. Everything is OK, so please decide it quickly.",
+    "why": "理由がなく、判断を急かす言い方も失礼です。"
+   },
+   {
+    "en": "That makes sense to me. Postgres works well for our data model.",
+    "best": true,
+    "why": "賛成と、理由を短く示しています。"
+   },
+   {
+    "en": "I agree with you. I'm following your opinion, so I will do what you say.",
+    "why": "指示に従うだけで、自分の考えを示していません。"
+   }
+  ]
+ },
+ {
+  "id": "sc-29",
+  "category": "設計・技術議論",
+  "level": 2,
+  "situation": "同僚の設計案に対して、別の案を出したいです。",
+  "message": "I think we should retry failed requests inside the API handler.",
+  "choices": [
+   {
+    "en": "Your idea is not good. We should use a queue, because it is a better design.",
+    "why": "相手の案を否定するだけで、議論が進みません。"
+   },
+   {
+    "en": "That could work. Another option might be to use a queue, which would make retries easier to manage. What do you think?",
+    "best": true,
+    "why": "相手の案を認めた上で、別案とその利点を示し、意見を求めています。"
+   },
+   {
+    "en": "Let's just do mine. I already thought about this for a long time and I'm sure it's better.",
+    "why": "比較の議論をせず、自分の案を押し付けています。"
+   },
+   {
+    "en": "I disagree with that, but I don't want to make you feel bad, so let's talk about it later.",
+    "why": "反対の中身も代案も出さず、議論を先送りしています。"
+   }
+  ]
+ },
+ {
+  "id": "sc-30",
+  "category": "設計・技術議論",
+  "level": 3,
+  "situation": "同僚が「今四半期にモノリスをマイクロサービスに分割しよう」と提案しています。4人のチームには早すぎると思います。",
+  "message": "I think we should split the monolith into microservices this quarter.",
+  "choices": [
+   {
+    "en": "Microservices are too complicated for us and need many tools and skills we don't have. We should not do that at all, so let's drop this idea.",
+    "why": "反論の根拠も代案もなく、頭ごなしに否定しています。"
+   },
+   {
+    "en": "That might be a bit difficult, but if everyone else wants to move forward with it this quarter, I'm okay with it.",
+    "why": "懸念を明確にせず、周囲に合わせています。"
+   },
+   {
+    "en": "I think it's too early. Let's discuss it again next year when we have more people and a bigger budget for infrastructure.",
+    "why": "結論を先送りにするだけで、今の懸念も試せる案もありません。"
+   },
+   {
+    "en": "I see the benefits, but with a team of four I'm worried about the operational overhead. Could we first extract just the billing module and see how it goes?",
+    "best": true,
+    "why": "利点を認め、具体的な懸念を述べ、小さく試す代案を示しています。"
+   }
+  ]
+ },
+ {
+  "id": "sc-31",
+  "category": "顧客対応",
+  "level": 1,
+  "situation": "顧客から、修正のお礼が届きました。",
+  "message": "Thanks for the quick fix!",
+  "choices": [
+   {
+    "en": "No problem. It was easy for us, so it's not a big deal.",
+    "why": "easy や not a big deal は顧客への返答として軽すぎます。"
+   },
+   {
+    "en": "You're welcome! Please let us know if you run into anything else.",
+    "best": true,
+    "why": "お礼を受け、また連絡してほしいと丁寧に伝えています。"
+   },
+   {
+    "en": "Welcome. If you have problem again in the future, you should contact us by the support form.",
+    "why": "Welcome は You're welcome とし、a problem も必要です。you should も上から目線です。"
+   },
+   {
+    "en": "Thank you for your thanks! We are very happy for you and your team.",
+    "why": "thanks に thank you と返す形が不自然です。happy for you も意味が合いません。"
+   }
+  ]
+ },
+ {
+  "id": "sc-32",
+  "category": "顧客対応",
+  "level": 2,
+  "situation": "顧客の技術的な質問に、すぐには答えられません。",
+  "message": "Does your API support bulk updates?",
+  "choices": [
+   {
+    "en": "I don't know. Maybe you can check the documentation by yourself.",
+    "why": "顧客を突き放す言い方です。"
+   },
+   {
+    "en": "Yes, we support it. Bulk updates are available on all of our plans.",
+    "why": "確認せずに断言すると、間違っていたときの信頼の損失が大きいです。"
+   },
+   {
+    "en": "Good question. Let me check with the team and get back to you by tomorrow.",
+    "best": true,
+    "why": "確認する相手と回答の期限を示しています。"
+   },
+   {
+    "en": "Good question. I'll check it later and tell you when I know the answer.",
+    "why": "確認はしますが、いつ返事が来るのか分かりません。期限を示します。"
+   }
+  ]
+ },
+ {
+  "id": "sc-33",
+  "category": "顧客対応",
+  "level": 3,
+  "situation": "顧客から機能要望が来ましたが、当面の予定にはありません。",
+  "message": "It would be great if you could add dark mode.",
+  "choices": [
+   {
+    "en": "We will add dark mode in the next release, so please wait a little. It shouldn't take long.",
+    "why": "予定にないことを約束すると、守れなかったときに信頼を失います。"
+   },
+   {
+    "en": "Thank you for the suggestion. It's not on our roadmap right now, but I've shared it with the product team.",
+    "best": true,
+    "why": "感謝し、現状を正直に伝え、要望を社内に共有したことを示しています。"
+   },
+   {
+    "en": "Thank you for the idea, but dark mode isn't important for most customers, so we won't do it.",
+    "why": "顧客の要望を重要でないと切り捨てていて、共有の姿勢もありません。"
+   },
+   {
+    "en": "That's difficult. We have a lot of other things to do now, so please understand that we can't spend time on it.",
+    "why": "断る理由が社内事情だけで、顧客の要望への感謝や次の対応が示されていません。"
+   }
+  ]
+ },
+ {
+  "id": "sc-34",
+  "category": "1on1・キャリア",
+  "level": 1,
+  "situation": "1on1 で、上司に最近の様子を聞かれました。新しいプロジェクトを楽しんでいます。",
+  "message": "How are things going?",
+  "choices": [
+   {
+    "en": "Not bad. Same as usual, so there's nothing special to talk about.",
+    "why": "話すことがない態度に見えて、1on1 の機会を生かせません。"
+   },
+   {
+    "en": "I have enjoy the new project very much recently, so I am happy every day.",
+    "why": "have enjoy は誤りです。I've been enjoying または I'm enjoying とします。"
+   },
+   {
+    "en": "Pretty good, thanks. I'm enjoying the new project.",
+    "best": true,
+    "why": "近況を自然に、簡潔に伝えています。"
+   },
+   {
+    "en": "I am fine, and I'm so good because the project is interesting for me.",
+    "why": "so good や interesting for me が不自然です。interesting to me / I find it interesting とします。"
+   }
+  ]
+ },
+ {
+  "id": "sc-35",
+  "category": "1on1・キャリア",
+  "level": 2,
+  "situation": "1on1 で、仕事量が多すぎることを上司に伝えたいです。",
+  "message": "How's your workload these days?",
+  "choices": [
+   {
+    "en": "I'm currently at capacity with the migration work. Could we discuss which tasks to prioritize?",
+    "best": true,
+    "why": "at capacity（手一杯）で状況を伝え、優先順位の相談につなげています。"
+   },
+   {
+    "en": "I'm too busy. I can't take any more work, and I'm already working every night, so I don't think I can keep going like this.",
+    "why": "不満の訴えだけで、解決策の相談になっていません。"
+   },
+   {
+    "en": "I'm fine. I can manage it by working a bit harder, so please don't worry about me.",
+    "why": "困っているのに隠すと、改善されず、燃え尽きにつながります。"
+   },
+   {
+    "en": "Could you give some of my tasks to somebody else? I'm too busy right now.",
+    "why": "仕事を渡す先を相手に任せていて、優先順位を一緒に考える姿勢がありません。"
+   }
+  ]
+ },
+ {
+  "id": "sc-36",
+  "category": "1on1・キャリア",
+  "level": 3,
+  "situation": "1on1 で、キャリアについて話したいことを聞かれました。テックリードを目指したいです。",
+  "message": "Is there anything you'd like to discuss about your career?",
+  "choices": [
+   {
+    "en": "I think I deserve a promotion already. Other people got promoted with less work than me, and I want to know why I was skipped.",
+    "why": "他人との比較で要求していて、建設的な話し合いになりません。"
+   },
+   {
+    "en": "I'm not sure. Maybe I'd like more responsibility, or maybe not, so I'll think about it and let you know when I'm ready.",
+    "why": "目標が何も伝わらず、上司が支援できません。"
+   },
+   {
+    "en": "I'd like to be promoted next term, so I'll leave it up to you to decide how I can get there.",
+    "why": "昇進を望むだけで、自分の行動計画がなく、上司任せになっています。"
+   },
+   {
+    "en": "Yes. I'd like to grow toward a tech lead role. What skills should I focus on, and could I lead a small project this half to build experience?",
+    "best": true,
+    "why": "目標、必要なスキルの助言、具体的な機会の依頼がそろっています。"
+   }
+  ]
+ }
+]

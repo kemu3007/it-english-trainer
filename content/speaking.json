@@ -1,0 +1,331 @@
+[
+ {
+  "id": "sp-01",
+  "category": "朝会・スクラム",
+  "level": 1,
+  "situation": "オンラインの朝会。スクラムマスターから順番に進捗を聞かれている。昨日はログイン画面のバグ修正をして、今日は決済画面のテストを書く予定。ブロッカーはない。",
+  "prompt_en": "Good morning, Ken. What did you work on yesterday, and what's your plan for today?",
+  "goal": "昨日ログイン画面のバグを直したこと、今日は決済画面のテストを書くこと、ブロッカーがないことを言う",
+  "model_answer": "Yesterday I fixed a bug on the login page. Today I'll write tests for the payment screen. I don't have any blockers.",
+  "key_phrases": [
+   "Yesterday I fixed",
+   "Today I'll write",
+   "I don't have any blockers"
+  ]
+ },
+ {
+  "id": "sp-02",
+  "category": "朝会・スクラム",
+  "level": 2,
+  "situation": "朝会で、自分のタスクが外部APIのテスト環境がダウンしているため進められない。テスト環境は昨日の夕方から止まっている。相手チームに連絡済みだが返事がない。スクラムマスターに助けを求める。",
+  "prompt_en": "Do you have any blockers today?",
+  "goal": "外部APIのテスト環境が昨日の夕方から止まっていて作業が進まないこと、相手チームに連絡済みで返事がないこと、エスカレーションの助けを求めることを言う",
+  "model_answer": "Yes, I'm blocked. The test environment for the external API has been down since yesterday evening. I contacted their team, but I haven't heard back yet. Could you help me escalate this?",
+  "key_phrases": [
+   "I'm blocked",
+   "has been down since",
+   "help me escalate"
+  ]
+ },
+ {
+  "id": "sp-03",
+  "category": "Slack・チャット",
+  "level": 1,
+  "situation": "Slackで質問したところ、同僚のリサからハドルで話そうと誘われた。自分はいま別の作業の区切りをつけているところで、5分後なら参加できる。",
+  "prompt_en": "Do you want to hop on a quick huddle to talk about it?",
+  "goal": "ハドルで話すのに賛成し、5分後に参加すると伝える",
+  "model_answer": "Sure, that sounds good. Can I join in five minutes?",
+  "key_phrases": [
+   "that sounds good",
+   "Can I join in"
+  ]
+ },
+ {
+  "id": "sp-04",
+  "category": "Slack・チャット",
+  "level": 2,
+  "situation": "ハドルで同僚のトムと話している最中。トムは、キャッシュの問題についてSlackに40件以上のやり取りがあるスレッドを立てている。自分はまだ全部は読めておらず、要点だけ口頭で教えてほしい。",
+  "prompt_en": "Did you get a chance to read the thread about the cache issue?",
+  "goal": "まだ全部は読めていないと正直に言い、要点を口頭で教えてほしいと頼む",
+  "model_answer": "I haven't had a chance to read all of it yet. Could you give me a quick summary of the main points? Then I can read the details later today.",
+  "key_phrases": [
+   "I haven't had a chance to",
+   "a quick summary of",
+   "the main points"
+  ]
+ },
+ {
+  "id": "sp-05",
+  "category": "報告・メール",
+  "level": 1,
+  "situation": "廊下でマネージャーのジョンに会い、先週お願いされた調査の結果を聞かれた。調査は終わっていて、原因はキャッシュの設定ミスだった。詳しい内容は今日中にメールで送る。",
+  "prompt_en": "Hey Ken, did you finish looking into that slow page issue?",
+  "goal": "調査が終わったこと、原因がキャッシュの設定ミスだったこと、詳細を今日中にメールで送ることを言う",
+  "model_answer": "Yes, I finished looking into it. The cause was a cache configuration mistake. I'll send you the details by email today.",
+  "key_phrases": [
+   "I finished",
+   "The cause was",
+   "I'll send you the details"
+  ]
+ },
+ {
+  "id": "sp-06",
+  "category": "報告・メール",
+  "level": 3,
+  "situation": "週次の進捗ミーティングで、リーダーにプロジェクトの状況を報告する。全体は順調だが、データ移行のテストで10%のレコードに文字化けが見つかった。原因は調査中で、見込みでは来週火曜までに直せる。リリース日（再来週金曜）には影響しない見込み。",
+  "prompt_en": "Can you give us a quick status update on the data migration project?",
+  "goal": "全体は順調と述べ、10%のレコードで文字化けが見つかったこと、原因は調査中で来週火曜までに直す見込みであること、リリース日に影響しない見込みを言う",
+  "model_answer": "Overall, the project is on track. However, we found garbled text in about 10% of the migrated records during testing. We're still looking into the cause, and I expect to fix it by next Tuesday. At this point, I don't think it will affect the release date.",
+  "key_phrases": [
+   "on track",
+   "We're still looking into",
+   "affect the release date"
+  ]
+ },
+ {
+  "id": "sp-07",
+  "category": "コードレビュー",
+  "level": 2,
+  "situation": "ペアでコードレビューをしている。同僚の関数が長さ150行で、ユーザー検証、DB保存、メール送信を全部1つの関数で行っている。分割を丁寧に提案する。",
+  "prompt_en": "So that's the function I wrote. What do you think?",
+  "goal": "良い点を一言ほめ、関数が検証・保存・メール送信を全部行っていて長いと指摘し、3つの関数に分けることを提案する",
+  "model_answer": "It looks good overall, and the logic is easy to follow. One thing, though. This function handles validation, saving, and sending the email, so it's quite long. How about splitting it into three smaller functions?",
+  "key_phrases": [
+   "It looks good overall",
+   "One thing, though",
+   "How about splitting"
+  ]
+ },
+ {
+  "id": "sp-08",
+  "category": "コードレビュー",
+  "level": 3,
+  "situation": "オンラインのレビュー会で、自分のPRに対して先輩から「テストが足りないので、マージ前に追加してほしい」と指摘された。自分は、エラー処理のテストは追加するが、パフォーマンステストは別のPRにしたい。理由はこのPRを大きくしたくないから。",
+  "prompt_en": "I think we need more tests before we can merge this. Can you add some?",
+  "goal": "指摘に同意し、エラー処理のテストはこのPRに追加すること、パフォーマンステストは別PRにしたいこと、その理由（PRを大きくしたくない）を言う",
+  "model_answer": "That's a fair point. I'll add tests for the error handling in this PR. For the performance tests, I'd prefer to do them in a separate PR, because I don't want to make this one too big. Does that sound okay to you?",
+  "key_phrases": [
+   "That's a fair point",
+   "I'd prefer to",
+   "Does that sound okay"
+  ]
+ },
+ {
+  "id": "sp-09",
+  "category": "会議・調整",
+  "level": 1,
+  "situation": "定例会議の途中で、ネットワークが不安定になり、相手の声が途切れて聞こえなかった。もう一度言ってもらいたい。",
+  "prompt_en": "So we need to finish the API changes by next Friday.",
+  "goal": "声が途切れて聞こえなかったので、もう一度言ってほしいと頼む",
+  "model_answer": "Sorry, your voice cut out. Could you say that again, please?",
+  "key_phrases": [
+   "your voice cut out",
+   "Could you say that again"
+  ]
+ },
+ {
+  "id": "sp-10",
+  "category": "会議・調整",
+  "level": 2,
+  "situation": "チームの会議で、リリース日の調整をしている。自分は、QAに3日かかるので、金曜リリースは厳しく、来週火曜が現実的だと考えている。その理由を説明して提案する。",
+  "prompt_en": "We're aiming for this Friday. Is that realistic?",
+  "goal": "QAに3日かかるので金曜は難しいと伝え、来週火曜を提案する",
+  "model_answer": "I think Friday is a bit tight, because QA needs three days. I'd suggest releasing next Tuesday instead. That would give us enough time to test properly.",
+  "key_phrases": [
+   "a bit tight",
+   "I'd suggest",
+   "enough time to"
+  ]
+ },
+ {
+  "id": "sp-11",
+  "category": "見積もり・スケジュール",
+  "level": 1,
+  "situation": "プロダクトマネージャーのアンナに、検索フィルターの追加にかかる時間を聞かれた。開発は2日、テストは半日で合計2日半くらい。自信は中くらい。",
+  "prompt_en": "How long do you think the search filter will take?",
+  "goal": "開発に2日、テストに半日で、合計約2日半と答える",
+  "model_answer": "I think it will take about two and a half days: two days for development and half a day for testing.",
+  "key_phrases": [
+   "I think it will take about",
+   "half a day"
+  ]
+ },
+ {
+  "id": "sp-12",
+  "category": "見積もり・スケジュール",
+  "level": 3,
+  "situation": "スケジュール会議で、プロジェクトマネージャーから、予定より1週間早く完了できないかと頼まれた。自分は、現在の人数では難しいが、レポート機能を次のフェーズに回すか、もう1人エンジニアが加われば可能だと考えている。",
+  "prompt_en": "Is there any way we can finish a week earlier?",
+  "goal": "現在の体制では難しいと言い、レポート機能を次のフェーズに回すか、エンジニアを1人追加すれば可能だという2つの選択肢を示す",
+  "model_answer": "With the current team, it would be difficult. But there are two options. We could move the reporting feature to the next phase, or we could add one more engineer to the team. Either way, we could finish a week earlier.",
+  "key_phrases": [
+   "it would be difficult",
+   "there are two options",
+   "Either way"
+  ]
+ },
+ {
+  "id": "sp-13",
+  "category": "要件・仕様確認",
+  "level": 2,
+  "situation": "要件の確認ミーティング。プロダクトオーナーから「ユーザーが退会したらデータを削除して」と言われたが、法的に請求データは7年間保存が必要かもしれない。どのデータを削除するのか確認したい。",
+  "prompt_en": "When a user deletes their account, we should delete all of their data.",
+  "goal": "すべてのデータを削除するのか確認し、請求データは法的に保存が必要かもしれないと指摘して、確認を提案する",
+  "model_answer": "Just to confirm, do you mean all of the data, including billing records? We may need to keep billing data for seven years for legal reasons. Could we check with the legal team?",
+  "key_phrases": [
+   "Just to confirm",
+   "for legal reasons",
+   "check with"
+  ]
+ },
+ {
+  "id": "sp-14",
+  "category": "要件・仕様確認",
+  "level": 3,
+  "situation": "クライアントとの打ち合わせで、「ダッシュボードをもっと速くしてほしい」と言われた。しかし、何をどれだけ速くしたいのかが曖昧で、実装の前に具体的な基準を決めたい。現在は初回表示が約6秒かかっている。",
+  "prompt_en": "The dashboard is too slow. We need it to be faster.",
+  "goal": "どの操作が遅いと感じるのか尋ね、現在の初回表示が約6秒であることを示し、目標の時間（具体的な数値）を決めたいと伝える",
+  "model_answer": "I understand. Which part feels slow to you? Right now, the first load takes about six seconds. Before we start, could we agree on a specific goal, for example under two seconds? That will help us decide what to optimize.",
+  "key_phrases": [
+   "Which part feels slow",
+   "the first load takes about",
+   "agree on a specific goal"
+  ]
+ },
+ {
+  "id": "sp-15",
+  "category": "リリース・デプロイ",
+  "level": 1,
+  "situation": "デプロイ作業が終わった。チームの会議で、リーダーに状況を聞かれた。デプロイは成功し、ヘルスチェックもすべて正常。",
+  "prompt_en": "How did the deployment go?",
+  "goal": "デプロイが成功したこと、ヘルスチェックがすべて正常であることを言う",
+  "model_answer": "The deployment went well. All the health checks are passing.",
+  "key_phrases": [
+   "went well",
+   "health checks"
+  ]
+ },
+ {
+  "id": "sp-16",
+  "category": "リリース・デプロイ",
+  "level": 3,
+  "situation": "デプロイ直後、エラー率が通常の0.1%から3%に上がった。リリース担当として、リーダーとの通話でロールバックを提案する。ロールバックは約10分で、原因調査は後で行う。",
+  "prompt_en": "The error rate went up after the release. What should we do?",
+  "goal": "エラー率が0.1%から3%に上がっていると状況を言い、ロールバックを提案し、約10分かかることと原因調査は後で行うことを伝える",
+  "model_answer": "The error rate went from 0.1% to 3% after the release. I recommend rolling back right away. It will take about ten minutes, and we can investigate the root cause afterward.",
+  "key_phrases": [
+   "I recommend rolling back",
+   "about ten minutes",
+   "root cause"
+  ]
+ },
+ {
+  "id": "sp-17",
+  "category": "障害対応",
+  "level": 2,
+  "situation": "障害対応の通話中。オンコール担当として、リーダーから現在の状況を聞かれた。ユーザーの一部がログインできず、原因はデータベースのCPU使用率が100%に張り付いていること。まず読み取りレプリカを追加して負荷を分散させる予定。",
+  "prompt_en": "What's the current status of the incident?",
+  "goal": "一部のユーザーがログインできないこと、原因はDBのCPU使用率が100%であること、読み取りレプリカを追加する対応を言う",
+  "model_answer": "Some users can't log in right now. The database CPU usage is stuck at 100%. To reduce the load, I'm adding a read replica.",
+  "key_phrases": [
+   "can't log in",
+   "stuck at 100%",
+   "read replica"
+  ]
+ },
+ {
+  "id": "sp-18",
+  "category": "障害対応",
+  "level": 3,
+  "situation": "障害が復旧した後の振り返り会議。ファシリテーターから原因と再発防止策を聞かれた。原因は、証明書の期限切れに誰も気づかなかったこと。再発防止として、期限の30日前にアラートを出す設定を今週中に入れる。",
+  "prompt_en": "Can you walk us through what caused the outage and how we'll prevent it?",
+  "goal": "原因が証明書の期限切れに気づかなかったこと、再発防止として期限30日前のアラートを今週中に設定することを説明する",
+  "model_answer": "The outage happened because our SSL certificate expired, and nobody noticed. To prevent this from happening again, I'll set up an alert that triggers 30 days before expiration. I'll finish that by the end of this week.",
+  "key_phrases": [
+   "nobody noticed",
+   "To prevent this from happening again",
+   "30 days before"
+  ]
+ },
+ {
+  "id": "sp-19",
+  "category": "設計・技術議論",
+  "level": 2,
+  "situation": "設計レビューで、同僚がデータベースにMongoDBを使うと提案した。自分は、注文と支払いのように関連が多く、トランザクションが必要なデータなので、PostgreSQLのほうが向いていると考えている。",
+  "prompt_en": "I'm thinking of using MongoDB for the order data. What do you think?",
+  "goal": "注文データは関連が多くトランザクションが必要であることを理由に、PostgreSQLを提案する",
+  "model_answer": "I see your point, but the order data has many relationships and needs transactions. So I think PostgreSQL would be a better fit. What do you think?",
+  "key_phrases": [
+   "I see your point",
+   "a better fit"
+  ]
+ },
+ {
+  "id": "sp-20",
+  "category": "設計・技術議論",
+  "level": 3,
+  "situation": "技術議論で、シニアエンジニアが「全部のAPIをGraphQLに移行しよう」と提案した。自分は、メリットは理解するが、チームにGraphQLの経験者がおらず、今は新機能の開発が優先なので、まず1つのAPIで試験導入したいと考える。",
+  "prompt_en": "I think we should migrate all our REST APIs to GraphQL.",
+  "goal": "メリットは理解していると伝え、チームに経験者がおらず新機能開発が優先であることを懸念として述べ、1つのAPIで試験導入する案を出す",
+  "model_answer": "I see the benefits. But nobody on our team has experience with GraphQL, and new features are our priority right now. How about trying it with just one API first? Then we can decide whether to expand.",
+  "key_phrases": [
+   "I see the benefits",
+   "How about trying it",
+   "decide whether to"
+  ]
+ },
+ {
+  "id": "sp-21",
+  "category": "顧客対応",
+  "level": 1,
+  "situation": "顧客とのオンライン会議の最初。顧客のスミスさんが、画面が見えるか聞いてきた。自分は画面共有をしている。",
+  "prompt_en": "Can you see my screen?",
+  "goal": "画面は見えていると答え、始めましょうと言う",
+  "model_answer": "Yes, I can see it clearly. Let's get started.",
+  "key_phrases": [
+   "I can see it",
+   "Let's get started"
+  ]
+ },
+ {
+  "id": "sp-22",
+  "category": "顧客対応",
+  "level": 2,
+  "situation": "顧客から電話で「先週のアップデート後、レポートの出力が遅くなった」と苦情があった。自分は、まず謝罪し、ログを調べるので、明日の午前中に結果を連絡すると伝える。",
+  "prompt_en": "The report export has been very slow since last week's update.",
+  "goal": "不便をかけたことを謝り、ログを調べることを伝え、明日の午前中に連絡すると約束する",
+  "model_answer": "I'm very sorry for the trouble. I'll check the logs to find out what's causing the slowdown. I will contact you by tomorrow morning with the results.",
+  "key_phrases": [
+   "I'm very sorry for the trouble",
+   "find out what's causing",
+   "contact you by"
+  ]
+ },
+ {
+  "id": "sp-23",
+  "category": "1on1・キャリア",
+  "level": 1,
+  "situation": "1on1の最初に、マネージャーから最近の調子を聞かれた。仕事は順調で、新しいプロジェクトにも慣れてきた。",
+  "prompt_en": "Hi Ken, how have things been going lately?",
+  "goal": "仕事は順調で、新しいプロジェクトにも慣れてきたと言う",
+  "model_answer": "Things have been going well. I'm getting used to the new project.",
+  "key_phrases": [
+   "Things have been going well",
+   "getting used to"
+  ]
+ },
+ {
+  "id": "sp-24",
+  "category": "1on1・キャリア",
+  "level": 3,
+  "situation": "1on1で、マネージャーからキャリアの希望を聞かれた。自分は、将来はテックリードになりたい。そのために、設計のスキルを伸ばし、後輩のメンタリングも経験したい。次の半年でその機会がほしい。",
+  "prompt_en": "Where do you see yourself in a few years, and how can I support you?",
+  "goal": "将来はテックリードを目指していること、設計スキルとメンタリングの経験を伸ばしたいこと、次の半年で機会がほしいと依頼する",
+  "model_answer": "I'd like to become a tech lead in the future. To get there, I want to improve my design skills and gain experience mentoring junior engineers. Could you give me opportunities for both over the next six months?",
+  "key_phrases": [
+   "I'd like to become",
+   "gain experience",
+   "over the next six months"
+  ]
+ }
+]
