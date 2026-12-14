@@ -1,0 +1,483 @@
+[
+ {
+  "id": "wr-01",
+  "category": "朝会・スクラム",
+  "level": 1,
+  "format": "slack",
+  "title": "朝会の進捗をSlackで共有",
+  "situation": "リモートでの朝会に出られない日。チームのSlackチャンネルに、昨日は注文履歴APIのページネーション実装を終えたこと、今日はそのユニットテストを書くこと、ブロッカーはないことを書き込む。",
+  "requirements": [
+   "昨日ページネーションの実装を終えたと伝える",
+   "今日はユニットテストを書くと伝える",
+   "ブロッカーがないと伝える"
+  ],
+  "model_answer": "Yesterday I finished the pagination for the order history API. Today I'll write the unit tests for it. No blockers.",
+  "key_phrases": [
+   "Yesterday I finished",
+   "Today I'll write",
+   "No blockers"
+  ]
+ },
+ {
+  "id": "wr-02",
+  "category": "朝会・スクラム",
+  "level": 2,
+  "format": "ticket",
+  "title": "ブロッカーをチケットに記載",
+  "situation": "スプリント中のチケットPAY-482（請求書PDFの生成）が、ステージング環境のS3バケットへの書き込み権限がなく3日間止まっている。インフラチームの田中さんに権限付与を依頼したいが、まだ返事がない。チケットのコメントにブロッカーとして記載する。",
+  "requirements": [
+   "チケットがS3書き込み権限のためブロックされていると明記する",
+   "3日間止まっていることを伝える",
+   "田中さんに権限付与を依頼済みで返事待ちであることを書く",
+   "今日中の対応を依頼し、解消までの代替作業を示す"
+  ],
+  "model_answer": "Status: Blocked\nThis ticket has been blocked for three days because I don't have write access to the staging S3 bucket. I asked Tanaka-san on the infrastructure team to grant the permission, but I haven't heard back yet. Could someone help escalate this today? In the meantime, I'll work on the PDF layout using a local bucket.",
+  "key_phrases": [
+   "has been blocked for",
+   "grant the permission",
+   "In the meantime"
+  ]
+ },
+ {
+  "id": "wr-03",
+  "category": "Slack・チャット",
+  "level": 1,
+  "format": "slack",
+  "title": "レビュー依頼をSlackで送る",
+  "situation": "ログイン画面の修正PR #317を作成した。チームチャンネルで同僚のマイクにレビューを依頼する。変更は小さく、15分ほどで見られる。明日のリリースに入れたいので今日の午後までに見てほしい。",
+  "requirements": [
+   "マイクにPR #317のレビューを依頼する",
+   "変更が小さいことを伝える",
+   "今日の午後までを希望期限として示す"
+  ],
+  "model_answer": "Hi Mike, could you review PR #317 when you have a moment? It's a small change to the login screen. I'd like to include it in tomorrow's release, so it would be great if you could take a look by this afternoon.",
+  "key_phrases": [
+   "could you review",
+   "when you have a moment",
+   "take a look by"
+  ]
+ },
+ {
+  "id": "wr-04",
+  "category": "Slack・チャット",
+  "level": 2,
+  "format": "email",
+  "title": "長いSlackスレッドの結論をメールで要約",
+  "situation": "Slackで2日間続いた議論の結論を、参加していなかったマネージャーのサラにメールで共有する。結論は、ログ基盤をElasticsearchから月額約40%安いOpenSearchに移行すること。移行は来月の第2週に行い、担当は自分。サラの承認が必要。",
+  "requirements": [
+   "挨拶と、Slackでの議論の結論を共有する趣旨を書く",
+   "ElasticsearchからOpenSearchへ移行する決定を伝える",
+   "約40%のコスト削減と来月第2週の実施予定を書く",
+   "サラに承認を求める",
+   "結びの挨拶を入れる"
+  ],
+  "model_answer": "Hi Sarah,\n\nI'd like to share the outcome of the Slack discussion on our logging platform. We decided to migrate from Elasticsearch to OpenSearch, which should reduce our monthly cost by about 40%. I'll handle the migration during the second week of next month. Could you approve this plan so I can schedule the work?\n\nThanks,\nKen",
+  "key_phrases": [
+   "the outcome of",
+   "I'll handle",
+   "Could you approve"
+  ]
+ },
+ {
+  "id": "wr-05",
+  "category": "報告・メール",
+  "level": 1,
+  "format": "email",
+  "title": "作業完了を上司に報告",
+  "situation": "上司のジョンに、先週依頼されたユーザー一覧画面の検索バグを修正したことをメールで報告する。修正はすでに本番に反映済みで、確認も済んでいる。",
+  "requirements": [
+   "挨拶を書く",
+   "検索バグの修正が完了したと伝える",
+   "本番に反映済みであることを伝える",
+   "結びの挨拶を入れる"
+  ],
+  "model_answer": "Hi John,\n\nI fixed the search bug on the user list page. The fix is already live in production, and I've confirmed that it works as expected.\n\nBest regards,\nKen",
+  "key_phrases": [
+   "I've confirmed that",
+   "is already live",
+   "works as expected"
+  ]
+ },
+ {
+  "id": "wr-06",
+  "category": "報告・メール",
+  "level": 3,
+  "format": "email",
+  "title": "スプリント遅延の報告と対応策",
+  "situation": "今スプリントで予定していた認証基盤のSSO対応が、外部IdP（Okta）側の仕様変更で2日遅れる見込み。スプリント終了は金曜で、完了は来週火曜になる。他のタスクには影響しない。遅延の対応として、優先度が低い通知設定画面の改修を次スプリントに回すことを提案したい。プロダクトオーナーのリサに報告し、同意を求める。",
+  "requirements": [
+   "SSO対応が約2日遅れる見込みだと伝える",
+   "原因がOktaの仕様変更であることを説明する",
+   "完了見込みが来週火曜であることと他タスクへの影響がないことを書く",
+   "通知設定画面の改修を次スプリントに回す提案をし、リサの同意を求める",
+   "挨拶と結びを入れる"
+  ],
+  "model_answer": "Hi Lisa,\n\nI wanted to give you a heads-up about the SSO work. It's going to be delayed by about two days because of a specification change on Okta's side. Instead of finishing by Friday, I expect to complete it next Tuesday. This delay doesn't affect any of our other tasks.\n\nTo make up for the delay, I'd suggest moving the notification settings update to the next sprint, since it has a lower priority. Would that work for you?\n\nBest regards,\nKen",
+  "key_phrases": [
+   "give you a heads-up",
+   "delayed by about",
+   "Would that work for you"
+  ]
+ },
+ {
+  "id": "wr-07",
+  "category": "コードレビュー",
+  "level": 2,
+  "format": "pr_comment",
+  "title": "N+1クエリの指摘",
+  "situation": "同僚のPR #204で、注文一覧のAPIがループ内で各注文の顧客情報を1件ずつ取得しており、100件取得すると101回のクエリが発行される。Railsのincludesで事前読み込みする方法を提案するPRコメントを書く。丁寧な口調で、理由も添える。",
+  "requirements": [
+   "ループ内でクエリが発行されN+1問題になっていると指摘する",
+   "100件で101回のクエリになるという具体的な影響を示す",
+   "includesによる事前読み込みを提案する",
+   "丁寧で押し付けない口調にする"
+  ],
+  "model_answer": "Nice work on this endpoint! I think this loop causes an N+1 query problem. For 100 orders, it will run 101 queries because it fetches each customer separately. How about using `includes(:customer)` to preload them in a single query? That should improve the response time quite a bit.",
+  "key_phrases": [
+   "N+1 query problem",
+   "How about using",
+   "preload"
+  ]
+ },
+ {
+  "id": "wr-08",
+  "category": "コードレビュー",
+  "level": 3,
+  "format": "pr_comment",
+  "title": "競合状態の懸念をレビューで指摘",
+  "situation": "PR #512で、在庫を減らす処理が「現在の在庫を読み取る→1減らす→保存する」という3ステップで書かれており、トランザクションやロックがない。同時に2リクエストが来ると在庫がマイナスになる可能性がある。データベース側で原子的に更新する方法（UPDATE ... SET stock = stock - 1 WHERE stock > 0）を提案し、ブロッキングな指摘であることと、テストの追加も依頼する。",
+  "requirements": [
+   "読み取り→更新の間に競合状態が起こりうると具体的に指摘する",
+   "同時リクエストで在庫がマイナスになる可能性を示す",
+   "条件付きの原子的UPDATEを提案する",
+   "マージ前に直してほしい（ブロッキング）と明示する",
+   "並行処理のテスト追加を依頼する"
+  ],
+  "model_answer": "I'm concerned about a race condition here. Since we read the stock, decrement it, and then save it as separate steps, two concurrent requests could both pass the check and push the stock below zero. I'd suggest using a single atomic update instead, such as `UPDATE items SET stock = stock - 1 WHERE id = ? AND stock > 0`, and checking the affected row count. This is a blocking comment, so please address it before we merge. Could you also add a test that simulates concurrent requests?",
+  "key_phrases": [
+   "race condition",
+   "atomic update",
+   "before we merge"
+  ]
+ },
+ {
+  "id": "wr-09",
+  "category": "会議・調整",
+  "level": 1,
+  "format": "email",
+  "title": "会議の日程変更をお願いする",
+  "situation": "明日15時の設計レビュー会議に、別の顧客対応が入って出られなくなった。主催者のエミリーに、明後日の同じ時間か明日の午前に変更できないか、短いメールで相談する。",
+  "requirements": [
+   "挨拶を書く",
+   "明日15時の会議に出られないことを謝罪とともに伝える",
+   "明後日の同じ時間か明日の午前への変更を打診する",
+   "結びの挨拶を入れる"
+  ],
+  "model_answer": "Hi Emily,\n\nI'm sorry, but I can't attend tomorrow's design review at 3 PM because of a customer issue. Would it be possible to reschedule it to the same time the day after tomorrow, or tomorrow morning?\n\nThanks,\nKen",
+  "key_phrases": [
+   "I can't attend",
+   "Would it be possible to",
+   "reschedule"
+  ]
+ },
+ {
+  "id": "wr-10",
+  "category": "会議・調整",
+  "level": 2,
+  "format": "slack",
+  "title": "会議の議事録と宿題の共有",
+  "situation": "さきほど終わった30分の定例で、決まったことは次の2点。（1）APIの廃止は6月末まで延期、（2）移行ガイドは来週水曜までにデイブが作成。自分は議事録担当として、欠席したメンバーも読めるようにSlackで共有する。",
+  "requirements": [
+   "会議の要点を共有する趣旨を書く",
+   "API廃止が6月末まで延期されたことを書く",
+   "デイブが来週水曜までに移行ガイドを作成することを書く",
+   "質問があれば知らせてほしいと伝える"
+  ],
+  "model_answer": "Here's a quick summary of today's sync. First, we decided to postpone the API deprecation until the end of June. Second, Dave will write the migration guide by next Wednesday. Please let me know if I missed anything.",
+  "key_phrases": [
+   "quick summary of",
+   "decided to postpone",
+   "let me know if I missed anything"
+  ]
+ },
+ {
+  "id": "wr-11",
+  "category": "見積もり・スケジュール",
+  "level": 1,
+  "format": "slack",
+  "title": "作業時間の見積もりを答える",
+  "situation": "プロダクトマネージャーのアンナから「ユーザープロフィールに画像アップロードを追加するのに、どれくらいかかる？」とSlackで聞かれた。見積もりは開発に3日、テストに1日で合計4日。着手できるのは明日から。",
+  "requirements": [
+   "開発に3日、テストに1日かかり合計約4日と答える",
+   "明日から着手できると伝える"
+  ],
+  "model_answer": "It should take about four days in total: three days for development and one day for testing. I can start tomorrow.",
+  "key_phrases": [
+   "It should take about",
+   "in total",
+   "I can start"
+  ]
+ },
+ {
+  "id": "wr-12",
+  "category": "見積もり・スケジュール",
+  "level": 3,
+  "format": "email",
+  "title": "見積もり増加の説明と選択肢の提示",
+  "situation": "請求管理システムの改修について、先月は2週間と見積もったが、既存コードを調べたところ、旧バージョンの税計算ロジックが3つのモジュールに重複していて、全部直すと4週間かかるとわかった。顧客への納期は変えたくない。クライアント担当のトムに、(A) 4週間かけて全て直す、(B) 今回は2週間で必要最小限のみ直し、残りを次のフェーズに回す、の2案を示して判断を仰ぐメールを書く。",
+  "requirements": [
+   "当初の見積もり2週間が4週間に増える見込みであることを伝える",
+   "原因として税計算ロジックが3つのモジュールに重複していることを説明する",
+   "A案とB案を、それぞれ内容と影響がわかるように示す",
+   "どちらの案にするか、期限を付けてトムに判断を求める",
+   "挨拶と結びを入れる"
+  ],
+  "model_answer": "Hi Tom,\n\nI need to update you on the estimate for the billing system changes. After reviewing the existing code, I found that the old tax calculation logic is duplicated across three modules. Because of this, the work will take about four weeks instead of the two weeks I estimated earlier.\n\nI see two options. Option A is to fix everything now, which takes four weeks and removes the risk of inconsistent tax amounts. Option B is to fix only the essential parts in two weeks and handle the remaining modules in the next phase, which keeps the original deadline but leaves some technical debt.\n\nCould you let me know which option you prefer by Thursday?\n\nBest regards,\nKen",
+  "key_phrases": [
+   "update you on the estimate",
+   "duplicated across",
+   "which option you prefer"
+  ]
+ },
+ {
+  "id": "wr-13",
+  "category": "要件・仕様確認",
+  "level": 2,
+  "format": "ticket",
+  "title": "仕様が曖昧な点をチケットで確認",
+  "situation": "チケットSHOP-90「クーポン機能の追加」の仕様に、複数のクーポンを同じ注文で併用できるか、期限切れクーポンを入力したときのエラー表示をどうするかが書かれていない。実装前に、プロダクトオーナーに確認する質問をコメントとして書く。実装はこの回答待ちで、金曜までに回答がほしい。",
+  "requirements": [
+   "併用の可否が仕様に書かれていないと指摘する",
+   "期限切れクーポン入力時のエラー表示について質問する",
+   "実装がこの回答待ちであることを伝える",
+   "金曜までの回答を依頼する"
+  ],
+  "model_answer": "I have two questions about the coupon feature before I start implementing it.\n1. The spec doesn't say whether multiple coupons can be used on the same order. Should we allow that?\n2. What should we show when a user enters an expired coupon?\nI can't proceed with the implementation until I have these answers. Could you reply by Friday?",
+  "key_phrases": [
+   "The spec doesn't say whether",
+   "What should we show when",
+   "until I have these answers"
+  ]
+ },
+ {
+  "id": "wr-14",
+  "category": "要件・仕様確認",
+  "level": 3,
+  "format": "slack",
+  "title": "要件変更の影響を確認し合意する",
+  "situation": "開発中のレポート機能に、クライアントから「CSV出力に加えて、Excel形式でも出力したい」という追加要望が来た。リリースは来週金曜で、現在のスコープのままなら間に合うが、Excel対応を入れると約3日分の作業が追加になり、リリースが遅れる可能性が高い。プロダクトオーナーのカレンに、スコープ追加の影響を説明し、リリース日を延ばすかExcel対応を次のリリースに回すかの判断を求めるSlackメッセージを書く。",
+  "requirements": [
+   "クライアントからExcel出力の追加要望があったと伝える",
+   "追加で約3日の作業が必要になると具体的に示す",
+   "来週金曜のリリースに影響することを説明する",
+   "リリース延期か次回リリースへの先送りかの二択で判断を求める"
+  ],
+  "model_answer": "Hi Karen, the client has asked us to add Excel export in addition to CSV. This would take about three extra days, so it would put next Friday's release at risk. We have two options: push the release back, or ship with CSV only and add Excel in the next release. Which would you prefer?",
+  "key_phrases": [
+   "in addition to",
+   "put next Friday's release at risk",
+   "Which would you prefer"
+  ]
+ },
+ {
+  "id": "wr-15",
+  "category": "リリース・デプロイ",
+  "level": 1,
+  "format": "slack",
+  "title": "デプロイ開始の告知",
+  "situation": "本日17時にバージョン2.4.0を本番へデプロイする。所要時間は約10分で、その間は管理画面が一時的に使えなくなる。#releasesチャンネルに告知する。",
+  "requirements": [
+   "今日17時に2.4.0を本番へデプロイすると伝える",
+   "約10分かかることを伝える",
+   "その間、管理画面が使えないことを伝える"
+  ],
+  "model_answer": "We'll deploy version 2.4.0 to production at 5 PM today. It will take about 10 minutes, and the admin panel will be unavailable during that time.",
+  "key_phrases": [
+   "We'll deploy",
+   "It will take about",
+   "will be unavailable"
+  ]
+ },
+ {
+  "id": "wr-16",
+  "category": "リリース・デプロイ",
+  "level": 3,
+  "format": "ticket",
+  "title": "リリース後の不具合をロールバック判断付きで起票",
+  "situation": "今朝10:00に本番へリリースしたv3.1.0以降、iOSアプリで「購入する」ボタンを押すと画面が真っ白になる不具合が出た。再現手順は、iOS 17のアプリでカートに商品を入れ、チェックアウト画面で購入ボタンをタップする。期待結果は注文確認画面への遷移だが、実際は白い画面のまま固まる。Androidでは発生しない。サポートに同様の問い合わせが5件。ロールバックはv3.0.9へ可能で約15分かかる。チケットを起票し、ロールバックを推奨する。",
+  "requirements": [
+   "v3.1.0のリリース後にiOSで発生している不具合だと明記する",
+   "再現手順を順番に書く",
+   "期待結果と実際の結果を分けて書く",
+   "Androidでは発生せず、問い合わせが5件あることを書く",
+   "v3.0.9へのロールバック（約15分）を推奨として示す"
+  ],
+  "model_answer": "Summary: White screen on the checkout page in iOS after the v3.1.0 release\n\nSteps to reproduce:\n1. Open the iOS app (iOS 17) and add any item to the cart.\n2. Go to the checkout page.\n3. Tap the \"Purchase\" button.\n\nExpected result: The order confirmation screen appears.\nActual result: The screen turns white and the app freezes.\n\nImpact: This started after the 10:00 release of v3.1.0. It does not happen on Android. We have received five related reports from support so far.\n\nRecommendation: Roll back to v3.0.9, which should take about 15 minutes.",
+  "key_phrases": [
+   "Steps to reproduce",
+   "Expected result",
+   "Roll back to"
+  ]
+ },
+ {
+  "id": "wr-17",
+  "category": "障害対応",
+  "level": 2,
+  "format": "slack",
+  "title": "障害の第一報をSlackで出す",
+  "situation": "決済APIのエラー率が14:05から12%に上がっている。原因は調査中で、直近のデプロイは無関係に見える。次回の連絡は30分後の14:45。#incidentチャンネルに第一報を投稿する。",
+  "requirements": [
+   "決済APIで14:05からエラー率が12%に上がっていると伝える",
+   "原因は調査中であると伝える",
+   "次回の連絡が14:45であると伝える"
+  ],
+  "model_answer": "We're seeing an increased error rate on the payment API, around 12% since 2:05 PM. We're still investigating the cause. I'll post the next update at 2:45 PM.",
+  "key_phrases": [
+   "We're seeing",
+   "still investigating",
+   "next update"
+  ]
+ },
+ {
+  "id": "wr-18",
+  "category": "障害対応",
+  "level": 3,
+  "format": "ticket",
+  "title": "障害の事後報告（ポストモーテム）を起票",
+  "situation": "昨夜22:10〜22:50の40分間、ログインができない障害が発生した。原因は、夜間バッチがDBの接続を使い切り、認証サービスが接続できなくなったこと。対応として、バッチの接続数を20から5に制限し、22:50に復旧した。影響は約3,000ユーザー。再発防止として、接続プール使用率のアラート（80%超）を追加し、バッチと認証のDB接続プールを分離する。担当は自分で、プール分離の期限は来週金曜。チケットに事後報告を書く。",
+  "requirements": [
+   "障害の時間帯（22:10〜22:50）と影響（約3,000ユーザーのログイン不可）を書く",
+   "原因がバッチによるDB接続の枯渇であることを説明する",
+   "バッチの接続数を20から5に制限して復旧したことを書く",
+   "再発防止策として80%超のアラート追加と接続プール分離を挙げる",
+   "接続プール分離の担当者（自分）と期限（来週金曜）を示す"
+  ],
+  "model_answer": "Summary: Login outage from 22:10 to 22:50 (40 minutes), affecting about 3,000 users.\n\nRoot cause: The nightly batch job used up all of the database connections, so the authentication service could not connect.\n\nResolution: We reduced the batch job's connection limit from 20 to 5, and the service recovered at 22:50.\n\nAction items:\n1. Add an alert when connection pool usage exceeds 80%.\n2. Separate the connection pools for the batch job and the authentication service. I'm the owner of this item, and the due date is next Friday.",
+  "key_phrases": [
+   "Root cause",
+   "used up all of the database connections",
+   "Action items"
+  ]
+ },
+ {
+  "id": "wr-19",
+  "category": "設計・技術議論",
+  "level": 2,
+  "format": "pr_comment",
+  "title": "設計案にキャッシュ導入を提案",
+  "situation": "設計ドキュメントのPR #88で、商品詳細APIが毎回データベースを参照する設計になっている。商品情報の更新は1日1回程度で、アクセスは1日200万件。Redisによるキャッシュ（TTL 1時間）を導入する案をコメントで提案し、キャッシュの古さが許容できるか著者に確認する。",
+  "requirements": [
+   "商品情報の更新が1日1回程度で、読み取りが多いことを根拠に示す",
+   "Redisのキャッシュ（TTL 1時間）の導入を提案する",
+   "データが最大1時間古くなることが許容できるかを質問する"
+  ],
+  "model_answer": "Since product data changes only about once a day while the API gets around two million requests daily, I think we should add a Redis cache with a one-hour TTL. This would reduce the load on the database significantly. Is it acceptable for the data to be up to an hour old?",
+  "key_phrases": [
+   "I think we should",
+   "reduce the load on",
+   "Is it acceptable"
+  ]
+ },
+ {
+  "id": "wr-20",
+  "category": "設計・技術議論",
+  "level": 3,
+  "format": "pr_comment",
+  "title": "モノリスとマイクロサービスのトレードオフを議論",
+  "situation": "設計ドキュメントのPR #130で、同僚が通知機能を独立したマイクロサービスとして切り出す案を出している。チームは5人で、通知の送信数は1日約1万件と少なく、運用担当もいない。自分は、まずモジュラーモノリスの中で境界を分けて実装し、負荷や変更頻度が増えたら切り出すほうがよいと考える。案の良い点を認めたうえで、懸念と代替案を提案する。",
+  "requirements": [
+   "同僚の案の良い点（責務の分離など）を認める",
+   "チームが5人で運用負荷が増えることを懸念として挙げる",
+   "通知が1日約1万件と少ないことを根拠にする",
+   "モジュラーモノリスで始めて、後で切り出す代替案を提案する",
+   "意見を求める形で締める"
+  ],
+  "model_answer": "Thanks for the detailed proposal. I agree that separating notifications would give us a clear boundary. However, I'm worried about the operational overhead, since our team has only five people and nobody is dedicated to operations. We also send only about 10,000 notifications a day, so we don't need independent scaling yet. How about starting with a well-separated module in our monolith and extracting it later if the load or change frequency grows? I'd like to hear your thoughts.",
+  "key_phrases": [
+   "I'm worried about",
+   "operational overhead",
+   "How about starting with"
+  ]
+ },
+ {
+  "id": "wr-21",
+  "category": "顧客対応",
+  "level": 1,
+  "format": "email",
+  "title": "問い合わせへの受領連絡",
+  "situation": "顧客のスミス様から、管理画面でCSVをダウンロードできないという問い合わせが届いた。まだ原因はわからないが、調査して明日の正午までに連絡すると約束する短いメールを返す。",
+  "requirements": [
+   "問い合わせへの感謝と、不便をかけたことへの謝罪を書く",
+   "現在調査中であることを伝える",
+   "明日の正午までに連絡すると約束する",
+   "結びの挨拶を入れる"
+  ],
+  "model_answer": "Dear Mr. Smith,\n\nThank you for contacting us, and I'm sorry for the inconvenience. We are looking into the CSV download issue now. I will get back to you by noon tomorrow.\n\nBest regards,\nKen",
+  "key_phrases": [
+   "Thank you for contacting us",
+   "sorry for the inconvenience",
+   "get back to you by"
+  ]
+ },
+ {
+  "id": "wr-22",
+  "category": "顧客対応",
+  "level": 2,
+  "format": "email",
+  "title": "要望に応えられない場合の丁寧な断り",
+  "situation": "顧客のブラウン様から、既存のダッシュボードにリアルタイム更新を追加してほしいという要望があった。現行のアーキテクチャでは更新は5分ごとのバッチで、リアルタイム対応には大きな改修が必要で、今期のロードマップには入っていない。代わりに、更新間隔を1分に短縮することは来月中に可能。要望に感謝し、できない理由と代案を丁寧に伝えるメールを書く。",
+  "requirements": [
+   "要望への感謝を述べる",
+   "現状は5分ごとの更新で、リアルタイム対応は今期は難しいと伝える",
+   "更新間隔を1分に短縮する代案を、来月中の実施として示す",
+   "代案で問題ないかを尋ねる"
+  ],
+  "model_answer": "Dear Ms. Brown,\n\nThank you for your suggestion about real-time updates. Unfortunately, the dashboard currently refreshes every five minutes, and supporting real-time updates requires a major change that is not on our roadmap this quarter. As an alternative, we can shorten the refresh interval to one minute by the end of next month. Would this work for you?\n\nBest regards,\nKen",
+  "key_phrases": [
+   "Thank you for your suggestion",
+   "not on our roadmap",
+   "As an alternative"
+  ]
+ },
+ {
+  "id": "wr-23",
+  "category": "1on1・キャリア",
+  "level": 1,
+  "format": "slack",
+  "title": "1on1の日程をマネージャーに依頼",
+  "situation": "マネージャーのジェームズに、今月の1on1の時間をSlackで依頼する。キャリアについて相談したい。自分は火曜と木曜の午後なら空いている。30分ほどほしい。",
+  "requirements": [
+   "1on1の時間を依頼する",
+   "キャリアについて相談したいと目的を伝える",
+   "火曜か木曜の午後が空いていると伝える",
+   "30分ほどを希望する"
+  ],
+  "model_answer": "Hi James, could we schedule our 1-on-1 for this month? I'd like to talk about my career. I'm free on Tuesday or Thursday afternoon, and 30 minutes would be enough.",
+  "key_phrases": [
+   "could we schedule",
+   "I'd like to talk about",
+   "I'm free on"
+  ]
+ },
+ {
+  "id": "wr-24",
+  "category": "1on1・キャリア",
+  "level": 3,
+  "format": "email",
+  "title": "成長目標と支援をマネージャーに伝える",
+  "situation": "1on1の前に、マネージャーのクララへ事前メールを送る。今年はバックエンドが中心だったが、来年はクラウドのアーキテクチャ設計に携わりたい。そのために、(1) AWS Solutions Architectの資格を6月までに取得する、(2) 次の新規プロジェクトで設計レビューに参加する、の2つをしたい。資格の受験費用の補助と、設計レビューへの参加の調整をお願いしたい。",
+  "requirements": [
+   "1on1の前の事前共有であることを書く",
+   "来年はクラウドのアーキテクチャ設計に携わりたいという希望を伝える",
+   "6月までの資格取得と設計レビュー参加の2つの目標を書く",
+   "受験費用の補助と設計レビュー参加の調整を依頼する",
+   "挨拶と結びを入れる"
+  ],
+  "model_answer": "Hi Clara,\n\nI'd like to share a few thoughts ahead of our 1-on-1. This year I mainly worked on backend development, and next year I'd like to get more involved in cloud architecture design. To get there, I'm planning to earn the AWS Solutions Architect certification by June and to join the design reviews for our next new project.\n\nCould you help cover the exam fee and help arrange my participation in the design reviews? I'd appreciate your advice on this.\n\nBest regards,\nKen",
+  "key_phrases": [
+   "ahead of our 1-on-1",
+   "get more involved in",
+   "I'd appreciate your advice"
+  ]
+ }
+]

@@ -1,0 +1,25 @@
+{
+  "name": "it-english-coach",
+  "version": "0.1.0",
+  "displayName": "IT英語コーチ",
+  "description": "IT の現場で使う英語を、段階別のステップで練習する。英作文・ライティング・発音・スピーキングは AI（Haiku）が採点する",
+  "author": "local",
+  "tags": ["english", "learning"],
+  "permissions": {
+    "api": ["/api/apps/it-english-coach/*"],
+    "storage": true,
+    "agentTurns": true
+  },
+  "agents": ["agents/it-english-coach-grader.json"],
+  "backend": {
+    "hooks": {
+      "routes": "backend.routes:register_routes"
+    }
+  },
+  "ui": {
+    "entry": "index.mjs",
+    "pages": [
+      {"route": "/apps/it-english-coach", "label": "IT英語", "icon": "GraduationCap", "entryPoint": "index.mjs"}
+    ]
+  }
+}
