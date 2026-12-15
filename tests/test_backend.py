@@ -94,13 +94,30 @@ def unlock(ctx):
 
 class ContentTest(unittest.TestCase):
     def test_bundled_content_is_valid_and_balanced(self):
-        """同梱の教材が検査を通り、段階ごとに全種類の問題があること"""
+        """同梱の教材が検査を通り、両コースの全段階・全ステップに教材があること"""
         for kind in content_mod.FILES:
-            levels = {item["level"] for item in CONTENT[kind]}
-            self.assertEqual(levels, {1, 2, 3}, kind)
-        for lv in (1, 2, 3):
-            for step in range(1, 6):
-                self.assertGreater(len(curriculum.step_items(CONTENT, lv, step)), 0, (lv, step))
+            pairs = {(item["track"], item["level"]) for item in CONTENT[kind]}
+            self.assertEqual(pairs, {(t, lv) for t in curriculum.TRACKS for lv in (1, 2, 3)}, kind)
+        for track in curriculum.TRACKS:
+            for lv in (1, 2, 3):
+                for step in range(0, 6):
+                    self.assertGreater(len(curriculum.step_items(CONTENT, lv, step, track)), 0, (track, lv, step))
+
+    def test_every_category_has_lessons_and_phrases(self):
+        """全分野に、段階1〜3のテキストとフレーズがそろっていること"""
+        for cat in content_mod.CATEGORIES:
+            for kind in ("lessons", "phrases"):
+                levels = {x["level"] for x in CONTENT[kind] if x["category"] == cat}
+                self.assertEqual(levels, {1, 2, 3}, (cat, kind))
+
+    def test_track_is_derived_from_category(self):
+        """各教材のコースは分野から決まり、IT とビジネスの分野は重ならないこと"""
+        it = set(content_mod.TRACKS["it"]["categories"])
+        biz = set(content_mod.TRACKS["business"]["categories"])
+        self.assertFalse(it & biz)
+        for kind in content_mod.FILES:
+            for x in CONTENT[kind]:
+                self.assertEqual(x["track"], "it" if x["category"] in it else "business")
 
     def test_validate_rejects_broken_items(self):
         """壊れた教材（key が2回、best が2つ、要件不足、key_phrases 不在、id 重複）を検出すること"""
@@ -119,6 +136,21 @@ class ContentTest(unittest.TestCase):
         self.assertIn("key_phrases が model_answer にありません", problems)
         self.assertIn("重複", problems)
 
+    def test_validate_rejects_broken_lessons(self):
+        """壊れたテキスト（本文にない表現、answer 範囲外、話者なしの会話、短すぎる本文）を検出すること"""
+        data = json.loads(json.dumps(CONTENT))
+        le = next(x for x in data["lessons"] if x["passage"]["type"] == "dialogue")
+        le["expressions"][0]["en"] = "this phrase is not in the passage"
+        le["check"][0]["answer"] = 9
+        le["passage"]["lines"][0].pop("speaker", None)
+        other = next(x for x in data["lessons"] if x is not le)
+        other["passage"]["lines"] = [{"en": "Hi.", "ja": "やあ"}] * 4
+        problems = "\n".join(content_mod.validate(data))
+        self.assertIn("本文にありません", problems)
+        self.assertIn("check[0]", problems)
+        self.assertIn("speaker", problems)
+        self.assertIn("50〜400語", problems)
+
     def test_missing_file_raises(self):
         """教材ファイルが無いと ContentError になること（壊れた状態で出題しない）"""
         with self.assertRaises(content_mod.ContentError):
@@ -128,11 +160,33 @@ class ContentTest(unittest.TestCase):
 # ---------------------------------------------------------------- curriculum
 
 class CurriculumTest(unittest.TestCase):
-    def test_initially_only_stage1_step1_is_open(self):
-        """最初は段階1のステップ1だけが開いていること"""
-        ov = curriculum.overview(CONTENT, curriculum.empty_progress())
-        opened = [(s["level"], st["step"]) for s in ov for st in s["steps"] if st["open"]]
-        self.assertEqual(opened, [(1, 1)])
+    def test_initially_only_stage1_read_and_step1_are_open(self):
+        """最初は、どちらのコースも段階1の「読む」とステップ1だけが開いていること"""
+        for track in curriculum.TRACKS:
+            ov = curriculum.overview(CONTENT, curriculum.empty_progress(), track)
+            opened = [(s["level"], st["step"]) for s in ov for st in s["steps"] if st["open"]]
+            self.assertEqual(opened, [(1, 0), (1, 1)], track)
+
+    def test_read_step_does_not_gate(self):
+        """「読む」を一つもクリアしていなくても、ステップ1〜4のクリアで次の段階が開くこと"""
+        progress = curriculum.empty_progress()
+        for step in (1, 2, 3, 4):
+            for it in curriculum.step_items(CONTENT, 1, step):
+                curriculum.apply_result(progress, step, it["id"], True)
+        ov = curriculum.overview(CONTENT, progress)
+        self.assertFalse(ov[0]["steps"][0]["cleared"])
+        self.assertTrue(ov[1]["open"])
+        self.assertTrue(ov[1]["steps"][0]["open"])
+
+    def test_tracks_progress_separately(self):
+        """IT コースで段階1を修了しても、ビジネスコースの段階2は開かないこと"""
+        progress = curriculum.empty_progress()
+        for step in (1, 2, 3, 4):
+            for it in curriculum.step_items(CONTENT, 1, step, "it"):
+                curriculum.apply_result(progress, step, it["id"], True)
+        self.assertTrue(curriculum.overview(CONTENT, progress, "it")[1]["open"])
+        self.assertFalse(curriculum.overview(CONTENT, progress, "business")[1]["open"])
+        self.assertFalse(curriculum.is_open(CONTENT, progress, 1, 2, "business"))
 
     def test_clear_threshold_is_80_percent_rounded_up(self):
         """80% 切り上げに1件足りないと未クリア、届くとクリアで次が開くこと（境界値）"""
@@ -174,7 +228,7 @@ class CurriculumTest(unittest.TestCase):
         ov = curriculum.overview(CONTENT, progress)
         self.assertTrue(ov[0]["done"])
         self.assertTrue(ov[1]["open"])
-        self.assertTrue(ov[1]["steps"][0]["open"])
+        self.assertTrue(ov[1]["steps"][1]["open"])
         self.assertFalse(ov[2]["open"])
 
     def test_unlock_all_opens_everything(self):
@@ -317,9 +371,22 @@ class RoutesTest(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertEqual(len(data["stages"]), 3)
         self.assertEqual(len(data["phrases"]), len(CONTENT["phrases"]))
+        self.assertEqual([t["key"] for t in data["tracks"]], ["it", "business"])
+        self.assertEqual(len(data["lessons"]), len(CONTENT["lessons"]))
         status, data = call(routes.get_progress, ctx)
         self.assertEqual((status, data["ai"]), (200, True))
-        self.assertTrue(data["overview"][0]["steps"][0]["open"])
+        for track in ("it", "business"):
+            self.assertTrue(data["overview"][track][0]["steps"][0]["open"])
+
+    def test_lesson_result_is_recorded_and_locked_stage_refused(self):
+        """テキストの読了を記録でき、未開放の段階のテキストは断ること"""
+        ctx = make_ctx()
+        le1 = next(x for x in CONTENT["lessons"] if x["level"] == 1 and x["track"] == "business")
+        status, data = call(routes.post_result, ctx, {"step": 0, "id": le1["id"], "passed": True})
+        self.assertEqual((status, data["record"]["passed"]), (200, True))
+        le3 = next(x for x in CONTENT["lessons"] if x["level"] == 3)
+        self.assertEqual(call(routes.post_result, ctx, {"step": 0, "id": le3["id"], "passed": True})[0], 400)
+        self.assertEqual(call(routes.post_result, ctx, {"step": True, "id": le1["id"], "passed": True})[0], 400)
 
     def test_result_records_and_persists(self):
         """自動採点の結果を記録し、ストレージに保存されること"""

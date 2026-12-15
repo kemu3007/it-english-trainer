@@ -1,5 +1,581 @@
 [
  {
+  "id": "wb-01",
+  "category": "SRE・インフラ",
+  "level": 1,
+  "format": "slack",
+  "title": "オンコールの引き継ぎをSlackに書く",
+  "situation": "1週間のオンコール当番が終わり、次の担当のプリヤに #oncall チャンネルで引き継ぐ。今週はアラートが3件あり、すべて解決済み。ただし、APIゲートウェイのレイテンシ警告がときどき出ていて、チケット OPS-311 で調査中。",
+  "requirements": [
+   "プリヤに当番を引き継ぐと伝える",
+   "今週のアラートが3件で、すべて解決済みだと伝える",
+   "APIゲートウェイのレイテンシ警告が続いていて、OPS-311で調査中だと伝える"
+  ],
+  "model_answer": "Handing the pager over to @Priya. We had three alerts this week, and all of them are resolved. One thing to watch: the API gateway latency warning keeps popping up now and then. I'm looking into it in OPS-311.",
+  "key_phrases": [
+   "Handing the pager over to",
+   "all of them are resolved",
+   "One thing to watch",
+   "keeps popping up"
+  ]
+ },
+ {
+  "id": "wb-02",
+  "category": "SRE・インフラ",
+  "level": 3,
+  "format": "doc",
+  "title": "ポストモーテムの要約を書く（個人を責めない書き方）",
+  "situation": "5月14日 9:12〜9:47 の35分間、検索APIへのリクエストの約30%がタイムアウトした。原因は、設定変更でキャッシュのTTLが誤って0秒になり、すべてのリクエストがDBに直接届いて過負荷になったこと。設定変更をレビューなしで反映できる状態だった。ポストモーテム文書の要約を書く。個人を責めず、仕組みの問題として書く。対策は、設定変更のレビュー必須化（担当: Ken、来週金曜まで）と、キャッシュヒット率低下のアラート追加（担当: Mia、今週中）。",
+  "requirements": [
+   "影響（時間帯・長さ・割合）を数値で書く",
+   "原因がTTLを0秒にした設定変更だと書く",
+   "個人を責めず、レビューなしで反映できた仕組みを原因として書く",
+   "2つの対策を担当者と期限つきで書く"
+  ],
+  "model_answer": "Summary\nOn May 14, from 9:12 to 9:47 a.m. (35 minutes), about 30% of requests to the search API timed out.\n\nRoot cause\nA config change set the cache TTL to 0 seconds, so every request went straight to the database and overloaded it. Config changes could be deployed without a review, so nothing caught the mistake before it reached production.\n\nAction items\n- Require a review for all config changes (Owner: Ken, due next Friday)\n- Add an alert for a low cache hit rate (Owner: Mia, due this week)",
+  "key_phrases": [
+   "Root cause",
+   "went straight to the database",
+   "without a review",
+   "Action items"
+  ]
+ },
+ {
+  "id": "wb-03",
+  "category": "QA・テスト",
+  "level": 1,
+  "format": "ticket",
+  "title": "再現手順つきのバグチケットを書く",
+  "situation": "Androidアプリ（v5.2.0）で、プロフィール画面で写真を変更して「Save」を押すとアプリが落ちる。Pixel 7（Android 14）で5回中5回再現した。iOSでは起きない。チケットのタイトルと本文を書く。",
+  "requirements": [
+   "何が起きるかが分かるタイトルをつける",
+   "環境（アプリのバージョン・端末・OS）を書く",
+   "番号つきの再現手順を書く",
+   "期待する結果と実際の結果を分けて書く",
+   "再現率（5回中5回）と、iOSでは起きないことを書く"
+  ],
+  "model_answer": "Title: App crashes when saving a new profile photo (Android)\n\nEnvironment: App v5.2.0, Pixel 7, Android 14\n\nSteps to reproduce:\n1. Open the Profile screen.\n2. Tap \"Change photo\" and pick any image.\n3. Tap \"Save.\"\n\nExpected: The new photo is saved and shown on the profile.\nActual: The app crashes and closes.\n\nReproduced 5 out of 5 times. This doesn't happen on iOS.",
+  "key_phrases": [
+   "Steps to reproduce",
+   "5 out of 5 times",
+   "This doesn't happen on iOS"
+  ]
+ },
+ {
+  "id": "wb-04",
+  "category": "QA・テスト",
+  "level": 2,
+  "format": "doc",
+  "title": "新機能のテスト計画を書く",
+  "situation": "来月リリースする「定期購入の一時停止」機能のテスト計画を、チームの共有ドキュメントに書く。範囲はWebとモバイルアプリで、決済処理と請求書の発行は対象外。主なテスト観点は、一時停止と再開、停止中に請求されないこと、停止期間の上限（3か月）の境界値。テストは6月3日〜7日に行うので、開発チームに6月2日までにステージング環境へのデプロイをお願いしたい。",
+  "requirements": [
+   "テストの範囲と対象外を書く",
+   "3つのテスト観点を書く（上限3か月の境界値を含む）",
+   "テスト期間（6月3日〜7日）を書く",
+   "開発チームに6月2日までのステージングへのデプロイを依頼する"
+  ],
+  "model_answer": "Test Plan: Pause Subscription\n\nScope\nIn scope: web and mobile apps\nOut of scope: payment processing and invoice generation\n\nWhat we'll test\n- Pausing and resuming a subscription\n- No charges while a subscription is paused\n- The 3-month pause limit, including boundary cases (exactly 3 months, and 3 months plus 1 day)\n\nSchedule\nTesting will run from June 3 to June 7. Could the dev team deploy the feature to staging by June 2? That way we can start on time.",
+  "key_phrases": [
+   "Out of scope",
+   "boundary cases",
+   "Testing will run from",
+   "Could the dev team deploy"
+  ]
+ },
+ {
+  "id": "wb-05",
+  "category": "PM・プロダクト",
+  "level": 2,
+  "format": "email",
+  "title": "次の四半期の優先度についてステークホルダーに意見を求める",
+  "situation": "PMのナオミとして、営業・サポート・マーケティングの各リーダーにメールを送る。Q3のロードマップを決めるため、各チームが最も必要としている機能を3つまで、理由とあわせて6月10日（金）までに返信してほしい。もらった意見は6月14日の計画会議で検討し、結果を共有する。",
+  "requirements": [
+   "Q3のロードマップのために意見を求めていると伝える",
+   "必要な機能を3つまで、理由とあわせて挙げてほしいと頼む",
+   "6月10日（金）という期限を書く",
+   "6月14日の計画会議で検討し、結果を共有すると伝える"
+  ],
+  "model_answer": "Subject: Your input on Q3 priorities\n\nHi all,\n\nI'm starting to put together the Q3 roadmap, and I'd love to hear from each of your teams.\n\nCould you send me up to three features your team needs most, along with a sentence or two on why? Customer examples or numbers are especially helpful.\n\nIt would be great to have your replies by Friday, June 10. I'll review everything at our planning meeting on June 14 and share the results afterward.\n\nThanks,\nNaomi",
+  "key_phrases": [
+   "I'm starting to put together",
+   "Could you send me up to three",
+   "along with",
+   "by Friday, June 10"
+  ]
+ },
+ {
+  "id": "wb-06",
+  "category": "PM・プロダクト",
+  "level": 3,
+  "format": "slack",
+  "title": "リリースから機能を外すことをSlackで伝える",
+  "situation": "来週火曜のv4.0リリースから「チーム共有カレンダー」機能を外すことになった。負荷テストで、100人を超えるチームでは表示に8秒以上かかると分かったため。リリース自体は予定どおり行い、カレンダーは7月中旬のリリースを目指す。営業やサポートも見ている #product-updates に投稿する。すでに顧客に話していた人にお詫びし、顧客向けの説明文を今日中に共有すると書く。",
+  "requirements": [
+   "チーム共有カレンダーをv4.0から外すことを最初に伝える",
+   "理由（100人を超えるチームで8秒以上かかる）を書く",
+   "v4.0は予定どおりで、カレンダーは7月中旬を目指すと書く",
+   "顧客に話していた人へのお詫びと、今日中に説明文を共有することを書く"
+  ],
+  "model_answer": "Heads-up: we're pulling the shared team calendar from the v4.0 release next Tuesday.\n\nLoad testing showed that for teams with more than 100 people, the calendar takes over 8 seconds to load. We don't want to ship that experience to our biggest customers. The rest of v4.0 is still on track for Tuesday, and we're aiming to release the calendar in mid-July.\n\nI know some of you have already mentioned this feature to customers, and I'm sorry for the extra work this creates. I'll share a short note you can send them by the end of today.",
+  "key_phrases": [
+   "Heads-up",
+   "we're pulling",
+   "still on track",
+   "I'm sorry for the extra work",
+   "by the end of today"
+  ]
+ },
+ {
+  "id": "wb-07",
+  "category": "データ・分析",
+  "level": 1,
+  "format": "slack",
+  "title": "週次の指標をSlackで共有する",
+  "situation": "#growth チャンネルに、先週の主要指標を共有する。週間アクティブユーザーは12,400人で、前週比5%増。解約率は2.1%で変化なし。詳しくはダッシュボード（https://dash.example.com/growth）を見てほしい。",
+  "requirements": [
+   "週間アクティブユーザーが12,400人で、前週比5%増だと伝える",
+   "解約率が2.1%で変化なしだと伝える",
+   "ダッシュボードのリンクを示す"
+  ],
+  "model_answer": "Last week's numbers are in. Weekly active users came in at 12,400, up 5% from the week before. Churn held steady at 2.1%. Full details are on the dashboard: https://dash.example.com/growth",
+  "key_phrases": [
+   "came in at",
+   "up 5% from the week before",
+   "held steady at",
+   "Full details are on the dashboard"
+  ]
+ },
+ {
+  "id": "wb-08",
+  "category": "データ・分析",
+  "level": 3,
+  "format": "doc",
+  "title": "A/Bテストで効果が出なかったことを報告する",
+  "situation": "PMのジェイクが期待していた「新しい料金ページ」のA/Bテストが終わった。期間は2週間、各群約2万人。有料プランへの転換率は、現行ページ3.2%、新ページ3.3%で、差は統計的に有意でない（p = 0.41）。分析レポートの「結論と推奨」を書く。新ページを全員に展開する根拠はないが、新ページが悪いわけではないことに配慮し、次の一手として料金表をページの上の方に移すテストを提案する。",
+  "requirements": [
+   "テストの期間・規模と、両群の転換率を数値で書く",
+   "差が統計的に有意でない（p = 0.41）と書く",
+   "新ページを全員に展開する根拠はないと推奨する",
+   "新ページが悪いわけではないと配慮した書き方にする",
+   "料金表の位置を上に移す次のテストを提案する"
+  ],
+  "model_answer": "Conclusion and Recommendation\n\nWe ran the test for two weeks with about 20,000 users in each group. The conversion rate to paid plans was 3.2% for the current page and 3.3% for the new page. This difference is not statistically significant (p = 0.41).\n\nBased on this, we don't have evidence that the new page improves conversion, so we don't recommend rolling it out to everyone yet. That said, the new page didn't perform any worse, so its design is a reasonable starting point to build on.\n\nAs a next step, we suggest testing a version that moves the pricing table higher up on the page.",
+  "key_phrases": [
+   "not statistically significant",
+   "we don't have evidence that",
+   "That said",
+   "As a next step"
+  ]
+ },
+ {
+  "id": "wb-09",
+  "category": "セキュリティ",
+  "level": 2,
+  "format": "pr_comment",
+  "title": "PRでSQLインジェクションの危険を指摘する",
+  "situation": "同僚のケビンのPR #742で、検索機能がユーザーの入力をそのままSQLの文字列に連結している（例: \"... WHERE name = '\" + query + \"'\"）。SQLインジェクションの危険がある。プレースホルダを使ったパラメータ化クエリに直してほしい。マージ前に必ず直す必要があるが、責める調子にはしない。",
+  "requirements": [
+   "ユーザー入力をSQLに直接連結している箇所を指摘する",
+   "SQLインジェクションの危険があると説明する",
+   "パラメータ化クエリに直すよう提案する",
+   "マージ前に直す必要があると伝える"
+  ],
+  "model_answer": "Nice work on the search feature! One thing we need to fix before merging: this line concatenates the user's input directly into the SQL string, which opens us up to SQL injection. Someone could type something like ' OR '1'='1 and get every row back.\n\nCould you switch this to a parameterized query instead? Something like:\ndb.query(\"SELECT * FROM users WHERE name = ?\", [query])\n\nHappy to pair on it if that helps.",
+  "key_phrases": [
+   "before merging",
+   "opens us up to SQL injection",
+   "parameterized query",
+   "Happy to pair on it"
+  ]
+ },
+ {
+  "id": "wb-10",
+  "category": "セキュリティ",
+  "level": 3,
+  "format": "email",
+  "title": "セキュリティインシデントを社内に報告する",
+  "situation": "昨夜、営業部の社員の会社のノートPCが電車内で盗まれた。ディスクは暗号化されており、今朝8時にそのPCから社内システムへのアクセスをすべて無効化した。現時点で不正アクセスの形跡はないが、ログの確認は続けている。セキュリティチームのデイビッドとして、各部門の責任者にメールで報告する。社員個人を責めず、分かっていることと調査中のことを分けて書く。不審なメールやログイン通知に気づいたら security@acme.com に連絡してほしいと頼む。次の報告は明日の正午まで。",
+  "requirements": [
+   "何が起きたかを事実として書き、個人を責めない",
+   "対応済みのこと（ディスク暗号化、今朝8時のアクセス無効化）を書く",
+   "不正アクセスの形跡はないが確認中であることを書く",
+   "不審なメールやログイン通知を security@acme.com に報告するよう頼む",
+   "次の報告を明日の正午までに送ると書く"
+  ],
+  "model_answer": "Subject: Security incident: stolen company laptop\n\nHi all,\n\nI'm writing to let you know about a security incident. Last night, a company laptop used by a member of the Sales team was stolen on a train.\n\nHere's what we know so far:\n- The laptop's disk is encrypted, so the data on it can't easily be read.\n- We revoked the laptop's access to all internal systems at 8:00 a.m. today.\n- We haven't seen any signs of unauthorized access.\n\nWe're still reviewing the access logs to confirm this. In the meantime, if you or your team notice any suspicious emails or unexpected login alerts, please report them to security@acme.com right away.\n\nWe'll send the next update by noon tomorrow.\n\nBest regards,\nDavid Chen\nSecurity Team",
+  "key_phrases": [
+   "I'm writing to let you know",
+   "Here's what we know so far",
+   "We haven't seen any signs of",
+   "In the meantime",
+   "next update by noon tomorrow"
+  ]
+ },
+ {
+  "id": "wb-11",
+  "category": "面接・自己紹介",
+  "level": 1,
+  "format": "email",
+  "title": "面接のお礼メールを送る",
+  "situation": "今日の午後、Acme社のSREポジションの面接を受けた。面接官のレイチェルにお礼のメールを送る。面接で聞いた、チームのオンコール体制の改善の話が特に面白かったこと、このポジションへの関心がさらに強まったことを伝える。",
+  "requirements": [
+   "今日の面接のお礼を伝える",
+   "オンコール体制の改善の話が面白かったと伝える",
+   "このポジションへの関心がさらに強まったと伝える"
+  ],
+  "model_answer": "Subject: Thank you for today's interview\n\nHi Rachel,\n\nThank you for taking the time to meet with me this afternoon. I really enjoyed hearing about how your team is improving its on-call process. Our conversation made me even more excited about the SRE role.\n\nI look forward to hearing from you.\n\nBest,\nKen Tanaka",
+  "key_phrases": [
+   "Thank you for taking the time",
+   "I really enjoyed hearing about",
+   "even more excited about",
+   "I look forward to hearing from you"
+  ]
+ },
+ {
+  "id": "wb-12",
+  "category": "面接・自己紹介",
+  "level": 2,
+  "format": "email",
+  "title": "採用担当者に面接の候補日を返信する",
+  "situation": "海外企業の採用担当マークから、技術面接の候補日を教えてほしいというメールが来た。自分は日本にいて、来週の火曜か木曜の午前9時〜11時（日本時間）なら対応できる。準備のため、ライブコーディングがあるかと、使う言語を自分で選べるかも確認したい。",
+  "requirements": [
+   "連絡へのお礼を伝える",
+   "来週火曜か木曜の午前9〜11時（日本時間）なら対応できると伝える",
+   "ライブコーディングがあるかを質問する",
+   "使う言語を選べるかを質問する"
+  ],
+  "model_answer": "Subject: Re: Technical interview scheduling\n\nHi Mark,\n\nThanks for reaching out. I'm excited to move forward.\n\nI'm available next Tuesday or Thursday between 9 and 11 a.m. Japan time (JST). Would either of those work for the team?\n\nI also have a couple of questions so I can prepare. Will the interview include live coding? If so, would it be possible to choose the programming language?\n\nBest regards,\nYuki Sato",
+  "key_phrases": [
+   "Thanks for reaching out",
+   "I'm available next",
+   "Would either of those work",
+   "would it be possible to"
+  ]
+ },
+ {
+  "id": "wc-01",
+  "category": "ビジネスメール",
+  "level": 1,
+  "format": "email",
+  "title": "新しい担当者として取引先に挨拶する",
+  "situation": "4月1日から、取引先Bluestone社の担当を前任のMikeから引き継ぐ。先方の担当Rachelに、自分（Yuki Sato）が新しい窓口になること、質問は直接自分に送ってほしいことを伝え、来週どこかで短い電話をして挨拶したいと提案する。",
+  "requirements": [
+   "自分が4月1日から新しい窓口になると伝える",
+   "Mikeから引き継ぐことを書く",
+   "来週短い電話をしたいと提案する",
+   "挨拶と結び・署名を入れる"
+  ],
+  "model_answer": "Hi Rachel,\n\nMy name is Yuki Sato, and I'll be your new point of contact at Acme starting April 1, taking over from Mike. Please feel free to reach out to me directly with any questions.\n\nWould you have time for a quick call sometime next week? I'd love to introduce myself.\n\nBest regards,\nYuki Sato",
+  "key_phrases": [
+   "point of contact",
+   "taking over from",
+   "feel free to reach out",
+   "Would you have time for a quick call"
+  ]
+ },
+ {
+  "id": "wc-02",
+  "category": "ビジネスメール",
+  "level": 2,
+  "format": "email",
+  "title": "打ち合わせ後に決定事項と次のステップを送る",
+  "situation": "昨日、取引先Lakeview社のDanielと新しい販促キャンペーンの打ち合わせをした。決まったこと: キャンペーン開始は6月1日、予算は総額15,000ドル。次のステップ: 自分が5月10日までにスケジュール案を送り、Danielが5月15日までに商品画像を共有する。抜けがあれば知らせてほしいと頼む。",
+  "requirements": [
+   "打ち合わせのお礼を書く",
+   "決定事項（6月1日開始・予算15,000ドル）を書く",
+   "次のステップを担当者と期限つきで書く",
+   "抜けや誤りがあれば知らせてほしいと頼む"
+  ],
+  "model_answer": "Hi Daniel,\n\nThanks for your time yesterday. Here's a quick recap of what we agreed on:\n\n- The campaign will launch on June 1.\n- The total budget is $15,000.\n\nNext steps:\n- I'll send you a draft schedule by May 10.\n- You'll share the product images by May 15.\n\nPlease let me know if I missed anything.\n\nBest,\nKen",
+  "key_phrases": [
+   "Thanks for your time yesterday",
+   "quick recap",
+   "Please let me know if I missed anything"
+  ]
+ },
+ {
+  "id": "wc-03",
+  "category": "電話・オンライン会議",
+  "level": 1,
+  "format": "email",
+  "title": "オンライン会議のリンクを送る",
+  "situation": "取引先のOliviaと、来週木曜の午後3時（米国東部時間）から30分のオンライン会議をする。Teamsのリンクを送り、新しいカタログの内容を確認する会議だと伝える。都合が悪くなったら知らせてほしいと添える。",
+  "requirements": [
+   "日時（木曜午後3時 ET）とTeamsのリンクを送る",
+   "会議の時間（30分）と目的（新カタログの確認）を書く",
+   "都合が悪くなったら知らせてほしいと書く"
+  ],
+  "model_answer": "Hi Olivia,\n\nHere's the Teams link for our call on Thursday at 3 p.m. ET:\n[Teams link]\n\nWe'll spend about 30 minutes going over the new catalog. If the time no longer works for you, just let me know.\n\nThanks,\nKen",
+  "key_phrases": [
+   "Here's the Teams link",
+   "going over",
+   "no longer works for you"
+  ]
+ },
+ {
+  "id": "wc-04",
+  "category": "電話・オンライン会議",
+  "level": 2,
+  "format": "doc",
+  "title": "オンライン会議の議事録を書く",
+  "situation": "4月12日にZoomで開いた月次営業会議（参加者: Lisa、Ken、Mark、Amy、Tom）の議事録を作る。決定事項: 6月の展示会への出展を承認、ブースの予算は8,000ドル。アクション: Lisaが4月20日までに会場を予約、Kenが4月25日までに販促物の案を作る。未決事項: 配るサンプルの数は次回の会議で決める。",
+  "requirements": [
+   "会議名・日付・参加者を書く",
+   "決定事項（出展承認・予算8,000ドル）を書く",
+   "アクションを担当者と期限つきで書く",
+   "未決事項（サンプルの数は次回決定）を書く"
+  ],
+  "model_answer": "Monthly Sales Meeting – April 12 (Zoom)\nAttendees: Lisa, Ken, Mark, Amy, Tom\n\nDecisions\n- We approved exhibiting at the June trade show.\n- The booth budget is $8,000.\n\nAction items\n- Lisa: Book the venue by April 20.\n- Ken: Draft the promotional materials by April 25.\n\nOpen items\n- How many samples to hand out (to be decided at the next meeting)",
+  "key_phrases": [
+   "Action items",
+   "Open items",
+   "to be decided"
+  ]
+ },
+ {
+  "id": "wc-05",
+  "category": "プレゼン",
+  "level": 2,
+  "format": "slack",
+  "title": "同僚にプレゼンのリハーサルを頼む",
+  "situation": "金曜に取引先Harbor Foods向けのプレゼンがある。同僚のChrisに、木曜の午後に15分ほどリハーサルを聞いてもらいたい。特に料金の説明が分かりやすいかどうか意見がほしい。Slackで頼む。",
+  "requirements": [
+   "金曜にHarbor Foods向けに発表することを書く",
+   "木曜午後に15分のリハーサルを頼む",
+   "料金の説明が分かりやすいかを特に見てほしいと書く"
+  ],
+  "model_answer": "Hey Chris, I'm presenting to Harbor Foods on Friday. Would you be up for a 15-minute dry run with me on Thursday afternoon? I'd really appreciate your feedback, especially on whether the pricing section is easy to follow.",
+  "key_phrases": [
+   "Would you be up for",
+   "dry run"
+  ]
+ },
+ {
+  "id": "wc-06",
+  "category": "プレゼン",
+  "level": 3,
+  "format": "doc",
+  "title": "役員向け提案書の要旨を書く",
+  "situation": "役員会に出す提案書の冒頭に、要旨（Executive Summary）を書く。提案: 紙の請求書処理を電子請求書ツールに置き換える。現状: 月に約1,200枚の請求書を手作業で処理し、1件に平均15分かかる。効果: 処理時間を約60%減らせる見込み。費用: 初年度24,000ドル。リスク: 最初の1か月は新旧を並行して運用するため、一時的にチームの負担が増える。お願い: 5月の役員会で承認してほしい。",
+  "requirements": [
+   "提案内容（電子請求書ツールへの置き換え）を最初に書く",
+   "現状の数字（月1,200枚・1件15分）を書く",
+   "効果（約60%削減）と初年度費用（24,000ドル）を書く",
+   "並行運用による一時的な負担増というリスクを書く",
+   "5月の役員会での承認を求める"
+  ],
+  "model_answer": "Executive Summary\n\nWe propose replacing our paper-based invoice process with an e-invoicing tool. Today, our team processes about 1,200 invoices a month by hand, and each one takes an average of 15 minutes.\n\nWe expect the new tool to cut processing time by roughly 60%. The first-year cost is $24,000. One risk is that we'll need to run both systems in parallel during the first month, which will temporarily increase the team's workload.\n\nWe're asking for the board's approval at the May meeting.",
+  "key_phrases": [
+   "We propose",
+   "cut processing time by roughly 60%",
+   "run both systems in parallel",
+   "We're asking for the board's approval"
+  ]
+ },
+ {
+  "id": "wc-07",
+  "category": "交渉・商談",
+  "level": 2,
+  "format": "email",
+  "title": "見積もりの条件を確認する",
+  "situation": "印刷会社PrintProのSusanから、パンフレット5,000部の見積もり（3,200ドル）が届いた。発注の前に、送料が含まれているかと、発注から納品まで何日かかるかを確認したい。あわせて、10,000部にした場合の価格も聞く。",
+  "requirements": [
+   "見積もりのお礼を書く",
+   "3,200ドルに送料が含まれるかを聞く",
+   "発注から納品までの日数を聞く",
+   "10,000部の場合の価格を聞く"
+  ],
+  "model_answer": "Hi Susan,\n\nThank you for the quote for 5,000 brochures. Before we move forward, I have a couple of questions:\n\n1. Does the $3,200 include shipping?\n2. How long would delivery take from the date we place the order?\n\nAlso, could you let me know what the price would be for 10,000 copies?\n\nThanks again,\nKen",
+  "key_phrases": [
+   "Before we move forward",
+   "a couple of questions",
+   "what the price would be"
+  ]
+ },
+ {
+  "id": "wc-08",
+  "category": "交渉・商談",
+  "level": 3,
+  "format": "email",
+  "title": "仕入先の値上げ通知に交渉で返す",
+  "situation": "包装材の仕入先GreenpackのRobertから、7月から単価を8%上げるという連絡が来た。長く取引していて、この1年で発注量も増えている。8%を急に受け入れるのは難しい。値上げ幅を4%にするか、実施を10月まで延ばすかを提案し、来週電話で話したいと伝える。関係は大切にしたい。",
+  "requirements": [
+   "事前に知らせてくれたことへのお礼を書く",
+   "7月からの8%値上げは急には難しいと、発注量の増加にも触れて伝える",
+   "4%への縮小か10月への延期を提案する",
+   "長期的な関係を大切にしたいと書き、来週の電話を提案する"
+  ],
+  "model_answer": "Hi Robert,\n\nThank you for letting us know about the price change in advance. We understand that material costs have been rising.\n\nThat said, an 8% increase starting in July would be difficult for us to absorb on short notice, especially since our order volume has grown over the past year. Would you be open to either limiting the increase to 4% or pushing it back to October?\n\nWe value our long-term partnership and want to find a solution that works for both sides. Could we set up a call next week to discuss?\n\nBest regards,\nKen",
+  "key_phrases": [
+   "That said",
+   "difficult for us to absorb",
+   "Would you be open to",
+   "works for both sides"
+  ]
+ },
+ {
+  "id": "wc-09",
+  "category": "雑談・ネットワーキング",
+  "level": 1,
+  "format": "email",
+  "title": "交流会で知り合った人にお礼を送る",
+  "situation": "昨晩の業界交流会で話したNorthwind社のGraceにメールを送る。話せて楽しかったこと、勧めてもらった物流の本をさっそく注文したことを伝え、今後も連絡を取り合いたいと書く。",
+  "requirements": [
+   "昨晩の交流会で会えてよかったと伝える",
+   "勧めてもらった本を注文したと書く",
+   "今後も連絡を取り合いたいと書く"
+  ],
+  "model_answer": "Hi Grace,\n\nIt was great meeting you at the networking event last night. Thanks for recommending that book on logistics. I just ordered a copy!\n\nLet's keep in touch.\n\nBest,\nKen",
+  "key_phrases": [
+   "It was great meeting you",
+   "Thanks for recommending",
+   "Let's keep in touch"
+  ]
+ },
+ {
+  "id": "wc-10",
+  "category": "雑談・ネットワーキング",
+  "level": 2,
+  "format": "slack",
+  "title": "社内の二人をSlackで引き合わせる",
+  "situation": "社内Slackで、マーケティング部に新しく入ったNinaと、営業部で顧客インタビューを担当しているJoshを引き合わせる。二人とも来月の顧客アンケートに関わるので、一度気軽に話してみてはと提案し、あとは二人に任せる。",
+  "requirements": [
+   "二人を紹介したいと書く",
+   "それぞれの所属と担当を一言ずつ紹介する",
+   "来月の顧客アンケートという共通点を挙げて、話してみることを勧める",
+   "あとは二人に任せると書く"
+  ],
+  "model_answer": "Hi Nina and Josh, I wanted to introduce you two. Nina just joined the marketing team, and Josh has been running our customer interviews on the sales side. Since you'll both be working on next month's customer survey, I think it'd be worth grabbing a quick virtual coffee. I'll let you two take it from here!",
+  "key_phrases": [
+   "I wanted to introduce you two",
+   "it'd be worth",
+   "take it from here"
+  ]
+ },
+ {
+  "id": "wc-11",
+  "category": "依頼・社内調整",
+  "level": 1,
+  "format": "slack",
+  "title": "総務に会議室の予約を頼む",
+  "situation": "総務のMariaに、来週火曜の午前10時から正午まで、8人が入れる会議室を予約してほしいとSlackで頼む。取引先の来社のために使う。",
+  "requirements": [
+   "人数（8人）を書く",
+   "日時（来週火曜10時〜正午）を書く",
+   "用途（取引先の来社）を書く"
+  ],
+  "model_answer": "Hi Maria, could you book a meeting room for eight people next Tuesday from 10 a.m. to noon? It's for a client visit. Thanks so much!",
+  "key_phrases": [
+   "could you book",
+   "It's for a client visit",
+   "Thanks so much"
+  ]
+ },
+ {
+  "id": "wc-12",
+  "category": "依頼・社内調整",
+  "level": 3,
+  "format": "email",
+  "title": "繁忙期に他部署から人手を借りる",
+  "situation": "カスタマーサポート部のマネージャーとして、営業部のマネージャーDianaにメールする。11月のセールでは問い合わせが通常の約2倍になる見込みで、自部門だけでは対応しきれない。11月20日〜30日の午後だけ、営業アシスタント2名に手伝ってもらいたい。研修は自部門で行い、12月の営業の繁忙期にはサポートから手伝いを出すと申し出る。",
+  "requirements": [
+   "11月のセールで問い合わせが約2倍になる見込みだと説明する",
+   "11月20日〜30日の午後に営業アシスタント2名を借りたいと頼む",
+   "研修は自部門で行うと書く",
+   "12月の繁忙期に手伝いを出すと申し出る",
+   "相手の都合に配慮し、相談に応じると書く"
+  ],
+  "model_answer": "Hi Diana,\n\nI'm reaching out about the November sale. We're expecting about twice our usual volume of customer inquiries, and I'm concerned our team won't be able to keep up on its own.\n\nWould you be willing to lend us two of your sales assistants in the afternoons from November 20 to 30? I know this is a busy time for your team too, so we'll take care of all the training on our end. In return, we'd be happy to help your team out during your busy season in December.\n\nLet me know what you think. I'm happy to talk it through if that's easier.\n\nThanks,\nKen",
+  "key_phrases": [
+   "I'm reaching out about",
+   "Would you be willing to",
+   "on our end",
+   "In return"
+  ]
+ },
+ {
+  "id": "wc-13",
+  "category": "謝罪・クレーム対応",
+  "level": 2,
+  "format": "email",
+  "title": "請求書の金額の誤りを謝る",
+  "situation": "取引先のMr. Patelに送った3月分の請求書で、正しくは4,500ドルのところを5,400ドルと書いていた。お詫びして正しい請求書を添付し、前の請求書は破棄してほしいと伝える。再発防止として、請求処理に二重チェックを加えたことも書く。",
+  "requirements": [
+   "請求書の誤りをお詫びする",
+   "正しい金額（4,500ドル）と誤った金額（5,400ドル）を書く",
+   "正しい請求書を添付し、前のものは破棄してほしいと書く",
+   "再発防止策（二重チェック）を書く"
+  ],
+  "model_answer": "Dear Mr. Patel,\n\nI'm writing to apologize for an error on your March invoice. The amount should have been $4,500, not $5,400. I've attached a corrected invoice, so please disregard the previous one.\n\nWe've added a second review step to our billing process to prevent this from happening again. I'm sorry for any confusion this may have caused.\n\nSincerely,\nKen Mori",
+  "key_phrases": [
+   "should have been",
+   "please disregard the previous one",
+   "added a second review step"
+  ]
+ },
+ {
+  "id": "wc-14",
+  "category": "謝罪・クレーム対応",
+  "level": 3,
+  "format": "email",
+  "title": "納品遅れで開店に間に合わなかった顧客に謝る",
+  "situation": "家具販売会社の顧客担当として、カフェを経営するMs. Brooksにメールする。テーブル12台を3月1日の開店までに届ける約束だったが、自社が運送会社との手配を誤ったため届かなかった。お詫びし、原因が自社にあると認め、3月4日に全12台を届けることが確定したと伝える。おわびとして送料を全額返金し、次回の注文を15%引きにする。",
+  "requirements": [
+   "開店に間に合わなかったことを心からお詫びする",
+   "原因が自社の手配ミスだと認める",
+   "3月4日に全12台を届けると伝える",
+   "送料の全額返金と次回15%引きを提示する",
+   "直接連絡してほしいと添える"
+  ],
+  "model_answer": "Dear Ms. Brooks,\n\nI'm very sorry that your tables didn't arrive in time for your cafe's opening. I know how important that day was for you, and we let you down.\n\nThe delay was our fault. We made a mistake when arranging the shipment with our carrier. We've confirmed that all 12 tables will be delivered on March 4.\n\nTo make up for the trouble, we'll refund your shipping fee in full and give you 15% off your next order.\n\nAgain, I sincerely apologize. Please don't hesitate to contact me directly if there's anything else we can do.\n\nSincerely,\nKen Mori\nCustomer Relations, Acme Furniture",
+  "key_phrases": [
+   "we let you down",
+   "The delay was our fault",
+   "Please don't hesitate to contact me directly"
+  ]
+ },
+ {
+  "id": "wc-15",
+  "category": "出張・来客対応",
+  "level": 1,
+  "format": "email",
+  "title": "来客に当日の案内を送る",
+  "situation": "明日午前10時に来社するMr. Wilsonに、当日の案内をメールする。1階の受付で名前を伝えると入館証がもらえること、自分がそこまで迎えに行くことを書く。来客用の駐車場がないので、電車が便利だと添える。",
+  "requirements": [
+   "明日10時に会えるのを楽しみにしていると書く",
+   "1階の受付で名前を伝えると入館証がもらえると書く",
+   "自分が受付まで迎えに行くと書く",
+   "駐車場がないので電車が便利だと書く"
+  ],
+  "model_answer": "Hi Mr. Wilson,\n\nLooking forward to seeing you tomorrow at 10 a.m. When you arrive, please give your name at the front desk on the first floor, and they'll give you a visitor badge. I'll come down to meet you there.\n\nPlease note that we don't have visitor parking, so the train might be easier.\n\nSee you tomorrow,\nKen",
+  "key_phrases": [
+   "Looking forward to seeing you",
+   "visitor badge",
+   "come down to meet you"
+  ]
+ },
+ {
+  "id": "wc-16",
+  "category": "出張・来客対応",
+  "level": 3,
+  "format": "email",
+  "title": "来客の工場見学の希望を断り、代案を出す",
+  "situation": "来月来社する取引先Westfield社の役員Mr. Grantの一行から、工場の製造ラインを見学したいという希望が届いた。安全規則で社外の人は製造ラインに入れない。代わりに、見学用通路からガラス越しにライン全体を見てもらうことと、品質管理部長による30分の検査工程の説明を提案する。ほかに見たいものがあれば聞かせてほしいと添える。",
+  "requirements": [
+   "見学の希望へのお礼と、訪問を歓迎する気持ちを書く",
+   "安全規則で製造ラインには入れないと伝える",
+   "見学用通路からの見学と品質管理部長による30分の説明を提案する",
+   "ほかの希望があれば知らせてほしいと書く"
+  ],
+  "model_answer": "Dear Mr. Grant,\n\nThank you for your interest in touring our factory during your visit next month. We're looking forward to hosting you and your team.\n\nUnfortunately, our safety regulations don't allow visitors on the production floor itself. However, we'd be happy to arrange a tour along our observation corridor, where you can see the entire line through the glass. Our head of quality control could also give a 30-minute briefing on our inspection process.\n\nWe hope this works for you. If there's anything else you'd like to see or discuss during your visit, please let us know.\n\nBest regards,\nKen Mori",
+  "key_phrases": [
+   "Thank you for your interest in",
+   "don't allow visitors",
+   "we'd be happy to arrange",
+   "We hope this works for you"
+  ]
+ },
+ {
   "id": "wr-01",
   "category": "朝会・スクラム",
   "level": 1,

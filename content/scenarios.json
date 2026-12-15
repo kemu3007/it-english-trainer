@@ -925,5 +925,1091 @@
     "why": "目標、必要なスキルの助言、具体的な機会の依頼がそろっています。"
    }
   ]
+ },
+ {
+  "id": "sd-01",
+  "category": "SRE・インフラ",
+  "level": 1,
+  "situation": "オンコールの交代時間です。次の担当の Mike に引き継ぎます。昨夜はログサーバーのディスク容量アラートが2件鳴り、古いログを削除してどちらも解消済みです。",
+  "message": "Hey, anything I should know before I take the pager?",
+  "choices": [
+   {
+    "en": "Nothing big happened, I think. You can check the alert history yourself if you want.",
+    "why": "2件あったのに「たぶん何もない」とあいまいにし、確認を相手に丸投げしています。引き継ぎでは、起きたことと現状を自分から伝えます。"
+   },
+   {
+    "en": "Two disk space alerts fired overnight on the log servers. I cleared out old logs, and both are resolved now.",
+    "best": true,
+    "why": "件数・内容・対応・現状が短くそろっています。fire（アラートが鳴る）や clear out（不要なものを消す）はオンコールでよく使う言い方です。"
+   },
+   {
+    "en": "There were two alerts at last night, but they are all fixed, so no problem.",
+    "why": "at last night は誤りで、last night には前置詞を付けません。何のアラートにどう対応したかも分からず、引き継ぎとして不十分です。"
+   },
+   {
+    "en": "It was quiet, and I'm sure nothing will happen during your shift. Enjoy your easy night!",
+    "why": "実際にはアラートがあったのに伝えておらず、「何も起きない」と保証もできません。次の担当が同じ問題に備えられなくなります。"
+   }
+  ]
+ },
+ {
+  "id": "sd-02",
+  "category": "SRE・インフラ",
+  "level": 2,
+  "situation": "SRE として、木曜の深夜に本番 DB（PostgreSQL）のバージョンアップを予定しています。作業中の約2時間は DB が止まります。アプリチームのリード Lisa に、午前2時〜4時の夜間バッチを止めてもらいたいです。",
+  "message": "What do you need from our team for the database upgrade?",
+  "choices": [
+   {
+    "en": "You need to stop all your jobs on Thursday night. Those are the rules for maintenance, and we can't make any exceptions for your team.",
+    "why": "命令口調で、止める時間帯も対象も具体的ではありません。他チームへの依頼では、Could you ～ で範囲と理由を伝えます。"
+   },
+   {
+    "en": "Maybe you could stop some things sometime next week, if it's not too much trouble. The upgrade is probably going to take a while, I think.",
+    "why": "何を・いつ止めるのかがあいまいで、日程も事実と違います。相手は何をすればよいか判断できません。"
+   },
+   {
+    "en": "Could you stop the batch jobs on Thursday 2 to 4 a.m.? We need two hours downtime for the upgrade, so please make sure nothing is running.",
+    "why": "丁寧さは十分ですが、on Thursday 2 to 4 a.m. は語順が不自然です（from 2 to 4 a.m. on Thursday）。two hours downtime にも of が必要です（two hours of downtime）。"
+   },
+   {
+    "en": "Could you pause your nightly batch jobs from 2 to 4 a.m. on Thursday? The database will be down for about two hours during the upgrade.",
+    "best": true,
+    "why": "何を・いつ・なぜ（DB が止まる）がそろった依頼です。pause は「一時停止」で、作業後に再開する前提が伝わります。"
+   }
+  ]
+ },
+ {
+  "id": "sd-03",
+  "category": "SRE・インフラ",
+  "level": 3,
+  "situation": "決済機能の今月のエラーバジェットを、すでに95%使っています。PM の Mark が、新しい決済フローを今週金曜にリリースしたいと言っています。リスクを伝えつつ、代案を出したいです。",
+  "message": "Can we still ship the new checkout flow this Friday?",
+  "choices": [
+   {
+    "en": "We've used 95% of this month's error budget for checkout, so one bad release could break our SLO. Could we start with 5% of users behind a feature flag, or wait until the budget resets on the 1st?",
+    "best": true,
+    "why": "エラーバジェットの数値でリスクを示し、「フィーチャーフラグで5%から」「バジェットのリセット後」という2つの代案を出しています。Mark が選べる形で、頭ごなしの拒否になっていません。"
+   },
+   {
+    "en": "No. SRE isn't going to approve any more releases this month, and that's final. The error budget is the rule, and we don't make exceptions for anyone, including checkout.",
+    "why": "理由も代案もなく一方的に断っています。PM は判断材料を得られず、関係も悪くなります。"
+   },
+   {
+    "en": "Sure, go ahead. We're a bit over budget, but it's only one release. If something breaks over the weekend, the on-call can deal with it, so don't worry about it.",
+    "why": "SLO を外れるリスクを無視し、週末のオンコールに負担を押し付けています。SRE としてリスクを共有する役割を果たしていません。"
+   },
+   {
+    "en": "The error budget is almost gone, but that's the developers' fault, because they keep shipping buggy code. You should ask them if it's OK to release on Friday, not me.",
+    "why": "責任を開発者に転嫁し、判断も丸投げしています。誰のせいかではなく、リスクと選択肢を示します。"
+   }
+  ]
+ },
+ {
+  "id": "sd-04",
+  "category": "QA・テスト",
+  "level": 1,
+  "situation": "ステージング環境で、カートに商品を11個以上入れると合計金額が $0 になるバグを見つけ、チケット QA-215 に再現手順を書きました。開発者の Ryan に Slack で聞かれます。",
+  "message": "Can you reproduce it consistently?",
+  "choices": [
+   {
+    "en": "Yes, I can reproduce. The total becomes to $0 when I put many items in the cart on staging, and the steps are written in the ticket.",
+    "why": "reproduce は他動詞なので it が必要です（reproduce it）。becomes to も誤りで、becomes $0 / goes to $0 とします。many items では条件もあいまいです。"
+   },
+   {
+    "en": "Sometimes, maybe. It's just broken, so please fix it soon. I don't remember exactly what I did, but the cart total looked wrong yesterday.",
+    "why": "再現性も条件も分からず、開発者は調査を始められません。QA の報告では再現条件を具体的に示します。"
+   },
+   {
+    "en": "Yes, every time. On staging, if you add more than ten items to the cart, the total shows $0. The steps are in QA-215.",
+    "best": true,
+    "why": "再現性（every time）、環境、条件、手順の場所が短く伝わります。more than ten は「11個以上」の自然な言い方です。"
+   },
+   {
+    "en": "It's your code, so you should figure out how to reproduce it yourself. I already wrote the ticket, and I don't have time to explain it again.",
+    "why": "協力を拒む失礼な返答です。再現手順を共有するのは QA の大事な役割です。"
+   }
+  ]
+ },
+ {
+  "id": "sd-05",
+  "category": "QA・テスト",
+  "level": 2,
+  "situation": "開発者の Priya から、日付選択（デートピッカー）の修正がマージされたので今日テストしてほしいと言われました。回帰テストの範囲を絞るため、影響するブラウザとタイムゾーンを確認したいです。",
+  "message": "The date picker fix is merged. Could you test it today?",
+  "choices": [
+   {
+    "en": "Sure. Could you tell me which browsers does the fix affect? I want to decide what to test first before I start this afternoon.",
+    "why": "間接疑問文では語順が平叙文と同じになるので、which browsers the fix affects が正しい形です。"
+   },
+   {
+    "en": "Sure. Could you tell me which browsers and time zones the fix affects? I'd like to focus the regression tests there.",
+    "best": true,
+    "why": "引き受けたうえで、テスト範囲を決めるための情報を具体的に聞いています。間接疑問の語順（which ... the fix affects）も正しいです。"
+   },
+   {
+    "en": "Okay, I'll test it on every browser and in every time zone by the end of today. I'll let you know as soon as I find anything wrong.",
+    "why": "全ブラウザ・全タイムゾーンを今日中に終えるのは非現実的で、守れない約束になります。範囲を確認してから約束します。"
+   },
+   {
+    "en": "Why are you telling me this now? I already have way too many tickets this week, and nobody ever asks if I have time.",
+    "why": "不満をぶつけるだけで、テストを受けるかどうかも答えていません。忙しいなら、いつならできるかを伝えます。"
+   }
+  ]
+ },
+ {
+  "id": "sd-06",
+  "category": "QA・テスト",
+  "level": 3,
+  "situation": "明日のリリース判定会議。Safari で $1,000 を超える返金が失敗する未解決のバグが1件あり、他のテストはすべて合格しています。リリースするかはチームで決めますが、QA としてリスクをきちんと伝えたいです。",
+  "message": "QA, are we good to go for tomorrow's release?",
+  "choices": [
+   {
+    "en": "Yes, we're good. There's a small refund issue on Safari, but hardly anyone uses Safari anyway, so I wouldn't worry about it. Everything else passed, so let's just ship it.",
+    "why": "根拠なく影響を小さく見せています。返金はお金に関わるため、影響を正しく伝えたうえで判断を任せるべきです。"
+   },
+   {
+    "en": "No. I won't sign off on this release until every single bug is fixed, however long it takes. We should push the release back until the whole list is clean.",
+    "why": "すべてのバグの修正を条件にするのは現実的でなく、判断の余地を残していません。リスクと選択肢を示します。"
+   },
+   {
+    "en": "I'm not sure. The developers didn't fix the refund bug in time, so it's their call, not mine. You should ask them whether we can release tomorrow.",
+    "why": "責任を開発者に押し付け、QA としての見解も示していません。"
+   },
+   {
+    "en": "Almost. Everything passed except one open bug: refunds over $1,000 fail on Safari. We could hold back the refund change, or ship with a known-issue note and patch it next week. Either works, but let's decide explicitly.",
+    "best": true,
+    "why": "結論、リスクの中身、2つの選択肢、そして判断はチームで明示的に行うべきだという姿勢がそろっています。make the call は「決断する」の口語です。"
+   }
+  ]
+ },
+ {
+  "id": "sd-07",
+  "category": "PM・プロダクト",
+  "level": 1,
+  "situation": "PM として、エンジニアの Tom から次にどれをやるべきか聞かれました。CSV 出力のバグで顧客3社が作業できない状態なので、そちらを優先してほしいです。新しいフィルター機能は来週でかまいません。",
+  "message": "Which should I pick up first, the export bug or the new filter?",
+  "choices": [
+   {
+    "en": "Let's start with the export bug. It's blocking three customers. The filter can wait until next week.",
+    "best": true,
+    "why": "優先順位、理由（顧客3社が止まっている）、もう一方の扱いが短く明確です。be blocking ～ は人や作業を止めている状態を表すよく使う言い方です。"
+   },
+   {
+    "en": "Both are important, so please work on both at the same time. I'm sure you can find a way to finish them by the end of this week.",
+    "why": "優先順位を決めるのは PM の仕事です。両方同時と言われると、エンジニアは判断できません。"
+   },
+   {
+    "en": "Please start from the export bug, because customers are angry very much. The filter can wait until next week.",
+    "why": "ここでは start from ではなく start with が自然です。angry very much も語順の誤りで、very angry とします。"
+   },
+   {
+    "en": "I don't know. Just pick whichever one you like. You're the engineer, so you probably know better than I do.",
+    "why": "優先度の判断を放棄しています。顧客への影響を考えて PM が決めるべき場面です。"
+   }
+  ]
+ },
+ {
+  "id": "sd-08",
+  "category": "PM・プロダクト",
+  "level": 2,
+  "situation": "営業責任者の Laura から、Q3 のロードマップに SSO（シングルサインオン）を入れてほしいと頼まれました。すぐには約束せず、どの商談から要望が出ていて、規模はどのくらいかを教えてもらいたいです。",
+  "message": "Can we get SSO on the Q3 roadmap? A few big prospects keep asking for it.",
+  "choices": [
+   {
+    "en": "Sure, I'll add it to Q3 right away so you can tell the prospects. I'll let the engineering team know that it's a top priority.",
+    "why": "他の予定と比べもせずに約束しています。後で外すことになると、営業と顧客の信頼を失います。"
+   },
+   {
+    "en": "Could you share me which deals are asking for it? Then I can consider. I'd like to know which ones are the biggest.",
+    "why": "share me ～ は誤りで、share with me か send me とします。consider にも目的語（it）が必要です。"
+   },
+   {
+    "en": "That's good to know. Could you send me the deals asking for it and roughly how big they are? That'll help me weigh it against what's already planned for Q3.",
+    "best": true,
+    "why": "要望を受け止めたうえで、判断に必要なデータ（商談と規模）を具体的に求めています。weigh A against B は「A を B と比べて検討する」の定番表現です。"
+   },
+   {
+    "en": "The roadmap is already locked, so please don't bring new requests to me. You can email the product team next quarter if it's still a problem.",
+    "why": "ステークホルダーの要望を門前払いしています。PM は要望を集めて優先度を判断する立場です。"
+   }
+  ]
+ },
+ {
+  "id": "sd-09",
+  "category": "PM・プロダクト",
+  "level": 3,
+  "situation": "営業の VP から、大口顧客 Acme が月末までに専用レポートを作らないと解約すると言っている、と頼まれました。作るにはエンジニア2人を、他の顧客が待っている請求システム移行から外す必要があります。断りつつ、代案を出したいです。",
+  "message": "Acme says they'll churn unless we build their custom report by the end of the month. Can the team do it?",
+  "choices": [
+   {
+    "en": "No. We don't build custom features for a single customer. That's our policy, and I'm not going to make an exception, even for a customer as large as Acme.",
+    "why": "方針を盾に一方的に断っていて、解約リスクへの配慮も代案もありません。"
+   },
+   {
+    "en": "Of course. I'll have the team drop everything and get it done by the end of the month. Acme is our biggest customer, so nothing else matters right now.",
+    "why": "他の顧客が待っている作業を止める影響を無視した、無理な約束です。"
+   },
+   {
+    "en": "It's difficult, but maybe we can try something. I will see if it is possible, and I will talk to the engineers about it when I have time next week.",
+    "why": "あいまいで、結局できるのかどうか伝わりません。期待だけ持たせると、後で大きな問題になります。"
+   },
+   {
+    "en": "I understand what's at stake with Acme. But building it by month-end would mean pulling two engineers off the billing migration, which other customers are waiting on. What I can do is set up a scheduled CSV export this week, and join a call with Acme to talk through a timeline for the full report.",
+    "best": true,
+    "why": "相手の懸念を受け止め、断る理由（他の顧客への影響）を具体的に示し、今週できる代案と顧客との話し合いを提案しています。What I can do is ～ は、断ったあと代案につなげる定番表現です。"
+   }
+  ]
+ },
+ {
+  "id": "sd-10",
+  "category": "データ・分析",
+  "level": 1,
+  "situation": "マネージャーの Emma から、ダッシュボードで昨日の新規登録数が急に減っている理由を聞かれました。実は昨日分のデータはまだ取り込み中で、パイプラインは午前10時ごろに終わります。",
+  "message": "Why are yesterday's signups so low on the dashboard?",
+  "choices": [
+   {
+    "en": "The dashboard is probably wrong. I wouldn't look at it until someone from the data team has checked the numbers and told us what happened.",
+    "why": "理由を説明せずにダッシュボード自体を信用するなと言っており、不安をあおるだけです。"
+   },
+   {
+    "en": "Yesterday's data is still loading. The pipeline usually finishes around 10 a.m., so the number should look normal after that.",
+    "best": true,
+    "why": "原因（データ取り込み中）、いつ終わるか、その後の見込みが簡潔に伝わります。should はここで「～のはず」という見込みを表します。"
+   },
+   {
+    "en": "Because the data is not came yet. Please wait. I don't know when it will come, but maybe it will be okay later.",
+    "why": "is not came は誤りで、hasn't come in yet / isn't in yet とします。いつまで待てばよいかも分かりません。"
+   },
+   {
+    "en": "Signups really dropped yesterday. We should probably tell the leadership team right away and ask marketing what went wrong.",
+    "why": "データがそろっていないのに減少と断定しています。誤った報告が広がる原因になります。"
+   }
+  ]
+ },
+ {
+  "id": "sd-11",
+  "category": "データ・分析",
+  "level": 2,
+  "situation": "新しいオンボーディング画面の A/B テストを始めて2日目。PM の Jake が、登録率が4%上がっているのでもう勝ちと決めたいと言っています。計画したサンプルサイズの約3分の1しか集まっておらず、有意差はまだ出ていません。予定どおり来週水曜まで続けたいです。",
+  "message": "The new onboarding is up 4% after two days. Can we call it?",
+  "choices": [
+   {
+    "en": "It looks promising, but we only have about a third of the sample we planned, so it's not significant yet. Could we let it run until next Wednesday as planned?",
+    "best": true,
+    "why": "良い傾向は認めつつ、まだ判断できない理由（サンプル不足・有意でない）を具体的に伝え、予定どおりの継続を丁寧に頼んでいます。call it はここでは「勝敗を判定する」という口語です。"
+   },
+   {
+    "en": "Yes, 4% is a big lift, so it's definitely the winner. Let's roll it out to everyone today and tell the team that the new onboarding works.",
+    "why": "2日分のデータで有意差もないのに断定しています。早すぎる判断は誤った結論につながります。"
+   },
+   {
+    "en": "No. That's not how statistics works, so please leave this to the data team. I don't have time to explain it to you right now.",
+    "why": "相手を見下す言い方で、なぜ待つべきかも説明していません。"
+   },
+   {
+    "en": "It is promising, but the sample is not enough yet, so we should wait more until it becomes significance. Then we can decide whether to roll it out.",
+    "why": "becomes significance は誤りで、形容詞の significant を使います。wait more も、until next Wednesday のように具体的に言うほうが伝わります。"
+   }
+  ]
+ },
+ {
+  "id": "sd-12",
+  "category": "データ・分析",
+  "level": 3,
+  "situation": "先週の経営会議で「月間アクティブユーザーが20%増えた」と報告しましたが、モバイルのイベントが二重に集計されていたことに気づきました。正しくは8%増です。クエリとダッシュボードはもう直しました。今日の会議で VP にその数字をほめられました。",
+  "message": "Great work on that 20% growth number. Are we still on track?",
+  "choices": [
+   {
+    "en": "Yes, we're on track. Thanks! The growth looks great, and I think we'll hit our target for the year without any problems.",
+    "why": "誤りを知りながら訂正していません。後で発覚すると、信頼を大きく失います。"
+   },
+   {
+    "en": "The number was off because the mobile team sends messy data. That's not really on me. They should have told us that their events can be duplicated.",
+    "why": "責任を他チームに転嫁しています。まず事実を訂正し、自分が取った対応を伝えます。"
+   },
+   {
+    "en": "Thank you, but I need to correct that number. Some mobile events were counted twice, so growth was actually 8%, not 20%. I've already fixed the query and the dashboard, and I'm adding a duplicate check.",
+    "best": true,
+    "why": "冒頭で訂正を切り出し、原因・正しい数値・対応済みのこと・再発防止までそろっています。I need to correct ～ は悪い知らせを率直に伝える言い方です。"
+   },
+   {
+    "en": "Actually, the number was a little different, but it's not a big deal, so don't worry. We can just update it quietly in next month's report.",
+    "why": "20% と8% の差は小さくありません。具体的な数値を出さずにごまかすと、経営判断を誤らせます。"
+   }
+  ]
+ },
+ {
+  "id": "sd-13",
+  "category": "セキュリティ",
+  "level": 1,
+  "situation": "同僚の Alex から、本番 DB のパスワードを Slack の DM で送ってほしいと頼まれました。社内では、パスワードはチャットで共有せず、シークレット管理ツール（Vault）でアクセスを申請する決まりです。",
+  "message": "Can you just DM me the prod DB password? I need it real quick.",
+  "choices": [
+   {
+    "en": "Sure, here it is. Just delete the message after you copy it, and please don't tell anyone that I sent it to you over Slack.",
+    "why": "チャットで送ったパスワードは履歴やログに残ります。メッセージを消しても安全とは言えません。"
+   },
+   {
+    "en": "No. Don't ever ask me for that again. Passwords are not something you can just ask for in chat, and you should know that by now.",
+    "why": "断ること自体は正しいですが、きつい言い方で、代わりにどうすればよいかも示していません。"
+   },
+   {
+    "en": "Sorry, I can't share it on Slack because it's the rule. Please ask to someone else who can send you the password.",
+    "why": "ask to someone は誤りで、ask someone とします（ask は他動詞）。他の人に聞いても同じ問題が起きるので、正しい手順を案内します。"
+   },
+   {
+    "en": "Sorry, I can't send passwords over Slack. Could you request access in Vault? I'll approve it as soon as I see it.",
+    "best": true,
+    "why": "断る理由を短く伝え、正しい手順（Vault で申請）と自分ができる協力を示しています。"
+   }
+  ]
+ },
+ {
+  "id": "sd-14",
+  "category": "セキュリティ",
+  "level": 2,
+  "situation": "脆弱性スキャンで、チームが使っている画像処理ライブラリに深刻度 High の脆弱性が見つかりました。攻撃コードが公開されていて、修正版 2.4.1 が出ています。チームリードの Dan に聞かれたので、金曜までにアップデートしてほしいと伝えます。",
+  "message": "We saw the scanner alert. How urgent is it?",
+  "choices": [
+   {
+    "en": "It's super urgent! You need to stop everything and fix it right now! Nothing else matters until this library is updated, so please hurry!",
+    "why": "慌てた言い方で、深刻度や修正版の有無などの判断材料がありません。期限も具体的に伝えます。"
+   },
+   {
+    "en": "It's rated high, and there's a public exploit, but a patched version is out. Would it be possible to upgrade to 2.4.1 by Friday? I'm happy to help with testing.",
+    "best": true,
+    "why": "深刻度、攻撃コードの有無、修正版があることを伝え、期限付きで丁寧に依頼しています。テストの手伝いを申し出て、相手の負担感も下げています。"
+   },
+   {
+    "en": "Not very. You can upgrade it whenever you have some free time. I'm sure nobody will try to attack us through a small image library.",
+    "why": "攻撃コードが公開されている High の脆弱性を軽く扱っています。対応が後回しになり、リスクが残ります。"
+   },
+   {
+    "en": "It's high severity, so please upgrade the library until Friday. The new version is out, and I think that it is a good idea.",
+    "why": "until は「～までずっと」の意味で、期限には by を使います（by Friday）。急ぐ理由（攻撃コードの公開）も伝わりません。"
+   }
+  ]
+ },
+ {
+  "id": "sd-15",
+  "category": "セキュリティ",
+  "level": 3,
+  "situation": "AWS のアクセスキーが誤って公開リポジトリに push され、約2時間後の 15:40 に無効化しました。今のところ CloudTrail に不審な呼び出しは見つかっていませんが、ログの確認はまだ途中で、18時に結論を出す予定です。CTO に状況を聞かれました。",
+  "message": "What's the status on the leaked key?",
+  "choices": [
+   {
+    "en": "We revoked the key at 3:40 p.m., about two hours after it was pushed. So far CloudTrail shows no calls from unknown IPs, but we're still reviewing the logs and will have a final answer by 6 p.m. I'll send a short write-up after that.",
+    "best": true,
+    "why": "対応済みのこと、現時点で分かっていること、まだ分からないことと結論の時刻、事後報告の予定を分けて伝えています。So far ～, but ～ は途中経過を正確に伝える言い方です。"
+   },
+   {
+    "en": "Don't worry, nothing happened. It was only public for two hours, and nobody notices a key in a repo that quickly, so we are fine.",
+    "why": "ログ確認が終わっていないのに「何もなかった」と断定しています。公開されたキーは数分で悪用されることもあります。"
+   },
+   {
+    "en": "A junior engineer pushed it by mistake. I've told them many times to be careful, so I'll talk to them again and make sure it won't happen.",
+    "why": "個人を責めていて、状況報告になっていません。インシデント報告では、人ではなく事実と仕組みの問題を伝えます。"
+   },
+   {
+    "en": "We already revoked the key, so there is no more problem. We can close the incident now and move on to the next task.",
+    "why": "ログ確認が終わる前にインシデントを閉じるのは早すぎます。無効化の前に悪用された可能性が残っています。"
+   }
+  ]
+ },
+ {
+  "id": "sd-16",
+  "category": "面接・自己紹介",
+  "level": 1,
+  "situation": "英語の技術面接の冒頭で、面接官に自己紹介を求められました。バックエンドエンジニアとして5年の経験があり、主に Go と AWS を使っています。今は東京のフィンテック企業で決済 API を担当しています。",
+  "message": "So, tell me a little about yourself.",
+  "choices": [
+   {
+    "en": "I was born in Osaka. I like ramen and soccer, and my blood type is A. On weekends I usually go to a ramen shop with my friends.",
+    "why": "仕事と関係のない話だけで、面接官が知りたい経歴やスキルが伝わりません。"
+   },
+   {
+    "en": "I am backend engineer since five years, and I use Go and AWS. I work at a company in Tokyo and I make payment API.",
+    "why": "冠詞が抜けています（a backend engineer）。「5年前から」は現在完了を使い、I've been a backend engineer for five years とします。"
+   },
+   {
+    "en": "I'm a backend engineer with five years of experience, mostly with Go and AWS. Right now I work on payment APIs at a fintech company in Tokyo.",
+    "best": true,
+    "why": "職種・経験年数・技術・現在の仕事が2文にまとまっています。with five years of experience は経歴を伝える自然な言い方です。"
+   },
+   {
+    "en": "It's all on my résumé, so you can just read it there. I don't think I need to repeat everything that is already written.",
+    "why": "自己紹介を拒むのは失礼です。面接官は、要点をまとめて話す力も見ています。"
+   }
+  ]
+ },
+ {
+  "id": "sd-17",
+  "category": "面接・自己紹介",
+  "level": 2,
+  "situation": "面接官に、本番環境で Kubernetes を使った経験があるか聞かれました。仕事では ECS しか使っておらず、Kubernetes は個人プロジェクトで小さなクラスタを組んだことがあるだけです。正直に、でも前向きに答えたいです。",
+  "message": "Have you worked with Kubernetes in production?",
+  "choices": [
+   {
+    "en": "Yes, of course. I'm basically an expert in Kubernetes. I've used it in many projects, so you can ask me anything about it.",
+    "why": "経験を偽っています。続く技術的な質問ですぐに分かり、信頼を失います。"
+   },
+   {
+    "en": "No, I haven't. We only use ECS at my company, so I don't have any Kubernetes experience at all.",
+    "why": "Kubernetes の経験がないとだけ答え、ECS での実務や個人プロジェクトでの経験を伝える機会を逃しています。"
+   },
+   {
+    "en": "Not in production. But I touched Kubernetes a little in my private. I only know a few things, so please don't ask me too much.",
+    "why": "in my private は誤りで、in my free time / for a personal project とします。touched も経験を伝える語としては不自然です。"
+   },
+   {
+    "en": "Not in production, to be honest. At work we run everything on ECS, but I set up a small Kubernetes cluster for a side project, so I know the basics like deployments and services.",
+    "best": true,
+    "why": "正直に答えたうえで、仕事での近い経験と個人での経験を具体的に示しています。to be honest は率直に認めるときの自然な前置きです。"
+   }
+  ]
+ },
+ {
+  "id": "sd-18",
+  "category": "面接・自己紹介",
+  "level": 3,
+  "situation": "面接で転職理由を聞かれました。本音は、今の仕事が保守ばかりになり、上司とも合わないことです。今の会社を悪く言わず、新しいシステムの設計に関わりたいという前向きな理由として伝えたいです。",
+  "message": "Why are you looking to leave your current company?",
+  "choices": [
+   {
+    "en": "Honestly, my manager is terrible, and nobody there really knows what they're doing. I don't think I can learn anything more from them.",
+    "why": "今の職場を悪く言うと、面接官は「うちでも同じことを言うのでは」と感じます。"
+   },
+   {
+    "en": "I've learned a lot there, especially about running services at scale. But my role has become mostly maintenance, and I'd like to get back to designing new systems, which is why this position appeals to me.",
+    "best": true,
+    "why": "今の会社で得たことから入り、理由を前向きに言い換え、応募先の仕事につなげています。appeal to ～ は「～にとって魅力的だ」という表現です。"
+   },
+   {
+    "en": "Mainly for the money. I heard you pay a lot better than my company, and my current salary has not gone up for years.",
+    "why": "待遇だけを理由にすると、仕事への関心が伝わりません。給与の話は条件交渉の場面でします。"
+   },
+   {
+    "en": "Because there is no growing chance in my company, so I want to change. My job is boring now, and I want a new place.",
+    "why": "growing chance は直訳で不自然です（no room to grow / few growth opportunities）。Because ～, so ～ と接続詞を重ねるのも誤りです。"
+   }
+  ]
+ },
+ {
+  "id": "se-01",
+  "category": "ビジネスメール",
+  "level": 1,
+  "situation": "取引先のEmilyから見積書のPDFがメールで届きました。受け取ったことと、木曜までに確認して返事することを伝えます。",
+  "message": "Hi Ken, please find the quote attached. Let me know if you have any questions.",
+  "choices": [
+   {
+    "en": "Thanks, Emily. I'll look at it whenever I have some time and let you know if anything comes up on our end.",
+    "why": "whenever I have some time では、いつ返事が来るのか相手に分かりません。期限（木曜）を示しましょう。"
+   },
+   {
+    "en": "Thank you for your quote. I will check it and reply you by Thursday.",
+    "why": "reply は自動詞なので reply you ではなく reply to you です。get back to you のほうが自然です。"
+   },
+   {
+    "en": "Thanks, Emily. Got the quote. I'll review it and get back to you by Thursday.",
+    "best": true,
+    "why": "受け取ったこと、確認すること、返事の期限を短く伝えています。get back to you は「改めて連絡する」の定番表現です。"
+   },
+   {
+    "en": "OK.",
+    "why": "受け取ったかどうかも、いつ返事をするかも伝わらず、ビジネスメールとしてはそっけなさすぎます。"
+   }
+  ]
+ },
+ {
+  "id": "se-02",
+  "category": "ビジネスメール",
+  "level": 2,
+  "situation": "来週火曜10時にAcme社のMarkと打ち合わせの予定でしたが、社内の役員会と重なりました。水曜か木曜の午後に変更できないか、メールで尋ねます。",
+  "choices": [
+   {
+    "en": "I'm sorry, but something has come up on Tuesday morning. Would it be possible to move our meeting to Wednesday or Thursday afternoon?",
+    "best": true,
+    "why": "お詫び、変更が必要なこと、具体的な候補（水曜か木曜の午後）を丁寧な Would it be possible で伝えています。"
+   },
+   {
+    "en": "I can't do Tuesday anymore. Please tell me which time on Wednesday or Thursday is OK for you.",
+    "why": "お詫びがなく、こちらの都合なのに相手に指示する言い方になっています。"
+   },
+   {
+    "en": "I'm afraid I need to reschedule our meeting. Would it be possible to move it to some other day sometime soon if that works for you?",
+    "why": "丁寧ですが、候補日が示されていないため、やり取りが1往復増えます。"
+   },
+   {
+    "en": "I'm sorry, but I need to change our Tuesday meeting. Could we move it on Wednesday or Thursday afternoon?",
+    "why": "予定を「〜に移す」は move it to ～ です。move it on は誤りです。"
+   }
+  ]
+ },
+ {
+  "id": "se-03",
+  "category": "ビジネスメール",
+  "level": 3,
+  "situation": "取引先のLauraから、来週金曜締切の資料に加えて、競合調査レポートも同じ締切で作ってほしいとメールが来ました。チームに余力がなく、同じ締切では無理です。断りつつ、2週間後なら対応できると代案を出します。",
+  "message": "Could you also put together a competitor analysis by next Friday? It would really help with our board meeting.",
+  "choices": [
+   {
+    "en": "I'm afraid that's impossible. Our team is too busy with your other request, so you'll need to find someone else for this one.",
+    "why": "断る理由を相手の依頼のせいにしているうえ、代案がなく、関係を損ねます。"
+   },
+   {
+    "en": "Sure, no problem! We'll get both done by next Friday.",
+    "why": "余力がないのに引き受けると、本来の資料まで遅れる恐れがあります。守れない約束はしません。"
+   },
+   {
+    "en": "We'll do our best to get the competitor analysis done by next Friday along with the main deliverable, but we can't promise anything at this point, and it might not be finished in time for your board.",
+    "why": "引き受けるのか断るのかがはっきりせず、相手は役員会の準備を計画できません。"
+   },
+   {
+    "en": "Unfortunately, we don't have the bandwidth to take on the competitor analysis by next Friday without putting the main deliverable at risk. We could have it to you in two weeks, though. Would that still be useful for your board?",
+    "best": true,
+    "why": "できない理由を本来の成果物を守るためと説明し、具体的な代案（2週間後）を出して相手の意向を確認しています。bandwidth は「（人手・時間の）余力」の意味でよく使われます。"
+   }
+  ]
+ },
+ {
+  "id": "se-04",
+  "category": "電話・オンライン会議",
+  "level": 1,
+  "situation": "会社の代表電話に出ました。相手はBrightway社のDavidで、営業部のSarahと話したいそうですが、Sarahは会議中です。伝言を受けると申し出ます。",
+  "message": "Hi, this is David from Brightway. Could I speak with Sarah, please?",
+  "choices": [
+   {
+    "en": "Sarah is not here. Call again later.",
+    "why": "命令口調でそっけなく、伝言を受ける申し出もありません。"
+   },
+   {
+    "en": "I'm sorry, Sarah's in a meeting right now. Can I take a message?",
+    "best": true,
+    "why": "不在の理由を簡潔に伝え、take a message（伝言を受ける）と申し出ています。電話の基本形です。"
+   },
+   {
+    "en": "Sorry, Sarah is in meeting now. Can I take your message?",
+    "why": "in a meeting の a が抜けています。また伝言を受けるときは take a message と言うのが自然です。"
+   },
+   {
+    "en": "Oh, Sarah? Hmm, I'm not sure where she is. Maybe try her cell phone or send her an email instead.",
+    "why": "相手に手間を押し付けていて、会社の電話対応として不親切です。"
+   }
+  ]
+ },
+ {
+  "id": "se-05",
+  "category": "電話・オンライン会議",
+  "level": 2,
+  "situation": "Zoomの会議で、取引先のJamesが第1四半期の予算額を説明していましたが、音声が途切れて金額が聞き取れませんでした。もう一度言ってもらいます。",
+  "message": "...so the total would come to around... for the first quarter.",
+  "choices": [
+   {
+    "en": "Sorry, your voice was broken. Can you say again the total?",
+    "why": "「音声が途切れた」の直訳で your voice was broken は不自然です。また say again the total は語順が誤りで、say the total again とします。"
+   },
+   {
+    "en": "Sorry, James, I think there might be some kind of issue with the connection. Anyway, let's move on and I'll check the numbers later.",
+    "why": "大事な金額を聞き逃したまま先に進むと、認識のずれが残ります。その場で聞き直しましょう。"
+   },
+   {
+    "en": "Sorry, James, you cut out for a second there. Could you repeat the total for the first quarter?",
+    "best": true,
+    "why": "cut out は「（音声が）途切れる」の定番表現です。どこを聞き直したいか（第1四半期の合計）を具体的に頼んでいます。"
+   },
+   {
+    "en": "What? I can't hear you. Your internet is bad.",
+    "why": "相手の回線のせいだと決めつける言い方で失礼です。"
+   }
+  ]
+ },
+ {
+  "id": "se-06",
+  "category": "電話・オンライン会議",
+  "level": 3,
+  "situation": "取引先との30分の定例会議で司会をしています。残り10分なのに、相手のTomが新製品の話を長く続けていて、本題の納期確認がまだです。失礼にならないよう話を戻します。",
+  "message": "...and the other thing about the new product line is that the packaging is completely different, which I think...",
+  "choices": [
+   {
+    "en": "This is really helpful, Tom, and I'd love to hear more. Since we only have about ten minutes left, could we come back to the delivery schedule first? Maybe we can set up a separate call for the new line.",
+    "best": true,
+    "why": "相手の話を評価しつつ、残り時間を理由に本題へ戻し、新製品の話は別の場を提案しています。"
+   },
+   {
+    "en": "That sounds interesting. By the way, what do you think about the new packaging design? I'd like to hear more details.",
+    "why": "さらに脱線を広げてしまい、納期確認の時間がなくなります。"
+   },
+   {
+    "en": "Sorry to interrupt, Tom, but this topic is not in today's agenda, so I think we should not discuss about it now. Let's go back to the delivery schedule, because we only have ten minutes.",
+    "why": "discuss は他動詞なので discuss about は誤りです。「議題にある」は on the agenda です。また相手の話を突き放す印象になります。"
+   },
+   {
+    "en": "Tom, please stop. We don't have time for this.",
+    "why": "取引先に対してあまりに直接的で失礼です。"
+   }
+  ]
+ },
+ {
+  "id": "se-07",
+  "category": "プレゼン",
+  "level": 1,
+  "situation": "社内の月例会で、マーケティング部のKenとして5分間、新しい顧客アンケートの結果を発表します。冒頭の一言を選びます。",
+  "choices": [
+   {
+    "en": "Hello. My name is Ken. Today I will talk about survey. Please listen.",
+    "why": "survey に冠詞（the）が必要です。Please listen. は聞き手に命令しているようで不自然です。"
+   },
+   {
+    "en": "Hi, everyone. Sorry, I'm not very good at presentations, so this might be boring, but let's start.",
+    "why": "冒頭で自信のなさや退屈さを言うと、聞き手の期待を下げてしまいます。"
+   },
+   {
+    "en": "Hi, everyone. I'm Ken from Marketing. Today I'd like to share you the results of our new customer survey.",
+    "why": "share は「人に」を直接目的語にとれないので、share the results with you とします。"
+   },
+   {
+    "en": "Hi, everyone. I'm Ken from Marketing. Today I'd like to share the results of our new customer survey.",
+    "best": true,
+    "why": "名前・所属・テーマを一息で伝える標準的な始め方です。I'd like to share ～ は発表の導入でよく使います。"
+   }
+  ]
+ },
+ {
+  "id": "se-08",
+  "category": "プレゼン",
+  "level": 2,
+  "situation": "四半期報告のプレゼンでグラフを見せています。オンライン売上は前年同期比で18%増え、店舗売上は横ばいでした。要点を伝えます。",
+  "choices": [
+   {
+    "en": "As you can see here, online sales were increased 18% compared to last year, while store sales didn't change.",
+    "why": "increase は自動詞で「増える」なので were increased（受動態）は誤りです。increased または grew とします。"
+   },
+   {
+    "en": "As you can see here, online sales grew 18% year over year, while in-store sales stayed flat.",
+    "best": true,
+    "why": "数字と比較の基準（year over year＝前年同期比）を示し、while で対比させています。stay flat は「横ばい」です。"
+   },
+   {
+    "en": "Online sales went up a lot and store sales went down a little, so overall things look pretty good for us this quarter.",
+    "why": "店舗売上は横ばいなので事実と違い、a lot では具体的な数字も伝わりません。"
+   },
+   {
+    "en": "This graph shows a lot of numbers. Please look at it carefully and you'll understand the trend.",
+    "why": "読み取りを聞き手に任せていて、発表者として要点を言っていません。"
+   }
+  ]
+ },
+ {
+  "id": "se-09",
+  "category": "プレゼン",
+  "level": 3,
+  "situation": "役員向けに新しい在庫管理システムの導入を提案しています。CFOから導入後3年間の保守費用の総額を聞かれましたが、ベンダーの見積もりがまだ届いておらず、正確な数字が分かりません。",
+  "message": "What's the total maintenance cost over the first three years?",
+  "choices": [
+   {
+    "en": "That's a great question. I think it's probably around 200,000 dollars, more or less.",
+    "why": "根拠のない数字を出すと、役員がそれを前提に判断してしまう恐れがあります。"
+   },
+   {
+    "en": "I don't know. That's the vendor's job, not mine.",
+    "why": "責任をベンダーに押し付けていて、提案者として不適切です。"
+   },
+   {
+    "en": "That's a fair question. I don't have the exact figure yet because we're still waiting on the vendor's quote. I'll follow up with you by the end of the week.",
+    "best": true,
+    "why": "まだ分からない理由を正直に伝え、いつまでに回答するかを約束しています。follow up は「改めて連絡する」です。"
+   },
+   {
+    "en": "Sorry, I didn't prepare the number for today's meeting. Could we talk about it in next meeting after I check with the vendor and the finance team?",
+    "why": "in the next meeting と冠詞が必要です。準備不足と受け取られるうえ、回答の約束もあいまいです。"
+   }
+  ]
+ },
+ {
+  "id": "se-10",
+  "category": "交渉・商談",
+  "level": 1,
+  "situation": "展示会のブースで、来場者のLisaから100台注文したらいくらになるか聞かれました。正式な見積もりを明日メールで送ると伝えます。",
+  "message": "How much would it be if we ordered 100 units?",
+  "choices": [
+   {
+    "en": "It's cheap. Don't worry about the price.",
+    "why": "具体的な回答がなく、相手が予算を検討できません。"
+   },
+   {
+    "en": "I'm not sure. You should check our website for the price list and contact our sales team.",
+    "why": "見込み客を自分で対応せず、手間を相手に押し付けています。"
+   },
+   {
+    "en": "Let me make a quotation and send to you tomorrow by email.",
+    "why": "send の目的語 it が抜けています（send it to you）。make a quotation も put together a quote のほうが自然です。"
+   },
+   {
+    "en": "Good question. Let me put together a formal quote and email it to you tomorrow.",
+    "best": true,
+    "why": "正式な見積もりを作って明日送る、と次の行動と期限を示しています。put together は「（資料を）まとめる・作る」です。"
+   }
+  ]
+ },
+ {
+  "id": "se-11",
+  "category": "交渉・商談",
+  "level": 2,
+  "situation": "仕入先のMikeから、この型番の単価は12ドルだと提示されました。500個以上注文する場合に値引きしてもらえないか聞きます。",
+  "message": "Our price for this model is twelve dollars per unit.",
+  "choices": [
+   {
+    "en": "Thanks, Mike. If we order more than 500 units, would you be able to offer a volume discount?",
+    "best": true,
+    "why": "条件（500個以上）を示したうえで、would you be able to で丁寧に打診しています。volume discount は「数量割引」です。"
+   },
+   {
+    "en": "Thanks, Mike. We were hoping for something a little lower, but I guess twelve dollars is fine if that's your best price.",
+    "why": "交渉する前に受け入れてしまい、数量を条件に値引きを引き出す機会を逃しています。"
+   },
+   {
+    "en": "Thanks, Mike. If we will order more than 500 units, could you give us some discount?",
+    "why": "条件を表す if 節では未来のことでも現在形を使うので、If we order とします。"
+   },
+   {
+    "en": "Twelve dollars is too expensive. Give us ten dollars.",
+    "why": "一方的な要求で根拠もなく、交渉の雰囲気を悪くします。"
+   }
+  ]
+ },
+ {
+  "id": "se-12",
+  "category": "交渉・商談",
+  "level": 3,
+  "situation": "自社サービスの年間契約について、顧客のRachelから10%値下げしてくれなければ他社に乗り換えると言われました。10%は無理ですが、3年契約にしてくれれば5%まで下げられます。",
+  "message": "If you can't come down 10%, we'll have to look at other vendors.",
+  "choices": [
+   {
+    "en": "That's your decision. Our price is already fair, so we can't change anything at all.",
+    "why": "交渉の余地を自分から閉ざしていて、顧客を失う可能性が高くなります。"
+   },
+   {
+    "en": "I understand. 10% isn't something we can do, but if you're open to a three-year agreement, we could bring the price down by 5%. Would that work for your budget?",
+    "best": true,
+    "why": "できないことをはっきり言い、条件付きの譲歩（3年契約なら5%）を具体的に示して相手の反応を確かめています。"
+   },
+   {
+    "en": "I understand your situation, and we really want to keep your business. We can't do 10%, but maybe we can do something if you sign a longer contract. Let me think about it and we'll see.",
+    "why": "方向は正しいものの、条件も値引き幅もあいまいで、相手は判断できません。"
+   },
+   {
+    "en": "OK, fine. We'll give you 10% off. Please don't go to other vendors.",
+    "why": "すぐに要求をのみ、懇願するような言い方になっています。利益も交渉力も失います。"
+   }
+  ]
+ },
+ {
+  "id": "se-13",
+  "category": "雑談・ネットワーキング",
+  "level": 1,
+  "situation": "業界の交流会で、隣にいた人から話しかけられました。あなたはAcme社の物流部門で働くKenです。自己紹介します。",
+  "message": "Hi there. I don't think we've met.",
+  "choices": [
+   {
+    "en": "Yes, we didn't meet. My name is Ken, and my company is Acme.",
+    "why": "否定の文に同意するときは Yes ではなく No, I don't think so. と答えます。we didn't meet も不自然です。"
+   },
+   {
+    "en": "Hi. I'm Ken. Acme. Logistics.",
+    "why": "単語を並べるだけでは会話を続ける気がないように聞こえます。"
+   },
+   {
+    "en": "No, I don't think so. I'm Ken. I work in logistics at Acme. Nice to meet you.",
+    "best": true,
+    "why": "相手の否定文に No で同意し、名前・部門・会社を自然に伝えています。work in logistics は「物流の仕事をしている」です。"
+   },
+   {
+    "en": "No, I don't think so. I'm Ken. I'm working at the logistics department of Acme company. Nice meeting you.",
+    "why": "Acme company とは言わず、部門は in logistics と言うのが自然です。Nice meeting you. は別れ際に使うことが多い表現です。"
+   }
+  ]
+ },
+ {
+  "id": "se-14",
+  "category": "雑談・ネットワーキング",
+  "level": 2,
+  "situation": "カンファレンスの休憩中に話が盛り上がった他社のマーケティング担当Jessicaが、次のセッションに行くと言いました。今後もつながっていたいので、LinkedInでつながることを提案します。",
+  "message": "Anyway, I should probably head to the next session.",
+  "choices": [
+   {
+    "en": "OK, bye.",
+    "why": "せっかくの縁をつなぐ機会を逃しています。"
+   },
+   {
+    "en": "Me too. Give me your phone number and email.",
+    "why": "命令形でいきなり個人の連絡先を求めるのは押しが強すぎます。"
+   },
+   {
+    "en": "Same here. It was really great talking with you today. Would you mind to connect with me on LinkedIn sometime?",
+    "why": "Would you mind の後は動名詞なので to connect ではなく connecting とします。"
+   },
+   {
+    "en": "Same here. It was great talking with you. Would you mind if I connected with you on LinkedIn?",
+    "best": true,
+    "why": "話せたことへのお礼を言い、Would you mind if I ～ で相手に負担のない形で提案しています。"
+   }
+  ]
+ },
+ {
+  "id": "se-15",
+  "category": "雑談・ネットワーキング",
+  "level": 3,
+  "situation": "前職の同僚Brianは今Northwind社で働いています。自社の新しい在庫管理サービスに興味を持ちそうな、Northwindの購買部門のKarenを紹介してほしいと思っています。負担にならない形で頼みます。",
+  "message": "So, what are you working on these days?",
+  "choices": [
+   {
+    "en": "We just launched a new inventory service, actually. I was wondering if you'd be comfortable introducing me to Karen in purchasing. No pressure at all if it's not a good time.",
+    "best": true,
+    "why": "I was wondering if ～ で控えめに頼み、No pressure で断りやすい余地を残しています。紹介は相手の信用に関わるので、この配慮が大切です。"
+   },
+   {
+    "en": "We just launched a new service. You know Karen in purchasing pretty well, right? Please introduce me to her this week so I can pitch it to her team.",
+    "why": "期限まで付けて一方的に頼んでいて、相手の立場への配慮がありません。"
+   },
+   {
+    "en": "Not much. Just the usual stuff, you know.",
+    "why": "話題を広げる絶好の機会を自分から閉じています。"
+   },
+   {
+    "en": "We just launched a new service. If it's possible, I want that you introduce me to Karen in purchasing.",
+    "why": "I want that you ～ は誤りで、I'd like you to ～ とします。それでも直接的なので、紹介の依頼には I was wondering if ～ などが適しています。"
+   }
+  ]
+ },
+ {
+  "id": "se-16",
+  "category": "依頼・社内調整",
+  "level": 1,
+  "situation": "隣の部署の同僚Amyに、明日の会議で使う自分のスライドを今日中に一度見てほしいと、チャットで頼みます。",
+  "choices": [
+   {
+    "en": "Hi Amy, please check my slides. Thanks.",
+    "why": "何のスライドか、いつまでに見てほしいかが分かりません。"
+   },
+   {
+    "en": "Hi Amy, could you take a quick look at my slides for tomorrow's meeting sometime today?",
+    "best": true,
+    "why": "何を（明日の会議のスライド）、いつまでに（今日中）を Could you で丁寧に頼んでいます。take a quick look は相手の負担が軽いことも伝えます。"
+   },
+   {
+    "en": "Hi Amy, could you take a quick look to my slides for tomorrow's meeting until today?",
+    "why": "look at が正しく、look to は誤りです。また「今日中に」は until today ではなく sometime today や by the end of today です。"
+   },
+   {
+    "en": "Hi Amy, if you're not too busy and if it's not a bother, maybe at some point you could possibly look at my slides?",
+    "why": "遠慮が重なりすぎて依頼が伝わりにくく、期限も分かりません。"
+   }
+  ]
+ },
+ {
+  "id": "se-17",
+  "category": "依頼・社内調整",
+  "level": 2,
+  "situation": "今月は役員会が前倒しになりました。経理部のRyanに、毎月の経費データを通常の5日ではなく3日までに出してもらえないか頼みます。",
+  "choices": [
+   {
+    "en": "Hi Ryan, I need the expense data by the 3rd. Please make it happen.",
+    "why": "理由の説明がなく、他部署への依頼として高圧的です。"
+   },
+   {
+    "en": "Hi Ryan, if you have time, could you send the expense data a bit earlier than usual this month? No rush.",
+    "why": "期限が分からず、No rush は急ぎの事情と矛盾します。"
+   },
+   {
+    "en": "Hi Ryan, the board meeting got moved up this month. Would it be possible to get the expense data by the 3rd instead of the 5th?",
+    "best": true,
+    "why": "前倒しの理由を先に述べ、Would it be possible で具体的な日付（5日→3日）を丁寧に頼んでいます。"
+   },
+   {
+    "en": "Hi Ryan, the board meeting got moved up this month, so is it possible that you send me the expense data until the 3rd instead of the 5th?",
+    "why": "期限を表すのは by で、until は「〜までずっと」の継続です。Is it possible that you send ～ も不自然です。"
+   }
+  ]
+ },
+ {
+  "id": "se-18",
+  "category": "依頼・社内調整",
+  "level": 3,
+  "situation": "上司のNancyから、来週月曜締切の顧客提案書に加えて、新しい研修資料も今週中に作ってほしいと頼まれました。両方は無理です。どちらを優先すべきか相談し、研修資料なら翌週には仕上げられると伝えます。",
+  "message": "Can you also put together the new onboarding training materials this week?",
+  "choices": [
+   {
+    "en": "Sure, I'll do both.",
+    "why": "無理だと分かっているのに引き受けると、顧客の締切を危うくします。"
+   },
+   {
+    "en": "That's not possible. I'm already too busy with the proposal.",
+    "why": "上司の依頼を突っぱねていて、相談や代案がありません。"
+   },
+   {
+    "en": "Sure, I'll start on the training materials right away and try to get them done this week too. The client proposal will probably end up being a few days late, but I hope that's okay with you.",
+    "why": "顧客向けの締切を自分の判断で遅らせようとしていて、優先順位の相談になっていません。"
+   },
+   {
+    "en": "I'd be glad to help with the training materials, but I'm worried that taking them on this week would put the client proposal at risk. Which one should I prioritize? I could have the training materials ready by the following week.",
+    "best": true,
+    "why": "前向きな姿勢を示したうえでリスクを伝え、優先順位を上司に判断してもらい、現実的な代案も出しています。"
+   }
+  ]
+ },
+ {
+  "id": "se-19",
+  "category": "謝罪・クレーム対応",
+  "level": 1,
+  "situation": "取引先のPaulから届いた問い合わせメールに、3日間返信していませんでした。返信の冒頭でお詫びします。",
+  "choices": [
+   {
+    "en": "Hi Paul, I'm sorry for the delay in getting back to you.",
+    "best": true,
+    "why": "返信の遅れを詫びる定番の一文です。言い訳を並べず、すぐ本題に入れます。"
+   },
+   {
+    "en": "Hi Paul, I'm sorry to reply you late.",
+    "why": "reply は自動詞なので reply you は誤りです。I'm sorry for the late reply. などとします。"
+   },
+   {
+    "en": "Hi Paul, I deeply apologize from the bottom of my heart for this serious mistake.",
+    "why": "返信の遅れに対して大げさすぎ、日本語の直訳のように聞こえます。"
+   },
+   {
+    "en": "Hi Paul, I was very busy this week, so I couldn't reply.",
+    "why": "お詫びがなく、言い訳だけに聞こえます。"
+   }
+  ]
+ },
+ {
+  "id": "se-20",
+  "category": "謝罪・クレーム対応",
+  "level": 2,
+  "situation": "顧客のMs. Garciaから電話がありました。注文した青い椅子20脚のうち5脚が黒で届いたそうです。お詫びし、今週金曜までに正しい商品を送り、黒い椅子は無料で回収すると伝えます。",
+  "message": "Five of the chairs we received are black, not blue.",
+  "choices": [
+   {
+    "en": "That's strange, because our warehouse double-checks every order before it ships. Are you sure you ordered blue? Could you check your order confirmation and call us back?",
+    "why": "顧客を疑い、確認の手間まで顧客に負わせていて、苦情をさらに大きくします。注文記録はこちらで確認します。"
+   },
+   {
+    "en": "I'm very sorry about that. We'll ship five blue chairs to you by this Friday, and we'll arrange to pick up the black ones at no cost.",
+    "best": true,
+    "why": "まず謝り、何を（青い椅子5脚）、いつまでに（金曜）、どう処理するか（無料回収）を具体的に伝えています。"
+   },
+   {
+    "en": "I'm very sorry about that. We'll send five blue chairs to you by this Friday, and please send back the black ones by yourself.",
+    "why": "こちらのミスなのに返送の手間を顧客に負わせています。by yourself も「独りで」の意味になり不自然です。"
+   },
+   {
+    "en": "I'm sorry. I'll tell the warehouse team about it, and someone will contact you at some point.",
+    "why": "誰がいつ何をするのかが分からず、顧客は不安なままです。"
+   }
+  ]
+ },
+ {
+  "id": "se-21",
+  "category": "謝罪・クレーム対応",
+  "level": 3,
+  "situation": "イベント会社として運営したセミナーで会場の空調が故障し、顧客企業の担当Stevenが激怒して全額返金を求めています。規定上、全額返金はできませんが、料金の30%の返金と、次回利用時の20%割引なら提供できます。",
+  "message": "This was a disaster. I expect a full refund.",
+  "choices": [
+   {
+    "en": "Calm down, please. The air conditioning broke suddenly, which was not our fault, so we can't refund anything. We'll make sure it doesn't happen again at your next event.",
+    "why": "Calm down は怒っている相手をさらに怒らせます。会場の不備を運営側の責任ではないと言うのも不適切です。"
+   },
+   {
+    "en": "I'm sorry for the trouble, but our policy doesn't allow a full refund under any circumstances. I'm afraid that's all I can tell you about it right now.",
+    "why": "規定を盾にするだけで、相手の不満への共感も代わりの提案もありません。"
+   },
+   {
+    "en": "I completely understand your frustration, and I'm sorry the room was so uncomfortable for your guests. While we can't offer a full refund, we'd like to refund 30% of the fee and offer you 20% off your next event.",
+    "best": true,
+    "why": "相手の不満に共感して謝り、While で全額返金は無理だと伝えつつ、具体的な補償を示しています。"
+   },
+   {
+    "en": "I'm so sorry. Of course, we will give you a full refund right away.",
+    "why": "規定でできないことをその場で約束すると、後で撤回することになり、さらに信頼を失います。"
+   }
+  ]
+ },
+ {
+  "id": "se-22",
+  "category": "出張・来客対応",
+  "level": 1,
+  "situation": "オフィスの受付に、11時から田中さんと打ち合わせ予定のMr. Chenが来ました。出迎えて、少し待ってもらいます。",
+  "message": "Hi, I'm Michael Chen. I have an 11 o'clock meeting with Ms. Tanaka.",
+  "choices": [
+   {
+    "en": "Oh, you're early. Ms. Tanaka is busy, so just wait.",
+    "why": "来客に対して失礼で、歓迎の気持ちが伝わりません。"
+   },
+   {
+    "en": "Welcome, Mr. Chen. Please wait here a little. I'll call to Ms. Tanaka.",
+    "why": "電話で呼ぶときは call Ms. Tanaka で、call to は不自然です。Please wait here a little もぎこちない言い方です。"
+   },
+   {
+    "en": "Mr. Chen? Hmm, I don't see your name anywhere. Who did you say you were meeting again?",
+    "why": "相手は名前も相手も伝えています。疑うような聞き返しは来客を不安にさせます。"
+   },
+   {
+    "en": "Welcome, Mr. Chen. Please have a seat, and I'll let Ms. Tanaka know you're here.",
+    "best": true,
+    "why": "歓迎の言葉、座って待つ案内、担当者に知らせることを自然に伝えています。let ～ know you're here は受付の定番です。"
+   }
+  ]
+ },
+ {
+  "id": "se-23",
+  "category": "出張・来客対応",
+  "level": 2,
+  "situation": "出張先のホテルでチェックインしています。禁煙室を予約したのに、喫煙室の鍵を渡されました。部屋を替えてもらいます。",
+  "message": "Here's your key. You're in room 512, a smoking room.",
+  "choices": [
+   {
+    "en": "Sorry, but I booked a non-smoking room. Would it be possible to switch to one?",
+    "best": true,
+    "why": "予約内容を事実として伝え、Would it be possible で丁寧に変更を頼んでいます。"
+   },
+   {
+    "en": "Oh, a smoking room? Well... I guess it's fine. I'll just open the window.",
+    "why": "予約どおりの部屋を求める正当な機会を自分で手放しています。"
+   },
+   {
+    "en": "Sorry, but I reserved a non-smoking room. Can you change me to non-smoking room?",
+    "why": "room の前に冠詞が必要です。change me to ～ も不自然で、switch me to a non-smoking room などとします。"
+   },
+   {
+    "en": "No, no. Smoking room is not OK for me. Change it.",
+    "why": "命令口調で、冠詞（A smoking room）も抜けています。"
+   }
+  ]
+ },
+ {
+  "id": "se-24",
+  "category": "出張・来客対応",
+  "level": 3,
+  "situation": "出張でシカゴの取引先Greenfield社を訪問する予定ですが、乗り継ぎ便が欠航し、明日朝9時の会議に間に合いません。午後2時以降なら行けます。先方のJenniferに電話で伝え、午後への変更かオンライン参加を提案します。",
+  "message": "Hi, Ken! Are we still on for nine tomorrow?",
+  "choices": [
+   {
+    "en": "Hi Jennifer. My flight was canceled. It's the airline's fault, so I can't do anything about it. Let's cancel the meeting.",
+    "why": "航空会社のせいにして自分から会議を取りやめていて、相手への配慮も代案もありません。"
+   },
+   {
+    "en": "Hi Jennifer. Unfortunately, my connecting flight was canceled, so I won't make it by nine. I can be there anytime after 2 p.m. Would it work to push the meeting to the afternoon, or should I join online at nine instead?",
+    "best": true,
+    "why": "悪い知らせを先に伝え、来られる時間と2つの選択肢を示して相手に選んでもらっています。make it は「間に合う」です。"
+   },
+   {
+    "en": "Hi Jennifer. Yes, I'll be there at nine. I'll try to find another flight somehow.",
+    "why": "間に合わないと分かっているのに伝えないと、当日に相手を待たせることになります。"
+   },
+   {
+    "en": "Hi Jennifer. Unfortunately, my connecting flight was canceled, so I can't make it at nine. Please move the meeting to the afternoon, and let me know the new time. Anytime is fine for me.",
+    "why": "一方的に変更を指示しています。また実際は午後2時以降しか行けないので Anytime is fine は不正確です。"
+   }
+  ]
  }
 ]

@@ -327,5 +327,392 @@
    "gain experience",
    "over the next six months"
   ]
+ },
+ {
+  "id": "sq-01",
+  "category": "SRE・インフラ",
+  "level": 1,
+  "situation": "夜中にページャーが鳴り、オンコール担当として障害対応の通話に入った。インシデント指揮者のサムに、アラートを確認済み（ack済み）で、今ダッシュボードを見ていること、5分後に状況を伝えることを言う。",
+  "prompt_en": "Thanks for jumping on. Are you looking at the alert?",
+  "goal": "アラートをack済みであること、今ダッシュボードを見ていること、5分後に状況を報告することを言う",
+  "model_answer": "Yes, I've acked the alert, and I'm looking at the dashboards now. I'll give you an update in five minutes.",
+  "key_phrases": [
+   "I've acked the alert",
+   "I'm looking at the dashboards now",
+   "I'll give you an update in five minutes"
+  ]
+ },
+ {
+  "id": "sq-02",
+  "category": "SRE・インフラ",
+  "level": 2,
+  "situation": "新しい通知APIのSLOを決める会議。可用性の目標を99.9%にすることを提案する。これは1か月で約43分のダウンタイムまで許されるという意味だと説明し、まず1か月試して、実際のデータを見て見直すことを提案する。",
+  "prompt_en": "What availability target do you think we should set for the notification API?",
+  "goal": "可用性99.9%を提案し、月に約43分のダウンタイムに相当すると説明し、1か月試してから実データで見直すことを提案する",
+  "model_answer": "I'd suggest 99.9% availability. That gives us about 43 minutes of downtime a month, which feels realistic for a new service. Could we try it for a month and then revisit it based on the actual data?",
+  "key_phrases": [
+   "I'd suggest",
+   "That gives us about",
+   "revisit it based on"
+  ]
+ },
+ {
+  "id": "sq-03",
+  "category": "QA・テスト",
+  "level": 1,
+  "situation": "朝会で、昨夜の回帰テストの結果を報告する。450件中448件が成功し、失敗した2件は不安定な（flaky）テストで、再実行したら通った。今日は決済画面の探索的テストをする。",
+  "prompt_en": "How did the regression run go last night?",
+  "goal": "450件中448件が成功したこと、失敗2件はflakyで再実行したら通ったこと、今日は決済画面の探索的テストをすることを言う",
+  "model_answer": "It went well. 448 out of 450 tests passed. The two failures were flaky tests, and they passed when I reran them. Today I'm doing exploratory testing on the checkout page.",
+  "key_phrases": [
+   "448 out of 450",
+   "flaky tests",
+   "when I reran them"
+  ]
+ },
+ {
+  "id": "sq-04",
+  "category": "QA・テスト",
+  "level": 3,
+  "situation": "本番で起きている「パスワードリセットのメールが届かない」不具合のホットフィックスを出す直前。開発リードのダンが「1行の修正だからQAを飛ばして今すぐ出そう」と言う。急ぐ事情は理解したうえで、前回のホットフィックスも1行の変更でログインを壊したことに触れ、30分だけスモークテストをさせてほしいと頼む。",
+  "prompt_en": "It's a one-line fix. Let's just push it now and skip QA.",
+  "goal": "急ぐ事情に理解を示し、前回の1行のホットフィックスでログインが壊れたことに触れ、30分のスモークテストをしてから出すよう頼む",
+  "model_answer": "I get that we need this out fast. But the last hotfix was a one-line change too, and it broke login. Could you give me thirty minutes for a quick smoke test? I'll only cover login and password reset.",
+  "key_phrases": [
+   "I get that",
+   "it broke login",
+   "Could you give me thirty minutes"
+  ]
+ },
+ {
+  "id": "sq-05",
+  "category": "PM・プロダクト",
+  "level": 2,
+  "situation": "エンジニアのリサから、自分が提案したダークモードがまた次のスプリントに入っていない理由を聞かれた。PMとして、今四半期は解約を減らすことが最優先で、解約理由の1位が請求まわりの問題だと説明する。ダークモードは来四半期の計画で再検討すると伝える。",
+  "prompt_en": "Why didn't dark mode make it into the sprint again?",
+  "goal": "今四半期は解約を減らすことが最優先だと説明し、解約理由の1位が請求まわりだと示し、ダークモードは来四半期の計画で再検討すると伝える",
+  "model_answer": "Fair question. This quarter, our top priority is reducing churn, and billing issues are the number one reason people cancel. So that's where we're putting the team's time. I still like dark mode, and I'll bring it back up when we plan next quarter.",
+  "key_phrases": [
+   "Fair question",
+   "our top priority is",
+   "bring it back up"
+  ]
+ },
+ {
+  "id": "sq-06",
+  "category": "PM・プロダクト",
+  "level": 3,
+  "situation": "ステークホルダーとの定例会議で、モバイルアプリの新しい決済機能のリリースが2週間遅れて6月24日になると伝える。理由は、決済代行会社の審査が予定より長引いていて、承認がないと公開できないこと。マーケティングのキャンペーン日程にも影響するので、今日中に新しいスケジュールを共有すると約束する。",
+  "prompt_en": "Are we still on track for the June 10 launch?",
+  "goal": "リリースが2週間遅れて6月24日になると最初に伝え、理由（決済代行会社の審査の長期化）とマーケティングへの影響を述べ、今日中に新しいスケジュールを共有すると約束する",
+  "model_answer": "Unfortunately, no. We're pushing the launch back two weeks, to June 24. The payment provider's review is taking longer than expected, and we can't go live without their approval. I know this affects the marketing campaign, so I'll share a revised schedule with everyone by the end of today.",
+  "key_phrases": [
+   "We're pushing the launch back",
+   "taking longer than expected",
+   "I'll share a revised schedule"
+  ]
+ },
+ {
+  "id": "sq-07",
+  "category": "データ・分析",
+  "level": 1,
+  "situation": "週次ミーティングで、画面共有しているダッシュボードを説明する。右上のグラフを見てほしい。平均注文額が先月の42ドルから46ドルに上がった。送料無料の条件を50ドル以上に変えたことが主な理由だと考えている。",
+  "prompt_en": "Okay, what are we looking at here?",
+  "goal": "右上のグラフに注目してもらい、平均注文額が42ドルから46ドルに上がったこと、送料無料の条件（50ドル以上）が主な理由だと考えていることを言う",
+  "model_answer": "If you look at the chart in the top right, average order value went up from $42 last month to $46. We think it's mainly because of the new $50 minimum for free shipping.",
+  "key_phrases": [
+   "If you look at the chart",
+   "went up from",
+   "mainly because of"
+  ]
+ },
+ {
+  "id": "sq-08",
+  "category": "データ・分析",
+  "level": 2,
+  "situation": "PMのジェイクから「アクティブユーザー数をダッシュボードに出してほしい」と頼まれた。「アクティブ」の定義が人によって違うので、ログインしただけで数えるのか、プロジェクト作成などの操作をした人だけか、また日次か月次かを確認したい。",
+  "prompt_en": "Can you add active users to the dashboard? Should be pretty quick.",
+  "goal": "引き受けたうえで、ログインだけで数えるか操作をした人だけか、日次か月次かの2点を確認する",
+  "model_answer": "Sure, I can do that. Just so we're on the same page, how do you want to define active? Should we count anyone who logs in, or only people who actually do something, like create a project? And do you want daily or monthly numbers?",
+  "key_phrases": [
+   "Just so we're on the same page",
+   "how do you want to define",
+   "daily or monthly"
+  ]
+ },
+ {
+  "id": "sq-09",
+  "category": "セキュリティ",
+  "level": 2,
+  "situation": "チームミーティングで、セキュリティ担当として、全員に来週金曜までに社内ツールの多要素認証（MFA）を有効にしてもらうよう頼む。理由は、先月同じ業界の会社でパスワードの使い回しから侵入が起きたこと。設定は5分ほどで終わり、手順は社内Wikiにある。",
+  "prompt_en": "So what's this MFA thing about?",
+  "goal": "来週金曜までにMFAを有効にするよう頼み、理由（同業他社でのパスワード使い回しによる侵入）と、5分ほどで終わりWikiに手順があることを伝える",
+  "model_answer": "We're asking everyone to turn on MFA for our internal tools by next Friday. Last month, another company in our industry got breached because of a reused password, and MFA would have stopped that. It only takes about five minutes, and the steps are on the wiki.",
+  "key_phrases": [
+   "We're asking everyone to",
+   "would have stopped that",
+   "It only takes about five minutes"
+  ]
+ },
+ {
+  "id": "sq-10",
+  "category": "セキュリティ",
+  "level": 3,
+  "situation": "シニアエンジニアのグレッグから、ログを見るために本番AWSアカウントの管理者権限がほしいと頼まれた。セキュリティ担当として、管理者権限は付与できないと伝える。相手を疑っているのではなく、作業に必要な権限だけを渡す方針だと説明し、CloudWatch Logsの読み取り専用ロールなら今日中に用意できると提案する。相手の経験を軽んじない言い方にする。",
+  "prompt_en": "I just need admin on the prod account so I can check some logs. Can you set that up?",
+  "goal": "管理者権限は付与できないと伝え、相手を疑っているのではなく必要な権限だけを渡す方針だと説明し、CloudWatch Logsの読み取り専用ロールを今日中に用意すると提案する",
+  "model_answer": "I can't give you admin on prod, and it's not a question of trust. We only give people the access a task actually needs. How about I set up a read-only role for CloudWatch Logs by the end of today? Would that cover what you need?",
+  "key_phrases": [
+   "it's not a question of trust",
+   "the access a task actually needs",
+   "How about I set up",
+   "Would that cover what you need"
+  ]
+ },
+ {
+  "id": "sq-11",
+  "category": "面接・自己紹介",
+  "level": 1,
+  "situation": "面接の最後に「何か質問はありますか」と聞かれた。チームの人数と、新しく入ったエンジニアが最初の1か月でどんな仕事をすることが多いかを聞きたい。",
+  "prompt_en": "We have a few minutes left. Do you have any questions for us?",
+  "goal": "質問が2つあると伝え、チームの人数と、新しく入ったエンジニアが最初の1か月で何をすることが多いかを聞く",
+  "model_answer": "Yes, I have two questions. How big is the team? And what does a new engineer usually work on in their first month?",
+  "key_phrases": [
+   "I have two questions",
+   "How big is the team",
+   "in their first month"
+  ]
+ },
+ {
+  "id": "sq-12",
+  "category": "面接・自己紹介",
+  "level": 3,
+  "situation": "面接で「仕事で失敗した経験と、そこから学んだことを話してください」と聞かれた。前職で、本番でDBマイグレーションを実行した際、少量のデータでしかテストしていなかったため、テーブルがロックされて15分間注文が止まった。すぐにロールバックし、以後は本番規模のデータでリハーサルするようにし、それをチームのチェックリストにした。自分のミスだと認め、学びを具体的に話す。",
+  "prompt_en": "Tell me about a time you made a mistake at work and what you learned from it.",
+  "goal": "自分のミスだと認め、マイグレーションで15分間注文が止まったこと、すぐロールバックしたこと、本番規模のデータでのリハーサルをチームのチェックリストにしたことを話す",
+  "model_answer": "At my last job, I ran a database migration that locked a key table, and orders stopped for fifteen minutes. I'd only tested it on a small dataset, which was my mistake. I rolled it back right away. Since then, I always rehearse migrations on production-sized data, and I turned that into a checklist for the team.",
+  "key_phrases": [
+   "which was my mistake",
+   "I rolled it back right away",
+   "Since then"
+  ]
+ },
+ {
+  "id": "sr-01",
+  "category": "ビジネスメール",
+  "level": 1,
+  "situation": "取引先のLauraに電話をかけた。30分前に見積書を添付したメールを送ったので、届いているか確認してもらい、質問があれば知らせてほしいと伝える。",
+  "prompt_en": "Hi Ken, what can I do for you?",
+  "goal": "見積書を添付したメールを送ったこと、届いているか確認してほしいこと、質問があれば知らせてほしいことを言う",
+  "model_answer": "Hi Laura. I just sent you an email with the quote attached. Could you check if you got it? If you have any questions, just let me know.",
+  "key_phrases": [
+   "with the quote attached",
+   "Could you check if you got it"
+  ]
+ },
+ {
+  "id": "sr-02",
+  "category": "ビジネスメール",
+  "level": 2,
+  "situation": "上司のKarenの席に行く。取引先Harbor Foodsに値引きを提案するメールの下書きを作った。送る前に、押しが強すぎる印象にならないか見てほしい。今日の5時までには送りたい。",
+  "prompt_en": "Hey, did you need something?",
+  "goal": "値引き提案メールの下書きを作ったこと、押しが強すぎないか見てほしいこと、今日の5時までに送りたいことを言う",
+  "model_answer": "Yes, do you have a minute? I've drafted an email to Harbor Foods about the discount offer. Before I send it, could you look it over and tell me if the tone sounds too pushy? I'd like to send it out by five today.",
+  "key_phrases": [
+   "do you have a minute",
+   "look it over",
+   "sounds too pushy"
+  ]
+ },
+ {
+  "id": "sr-03",
+  "category": "電話・オンライン会議",
+  "level": 1,
+  "situation": "社内のオンライン会議の司会をしている。開始時刻の10時になったが、Markがまだ入っていない。参加のお礼を言い、あと2分待ってから始めると伝える。",
+  "goal": "参加へのお礼、Markがまだ来ていないこと、2分待ってから始めることを言う",
+  "model_answer": "Hi, everyone. Thanks for joining. It looks like Mark isn't here yet, so let's give him two more minutes before we get started.",
+  "key_phrases": [
+   "Thanks for joining",
+   "give him two more minutes",
+   "before we get started"
+  ]
+ },
+ {
+  "id": "sr-04",
+  "category": "電話・オンライン会議",
+  "level": 3,
+  "situation": "取引先との電話会議で、相手のJasonが新製品の発売を8月から6月に前倒ししようと提案した。自社工場の生産能力が足りず、6月だと初回出荷が予定の半分になってしまう。相手の意図に理解を示しつつ反対し、7月中旬なら全量を出荷できると提案する。",
+  "prompt_en": "I think we should move the launch up to June. What do you think?",
+  "goal": "6月にしたい理由に理解を示し、生産能力不足で初回出荷が半分になると懸念を伝え、7月中旬を代案として出す",
+  "model_answer": "I see why June is appealing, but I'm a bit concerned. Our factory doesn't have enough capacity yet, so a June launch would mean shipping only half of the first order. Would mid-July work instead? That would give us time to ship the full volume.",
+  "key_phrases": [
+   "I see why",
+   "I'm a bit concerned",
+   "Would mid-July work instead"
+  ]
+ },
+ {
+  "id": "sr-05",
+  "category": "プレゼン",
+  "level": 2,
+  "situation": "取引先向けに新サービスを紹介するプレゼンを始める。時間は約20分。構成は「現在の課題」「サービスの概要」「料金」の3つで、質問は最後にまとめて受けたい。",
+  "prompt_en": "Whenever you're ready.",
+  "goal": "3つの構成（課題・概要・料金）、所要時間の約20分、質問は最後に受けることを言う",
+  "model_answer": "Thank you. Today I'll walk you through three things: the challenges you're facing now, an overview of our service, and our pricing. It should take about 20 minutes, and I'll save some time for questions at the end.",
+  "key_phrases": [
+   "walk you through",
+   "save some time for questions at the end"
+  ]
+ },
+ {
+  "id": "sr-06",
+  "category": "プレゼン",
+  "level": 3,
+  "situation": "四半期報告のプレゼンで、新規顧客数の結果を話す。目標500社に対し実績は380社（76%）で未達。主な原因は春のキャンペーンの開始が3週間遅れたこと。次の四半期はキャンペーンを早めに始め、営業担当を2人増やす。",
+  "prompt_en": "Let's move on to new customer acquisition.",
+  "goal": "目標未達を率直に認め、380社・目標500社・76%の数字、原因（キャンペーンの3週間遅れ）、対策（早期開始と営業2人増員）を言う",
+  "model_answer": "I'll be upfront: we fell short of our target this quarter. We gained 380 new customers against a goal of 500, which is 76%. The main reason was that our spring campaign launched three weeks late. Next quarter, we'll start the campaign earlier and add two more sales reps.",
+  "key_phrases": [
+   "I'll be upfront",
+   "fell short of our target",
+   "against a goal of"
+  ]
+ },
+ {
+  "id": "sr-07",
+  "category": "交渉・商談",
+  "level": 2,
+  "situation": "新規の見込み客で、事務用品の購入を担当しているMs. Leeと初めての商談。自社サービスの説明を求められたが、先に相手のニーズを知りたい。今の仕入先の不満な点、毎月のおおよその注文量、切り替えたい時期を聞く。",
+  "prompt_en": "So, tell me how your service could help us.",
+  "goal": "説明の前にニーズを聞きたいと伝え、今の仕入先の不満、毎月の注文量、切り替え希望時期の3つを質問する",
+  "model_answer": "Sure. Before I get into that, I'd like to understand your needs a bit better. What isn't working well with your current supplier? Roughly how much do you order each month? And when would you ideally like to switch?",
+  "key_phrases": [
+   "Before I get into that",
+   "understand your needs a bit better",
+   "Roughly how much"
+  ]
+ },
+ {
+  "id": "sr-08",
+  "category": "交渉・商談",
+  "level": 3,
+  "situation": "顧客から、支払期限を請求から30日後ではなく60日後にしてほしいと言われた。60日は自社の資金繰り上難しい。年間契約を更新してくれるなら45日にはできる、と条件付きで提案する。",
+  "prompt_en": "We'd like to move our payment terms from 30 to 60 days.",
+  "goal": "相手の事情に理解を示し、60日は難しいと伝え、年間契約の更新を条件に45日を提案して相手の意向を聞く",
+  "model_answer": "I understand cash flow matters for you. Unfortunately, 60 days would be hard for us to manage. What we could do is extend the terms to 45 days if you renew your annual contract. Would that be something you could consider?",
+  "key_phrases": [
+   "What we could do is",
+   "if you renew",
+   "Would that be something you could consider"
+  ]
+ },
+ {
+  "id": "sr-09",
+  "category": "雑談・ネットワーキング",
+  "level": 1,
+  "situation": "月曜の朝、同僚に週末どうだったか聞かれた。家族とキャンプに行った。少し雨が降ったが楽しかった。相手の週末についても聞き返す。",
+  "prompt_en": "Morning! How was your weekend?",
+  "goal": "家族とキャンプに行ったこと、少し雨だったが楽しかったことを言い、相手の週末を聞き返す",
+  "model_answer": "Pretty good, thanks! I went camping with my family. It rained a bit, but we still had a lot of fun. How about you? Did you do anything fun?",
+  "key_phrases": [
+   "went camping with my family",
+   "How about you"
+  ]
+ },
+ {
+  "id": "sr-10",
+  "category": "雑談・ネットワーキング",
+  "level": 2,
+  "situation": "業界の交流会で、Samが小売チェーンでサプライチェーンを担当していると言った。自分も食品メーカーで物流をしているので共通点がある。最近いちばん大変なことは何かを聞いて会話を広げる。",
+  "prompt_en": "I handle supply chain for a retail chain.",
+  "goal": "共通点があると反応し、自分が食品メーカーで物流をしていると言い、最近いちばん大変なことを質問する",
+  "model_answer": "Oh, nice! We actually have a lot in common. I work in logistics at a food manufacturer. What's been the biggest challenge for you lately?",
+  "key_phrases": [
+   "We actually have a lot in common",
+   "What's been the biggest challenge"
+  ]
+ },
+ {
+  "id": "sr-11",
+  "category": "依頼・社内調整",
+  "level": 1,
+  "situation": "歯医者の予約があり、これから1時間ほど席を外す。3時ごろに戻る。隣の席のTomに、その間に自分あての電話があったら出て、用件をメモしておいてほしいと頼む。",
+  "prompt_en": "Hey, what's up?",
+  "goal": "歯医者で出かけること、3時ごろ戻ること、留守中の電話に出て用件をメモしてほしいことを言う",
+  "model_answer": "Hey Tom, I'm heading out for a dentist appointment. I'll be back around three. Could you pick up my calls while I'm gone? Just jot down a message if anyone calls.",
+  "key_phrases": [
+   "I'm heading out",
+   "while I'm gone",
+   "jot down"
+  ]
+ },
+ {
+  "id": "sr-12",
+  "category": "依頼・社内調整",
+  "level": 2,
+  "situation": "商品企画の定例会議で、カスタマーサポート部のPaulから必要なものはあるかと聞かれた。毎週月曜に、前の週の問い合わせ上位5件を共有してほしい。どの改善から手をつけるか決めるのに使いたい。形式は簡単なリストで十分。",
+  "prompt_en": "Is there anything you need from the support team?",
+  "goal": "毎週月曜に前週の問い合わせ上位5件を共有してほしいこと、改善の優先順位を決めるのに使うこと、簡単なリストでよいことを言う",
+  "model_answer": "Yes, one thing. Could your team share the top five customer inquiries from the previous week every Monday? It would help us decide which product improvements to tackle first. A simple list would be perfect, nothing fancy.",
+  "key_phrases": [
+   "It would help us decide",
+   "tackle first",
+   "nothing fancy"
+  ]
+ },
+ {
+  "id": "sr-13",
+  "category": "謝罪・クレーム対応",
+  "level": 2,
+  "situation": "社内会議に10分遅れて入った。直前の顧客との電話が長引いたため。遅れたことを謝って理由を短く言い、自分を待たずに続けてほしい、議事メモで追いつくと伝える。",
+  "prompt_en": "Oh, hi Ken. We just started on the budget item.",
+  "goal": "遅刻のお詫び、理由（顧客との電話が長引いた）、そのまま進めてほしいこと、メモで追いつくことを言う",
+  "model_answer": "Sorry I'm late, everyone. My call with a client ran over. Please don't let me hold you up. I'll catch up from the notes.",
+  "key_phrases": [
+   "Sorry I'm late",
+   "ran over",
+   "don't let me hold you up"
+  ]
+ },
+ {
+  "id": "sr-14",
+  "category": "謝罪・クレーム対応",
+  "level": 3,
+  "situation": "研修サービス会社の担当として、顧客企業の人事担当Ms. Fosterから苦情の電話を受けた。先週の研修で講師が30分遅刻し、内容も短くなったという。講師に事実を確認済みで、弁解の余地はない。お詫びし、短くなった分を補う無料の60分オンライン研修を提案し、明日までに日程の候補をメールすると伝える。",
+  "prompt_en": "Your trainer showed up 30 minutes late, and we lost a big part of the session.",
+  "goal": "心からお詫びし、事実を確認済みで弁解の余地がないと認め、無料の60分オンライン研修を提案し、明日までに候補日をメールすると言う",
+  "model_answer": "I'm truly sorry about that, Ms. Foster. I've confirmed with the trainer what happened, and there's no excuse for it. To cover what you missed, we'd like to offer a free 60-minute online session. I'll email you a few possible dates by tomorrow.",
+  "key_phrases": [
+   "there's no excuse for it",
+   "To cover what you missed",
+   "a few possible dates"
+  ]
+ },
+ {
+  "id": "sr-15",
+  "category": "出張・来客対応",
+  "level": 1,
+  "situation": "大阪の空港の到着ロビーに、来客のMs. Adamsを迎えに来た。歓迎の挨拶をし、フライトはどうだったか聞き、荷物を持つと申し出て、車はすぐ外にあると伝える。",
+  "prompt_en": "Hi! You must be Ken.",
+  "goal": "歓迎の挨拶、フライトの感想を聞くこと、荷物を持つ申し出、車がすぐ外にあることを言う",
+  "model_answer": "Yes, that's me. Welcome to Osaka, Ms. Adams! How was your flight? Here, let me help you with your bag. The car is just outside.",
+  "key_phrases": [
+   "How was your flight",
+   "let me help you with your bag"
+  ]
+ },
+ {
+  "id": "sr-16",
+  "category": "出張・来客対応",
+  "level": 3,
+  "situation": "出張の最終日、取引先のMr. Russellから今夜の夕食に誘われた。明日の朝早い便で帰国するので断りたい。誘いへの感謝を伝え、理由を言って丁寧に断り、次に彼が東京に来たときには自分がごちそうすると申し出る。",
+  "prompt_en": "We'd love to take you out to dinner tonight. Are you free?",
+  "goal": "誘いに感謝し、明朝の早い便を理由に断り、次に東京に来たときは自分がごちそうすると言う",
+  "model_answer": "That's so kind of you, thank you. Unfortunately, I have an early flight tomorrow morning, so I need to turn in early tonight. I hope you understand. Next time you're in Tokyo, though, dinner's on me.",
+  "key_phrases": [
+   "That's so kind of you",
+   "I hope you understand",
+   "dinner's on me"
+  ]
  }
 ]

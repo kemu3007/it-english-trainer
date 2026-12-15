@@ -28,7 +28,7 @@ export const css = `
 .iec .stage{margin-bottom:22px}
 .iec .stage-head{display:flex;align-items:baseline;gap:10px;margin:0 0 10px}
 .iec .stage-head h2{margin:0;font-size:18px}
-.iec .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.iec .steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 .iec .step{text-align:left;display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:12px;background:var(--panel);min-height:150px}
 .iec .step .num{font-size:11px;opacity:.6;letter-spacing:.04em}
 .iec .step strong{font-size:15px}
@@ -87,5 +87,25 @@ export const css = `
 .iec .met-ok{color:var(--ok)}.iec .met-ng{color:var(--ng)}
 .iec .list li{padding:10px 0;border-bottom:1px solid var(--border);list-style:none}
 .iec .list{padding:0;margin:0}
+/* track switch */
+.iec .tracks{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}
+.iec .tracks button{flex:1 1 220px;text-align:left;padding:12px 14px;border-radius:12px}
+.iec .tracks button[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel2))}
+.iec .tracks strong{display:block;font-size:15px}
+/* lessons */
+.iec .lesson-row{width:100%;text-align:left;display:flex;flex-direction:column;gap:4px;background:transparent;border-color:transparent;padding:6px 4px}
+.iec .lesson-row:hover:not(:disabled){background:var(--panel2)}
+.iec .passage{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.iec .pline{display:flex;gap:12px;align-items:flex-start}
+.iec .speaker{flex:none;min-width:72px;font-weight:650;font-size:13px;opacity:.8;padding-top:2px}
+.iec .pbody{flex:1}
+.iec .pen{font-size:16px;line-height:1.7;cursor:pointer}
+.iec .pja{font-size:13px;opacity:.75;margin-top:2px}
+.iec .passage-email,.iec .passage-document,.iec .passage-slack{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.iec .key{color:var(--key)}
+.iec .vocab{border-collapse:collapse;width:100%}
+.iec .vocab td{padding:6px 8px;border-top:1px solid var(--border)}
+.iec .check-q{margin-bottom:14px}
+.iec .choice.picked{border-color:var(--accent)}
 @media (max-width:820px){.iec .steps{grid-template-columns:1fr 1fr}.iec .choices{grid-template-columns:1fr}.iec header{flex-wrap:wrap;padding:10px 16px}.iec main{padding:16px}}
 `;

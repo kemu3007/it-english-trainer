@@ -2,7 +2,7 @@
 
 進捗はアプリのストレージ（キー progress）に保存する。採点結果は
 サーバー側で記録する（画面から合否を送らせない AI 採点のステップ 2・3・5）。
-自動採点のステップ 1・4 だけは、画面の判定結果を受け取って記録する。
+自動採点のステップ 0（読む）・1・4 だけは、画面の判定結果を受け取って記録する。
 """
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from aiohttp import web
 
 from . import curriculum, grader, speech
-from .content import ContentError, find, load_content
+from .content import TRACKS, ContentError, find, load_content
 
 CONTENT_DIR = pathlib.Path(__file__).resolve().parent.parent / "content"
 AI_TIMEOUT = 90
@@ -129,9 +129,9 @@ def _item(kind: str, item_id) -> dict:
     return item
 
 
-async def _require_open(level: int, step: int) -> None:
+async def _require_open(item: dict, step: int) -> None:
     progress = await load_progress()
-    if not curriculum.is_open(content(), progress, level, step):
+    if not curriculum.is_open(content(), progress, item["level"], step, item.get("track", "it")):
         raise ValueError("このステップはまだ開いていません。前のステップをクリアしてください。")
 
 
@@ -168,27 +168,31 @@ async def _audio_text(body: dict) -> str:
 async def get_content(request, ctx):
     async def run():
         data = content()
-        return {"stages": curriculum.STAGES, "steps": curriculum.STEPS, **data}
+        tracks = [{"key": k, "title": t["title"], "desc": t["desc"], "categories": t["categories"]}
+                  for k, t in TRACKS.items()]
+        return {"stages": curriculum.STAGES, "steps": curriculum.STEPS, "tracks": tracks, **data}
     return await respond(request, ctx, run)
 
 
 async def get_progress(request, ctx):
     async def run():
         progress = await load_progress()
-        return {"overview": curriculum.overview(content(), progress), "records": progress["records"],
+        return {"overview": {t: curriculum.overview(content(), progress, t) for t in curriculum.TRACKS},
+                "records": progress["records"],
                 "unlock_all": progress["unlock_all"], "ai": getattr(ctx, "turns", None) is not None}
     return await respond(request, ctx, run)
 
 
 async def post_result(request, ctx):
-    """自動採点（ステップ 1・4）の結果を記録する。"""
+    """自動採点（ステップ 0・1・4）の結果を記録する。"""
     async def run():
         body = await json_body(request)
         step = body.get("step")
-        if step not in (1, 4):
+        kinds = {0: "lessons", 1: "phrases", 4: "scenarios"}
+        if isinstance(step, bool) or step not in kinds:
             raise ValueError("このステップの結果は記録できません。")
-        item = _item("phrases" if step == 1 else "scenarios", body.get("id"))
-        await _require_open(item["level"], step)
+        item = _item(kinds[step], body.get("id"))
+        await _require_open(item, step)
         rec = await record(step, item["id"], body.get("passed") is True, None)
         return {"record": rec}
     return await respond(request, ctx, run, "english_write")
@@ -223,7 +227,7 @@ async def post_grade_say(request, ctx):
     async def run():
         body = await json_body(request)
         phrase = _item("phrases", body.get("id"))
-        await _require_open(phrase["level"], 2)
+        await _require_open(phrase, 2)
         result = grader.parse("translate", await ask_ai(ctx, grader.translate_prompt(phrase, body.get("answer"))))
         result["record"] = await record(2, phrase["id"], result["passed"], result["score"])
         result["model"] = phrase["en"]
@@ -236,7 +240,7 @@ async def post_grade_reading(request, ctx):
     async def run():
         body = await json_body(request)
         phrase = _item("phrases", body.get("id"))
-        await _require_open(phrase["level"], 3)
+        await _require_open(phrase, 3)
         heard = await _audio_text(body)
         diff = speech.word_diff(phrase["en"], heard)
         result = grader.parse("reading", await ask_ai(ctx, grader.reading_prompt(phrase, heard, diff)))
@@ -255,7 +259,7 @@ async def post_grade_writing(request, ctx):
     async def run():
         body = await json_body(request)
         task = _item("writing", body.get("id"))
-        await _require_open(task["level"], 5)
+        await _require_open(task, 5)
         reply = await ask_ai(ctx, grader.writing_prompt(task, body.get("answer")))
         result = grader.parse("writing", reply, requirements=len(task["requirements"]))
         result["record"] = await record(5, task["id"], result["passed"], result["score"])
@@ -267,7 +271,7 @@ async def post_grade_speaking(request, ctx):
     async def run():
         body = await json_body(request)
         task = _item("speaking", body.get("id"))
-        await _require_open(task["level"], 5)
+        await _require_open(task, 5)
         heard = await _audio_text(body)
         result = grader.parse("speaking", await ask_ai(ctx, grader.speaking_prompt(task, heard)))
         result["heard"] = heard
