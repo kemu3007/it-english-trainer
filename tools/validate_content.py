@@ -23,12 +23,13 @@ def main() -> int:
         for line in exc.problems:
             print(" -", line)
         return 1
-    for name in ("phrases", "scenarios", "writing", "speaking"):
+    for name in ("lessons", "phrases", "scenarios", "writing", "speaking"):
         items = data[name]
-        levels = {}
+        counts = {}
         for item in items:
-            levels[item["level"]] = levels.get(item["level"], 0) + 1
-        print(f"{name}: {len(items)} 件 {dict(sorted(levels.items()))}")
+            k = f"{item['track']}-{item['level']}"
+            counts[k] = counts.get(k, 0) + 1
+        print(f"{name}: {len(items)} 件 {dict(sorted(counts.items()))}")
     return 0
 
 

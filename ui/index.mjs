@@ -1,26 +1,30 @@
-// IT英語コーチ: 段階マップ → ステップの練習 → 結果。フレーズ集と設定のタブ。
+// IT英語コーチ: コース（IT ポジション / ビジネス英語）→ 段階マップ → ステップ → 結果。テキスト・フレーズ集・設定のタブ。
 import React,{useState,useEffect} from 'react';
 import {useAppApi} from '@kirocrew/app-sdk';
 import {css} from './styles.mjs';
 import {buildQueue,learnMode,errorText} from './logic.mjs';
 import {base,LearnQ,SayQ,PronQ,SceneQ,WritingQ,SpeakingQ} from './questions.mjs';
+import {LessonList,LessonView} from './lesson.mjs';
 const h=React.createElement;
 
-export const TABS=[['learn','学習'],['phrases','フレーズ集'],['settings','設定']];
+export const TABS=[['learn','学習'],['text','テキスト'],['phrases','フレーズ集'],['settings','設定']];
 export const SESSION_SIZE={1:10,2:5,3:5,4:8,5:3};
 
-export function stepPool(content,level,step){
- if(step<=3)return content.phrases.filter(p=>p.level===level).map(p=>({...p,kind:'phrase'}));
- if(step===4)return content.scenarios.filter(s=>s.level===level).map(s=>({...s,kind:'scenario'}));
- return [...content.writing.filter(w=>w.level===level).map(w=>({...w,kind:'writing'})),
-  ...content.speaking.filter(s=>s.level===level).map(s=>({...s,kind:'speaking'}))];
+const pick=(items,level,track)=>(items||[]).filter(x=>x.level===level&&(x.track||'it')===track);
+export function stepPool(content,level,step,track='it'){
+ if(step===0)return pick(content.lessons,level,track).map(x=>({...x,kind:'lesson'}));
+ if(step<=3)return pick(content.phrases,level,track).map(p=>({...p,kind:'phrase'}));
+ if(step===4)return pick(content.scenarios,level,track).map(s=>({...s,kind:'scenario'}));
+ return [...pick(content.writing,level,track).map(w=>({...w,kind:'writing'})),
+  ...pick(content.speaking,level,track).map(s=>({...s,kind:'speaking'}))];
 }
 
 export default function EnglishCoach(){
  const api=useAppApi();
  const [tab,setTab]=useState('learn');
  const [content,setContent]=useState(null),[progress,setProgress]=useState(null),[error,setError]=useState('');
- const [session,setSession]=useState(null); // {level, step}
+ const [session,setSession]=useState(null); // {level, step, track}
+ const [track,setTrack]=useState('it');
  async function loadProgress(){try{setProgress(await api.get(base+'/progress'))}catch(e){setError(errorText(e))}}
  useEffect(()=>{(async()=>{try{setContent(await api.get(base+'/content'));await loadProgress()}catch(e){setError(errorText(e))}})()},[api]);
  const ready=content&&progress;
@@ -32,15 +36,23 @@ export default function EnglishCoach(){
    error?h('p',{className:'notice error',role:'alert'},error):null,
    !ready?(error?null:h('p',{className:'notice'},'読み込み中…')):
    session?h(Session,{api,content,progress,...session,onExit:()=>{setSession(null);loadProgress()}}):
-   tab==='learn'?h(StageMap,{progress,onStart:(level,step)=>setSession({level,step})}):
-   tab==='phrases'?h(Phrasebook,{content,progress}):
+   tab==='learn'?h(StageMap,{content,progress,track,setTrack,onStart:(level,step)=>setSession({level,step,track})}):
+   tab==='text'?h(Textbook,{api,content,progress,track,setTrack,reload:loadProgress}):
+   tab==='phrases'?h(Phrasebook,{content,progress,track,setTrack}):
    h(Settings,{api,progress,reload:loadProgress})));
 }
 
-function StageMap({progress,onStart}){
+export function TrackSwitch({content,track,setTrack}){
+ return h('div',{className:'tracks',role:'group','aria-label':'コース'},(content.tracks||[]).map(t=>
+  h('button',{key:t.key,type:'button','aria-pressed':track===t.key,onClick:()=>setTrack(t.key)},
+   h('strong',null,t.title),h('span',{className:'muted small'},t.desc))));
+}
+
+function StageMap({content,progress,track,setTrack,onStart}){
  return h('div',null,
+  h(TrackSwitch,{content,track,setTrack}),
   progress.ai?null:h('p',{className:'notice error'},'AI 採点を使うには、アプリの詳細画面で権限（agentTurns）を承認してください。'),
-  progress.overview.map(stage=>h('section',{key:stage.level,className:'stage'},
+  progress.overview[track].map(stage=>h('section',{key:stage.level,className:'stage'},
    h('div',{className:'stage-head'},h('h2',null,'段階 '+stage.level+'　'+stage.title),h('span',{className:'muted small'},stage.desc),
     stage.done?h('span',{className:'badge ok'},'修了'):!stage.open?h('span',{className:'badge'},'🔒 前の段階のステップ1〜4をクリアで開放'):null),
    h('div',{className:'steps'},stage.steps.map(st=>{
@@ -56,8 +68,42 @@ function StageMap({progress,onStart}){
    })))));
 }
 
-function Session({api,content,progress,level,step,onExit}){
- const [queue]=useState(()=>buildQueue(stepPool(content,level,step),progress.records,step,SESSION_SIZE[step]));
+// ステップ 0（読む）: その段階のテキスト一覧 → 本文。未読を先に並べる。
+function ReadStep({api,content,progress,level,track,onExit}){
+ const [open,setOpen]=useState(null),[records,setRecords]=useState(progress.records);
+ const stage=content.stages.find(s=>s.level===level);
+ const lessons=stepPool(content,level,0,track).slice().sort((a,b)=>Number(!!(records['0:'+a.id]||{}).passed)-Number(!!(records['0:'+b.id]||{}).passed));
+ if(open)return h(LessonView,{lesson:open,api,onBack:()=>setOpen(null),
+  onDone:passed=>{if(passed)setRecords({...records,['0:'+open.id]:{passed:true}})}});
+ return h('div',{className:'card'},
+  h('div',{className:'spread'},h('h2',null,'段階 '+level+' '+stage.title+' / STEP 0 読む'),
+   h('button',{type:'button',className:'small ghost',onClick:onExit},'段階マップに戻る')),
+  h('p',{className:'muted small'},'テキストを読んでから練習に進むと、表現が定着しやすくなります。確認問題に全問正解で読了です。'),
+  h(LessonList,{lessons,records,onOpen:setOpen}));
+}
+
+function Textbook({api,content,progress,track,setTrack,reload}){
+ const [level,setLevel]=useState(1),[cat,setCat]=useState(''),[open,setOpen]=useState(null);
+ const t=(content.tracks||[]).find(x=>x.key===track)||{categories:[]};
+ if(open)return h(LessonView,{lesson:open,api,onBack:()=>{setOpen(null);reload()}});
+ const list=stepPool(content,level,0,track).filter(le=>!cat||le.category===cat);
+ return h('div',null,
+  h(TrackSwitch,{content,track,setTrack:k=>{setTrack(k);setCat('')}}),
+  h('div',{className:'card row'},
+   [1,2,3].map(lv=>h('button',{key:lv,type:'button','aria-pressed':level===lv,className:level===lv?'primary':'',onClick:()=>setLevel(lv)},'段階 '+lv)),
+   h('select',{value:cat,onChange:e=>setCat(e.target.value),'aria-label':'分野'},h('option',{value:''},'すべての分野'),
+    t.categories.map(c=>h('option',{key:c,value:c},c))),
+   h('span',{className:'muted small'},list.length+' 課')),
+  h('div',{className:'card'},h(LessonList,{lessons:list,records:progress.records,onOpen:setOpen})));
+}
+
+function Session({api,content,progress,level,step,track='it',onExit}){
+ if(step===0)return h(ReadStep,{api,content,progress,level,track,onExit});
+ return h(Practice,{api,content,progress,level,step,track,onExit});
+}
+
+function Practice({api,content,progress,level,step,track,onExit}){
+ const [queue]=useState(()=>buildQueue(stepPool(content,level,step,track),progress.records,step,SESSION_SIZE[step]));
  const [index,setIndex]=useState(0),[results,setResults]=useState([]),[answered,setAnswered]=useState(false);
  const stepInfo=content.steps.find(s=>s.step===step),stage=content.stages.find(s=>s.level===level);
  if(!queue.length)return h('div',{className:'card'},h('p',null,'このステップには問題がありません。'),h('button',{type:'button',onClick:onExit},'戻る'));
@@ -87,12 +133,14 @@ function Session({api,content,progress,level,step,onExit}){
   view);
 }
 
-function Phrasebook({content,progress}){
+function Phrasebook({content,progress,track,setTrack}){
  const [level,setLevel]=useState(1),[cat,setCat]=useState('');
- const cats=[...new Set(content.phrases.map(p=>p.category))];
- const list=content.phrases.filter(p=>p.level===level&&(!cat||p.category===cat));
+ const mine=content.phrases.filter(p=>(p.track||'it')===track);
+ const cats=[...new Set(mine.map(p=>p.category))];
+ const list=mine.filter(p=>p.level===level&&(!cat||p.category===cat));
  const mark=p=>[1,2,3].filter(s=>(progress.records[s+':'+p.id]||{}).passed);
  return h('div',null,
+  h(TrackSwitch,{content,track,setTrack:k=>{setTrack(k);setCat('')}}),
   h('div',{className:'card row'},
    [1,2,3].map(lv=>h('button',{key:lv,type:'button','aria-pressed':level===lv,className:level===lv?'primary':'',onClick:()=>setLevel(lv)},'段階 '+lv)),
    h('select',{value:cat,onChange:e=>setCat(e.target.value),'aria-label':'分野'},h('option',{value:''},'すべての分野'),cats.map(c=>h('option',{key:c,value:c},c))),

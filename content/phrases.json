@@ -1798,5 +1798,2105 @@
   ],
   "note": "should have ＋ 過去分詞で「～すべきだった」。should of は音が似たよくある誤りです。振り返りと反省を伝えるときに使います。",
   "pron": "should have は「シュダヴ」と have が弱く、asked を強く「アスクト」で語尾は t の音。clarification は ca を強く、wasn't sure は t を止めて「ワズンシュア」。"
+ },
+ {
+  "id": "pc-01",
+  "category": "SRE・インフラ",
+  "level": 1,
+  "ja": "p99レイテンシはもう正常に戻りました。",
+  "en": "The p99 latency is back to normal now.",
+  "key": "back to",
+  "distractors": [
+   "return to",
+   "back in",
+   "back on"
+  ],
+  "note": "be back to normal で「正常に戻っている」状態を表します。障害やアラートの収束を伝える定番の一言。return を使うなら has returned to normal です。",
+  "pron": "latency は LAY-ten-cy で頭を強く「レイテンスィ」。back to は「バットゥ」と k を飲み込み、normal は NOR を強く。"
+ },
+ {
+  "id": "pc-02",
+  "category": "SRE・インフラ",
+  "level": 1,
+  "ja": "今週は私がオンコール担当なので、何か壊れたら連絡してください。",
+  "en": "I'm on call this week, so ping me if anything breaks.",
+  "key": "on call",
+  "distractors": [
+   "in call",
+   "at call",
+   "by call"
+  ],
+  "note": "be on call で「オンコール当番である」。名詞の前では on-call rotation / on-call shift とハイフンでつなぎます。",
+  "pron": "on call は「オンコール」とつなげ、call を強く。call の a は口を縦に開く [ɔː] で「コール」より「カォール」に近い音。"
+ },
+ {
+  "id": "pc-03",
+  "category": "SRE・インフラ",
+  "level": 1,
+  "ja": "新しい設定を反映するにはPodを再起動する必要があります。",
+  "en": "We need to restart the pod to apply the new config.",
+  "key": "to apply",
+  "distractors": [
+   "for applying",
+   "for apply",
+   "to applying"
+  ],
+  "note": "「～するために」は to 不定詞。for ～ing で目的を言うのは日本人に多い誤りです。config は configuration の口語。",
+  "pron": "restart は re-START で後ろを強く。apply は a-PPLY で「アプライ」の「ライ」を強く。config は CON-fig で頭にアクセント。"
+ },
+ {
+  "id": "pc-04",
+  "category": "SRE・インフラ",
+  "level": 1,
+  "ja": "午前3時にアラートが鳴りましたが、誤検知でした。",
+  "en": "The alert fired at 3 a.m., but it was a false positive.",
+  "key": "false positive",
+  "distractors": [
+   "wrong positive",
+   "mistake alert",
+   "false negative"
+  ],
+  "note": "監視で「問題がないのに鳴った」ものは false positive。逆に「問題があるのに鳴らなかった」は false negative。アラートが鳴るは fire を使います。",
+  "pron": "false は「フォールス」で l を舌先で。positive は PO-si-tive で頭を強く「パズィティヴ」。a.m. は「エイエム」と両方はっきり。"
+ },
+ {
+  "id": "pc-05",
+  "category": "SRE・インフラ",
+  "level": 2,
+  "ja": "ワーカーのPodのメモリ上限を2GBに上げてもらえますか？",
+  "en": "Could you increase the memory limit for the worker pods to 2 GB?",
+  "key": "increase",
+  "distractors": [
+   "rise",
+   "raise up",
+   "increasing"
+  ],
+  "note": "「～を上げる」は他動詞 increase（または raise）。rise は自動詞なので目的語を取れません。「2GBに」は to 2 GB、「2GB分」なら by 2 GB。",
+  "pron": "動詞の increase は in-CREASE で後ろを強く（名詞は IN-crease）。Could you は「クッジュ」とつなげます。GB は「ジービー」。"
+ },
+ {
+  "id": "pc-06",
+  "category": "SRE・インフラ",
+  "level": 2,
+  "ja": "今月は想定より速いペースでエラーバジェットを使い切りつつあります。",
+  "en": "We're burning through our error budget faster than expected this month.",
+  "key": "burning through",
+  "distractors": [
+   "burning out",
+   "burning up of",
+   "burning away"
+  ],
+  "note": "burn through は「（予算・資源を）どんどん使い果たす」。SLO の error budget の消費状況を共有するときによく使います。faster than expected は「予想より速く」。",
+  "pron": "burning の ur は舌を丸める [ɝː]。through は th で舌先を歯に当てて「スルー」。budget は BUD-get で頭を強く「バジェット」。"
+ },
+ {
+  "id": "pc-07",
+  "category": "SRE・インフラ",
+  "level": 2,
+  "ja": "初めてのオンコール当番の前に、ランブックに目を通しておいてもらえますか？",
+  "en": "Would you mind reviewing the runbook before your first on-call shift?",
+  "key": "Would you mind reviewing",
+  "distractors": [
+   "Would you mind to review",
+   "Would you mind review",
+   "Would you mind if review"
+  ],
+  "note": "Would you mind の後ろは動名詞（～ing）。to 不定詞は使えません。runbook は障害時などの対応手順書。",
+  "pron": "Would you は「ウッジュ」、mind は「マインd」と d を軽く。runbook は RUN-book で頭を強く。on-call は call を強く。"
+ },
+ {
+  "id": "pc-08",
+  "category": "SRE・インフラ",
+  "level": 3,
+  "ja": "率直に言うと、誰も対応しないアラートで人を呼び出し続けていて、チームが疲弊しています。",
+  "en": "To be blunt, we keep paging people for alerts nobody acts on, and it's burning out the team.",
+  "key": "acts on",
+  "distractors": [
+   "acts for",
+   "acts to",
+   "acts at"
+  ],
+  "note": "act on ～ は「～に基づいて行動する・対応する」。alerts nobody acts on は関係代名詞の省略で、前置詞 on が文末に残ります。To be blunt は耳の痛い指摘の前置き。",
+  "pron": "blunt は「ブラント」で u は短い [ʌ]。acts on は「アクツォン」とつなげます。paging は PAY-ging で「ペイジング」。"
+ },
+ {
+  "id": "pc-09",
+  "category": "SRE・インフラ",
+  "level": 3,
+  "ja": "単一障害点を解消するまでは、SLOを99.99%に上げるのはやめておきたいです。",
+  "en": "I wouldn't raise the SLO to 99.99% until we've fixed the single point of failure.",
+  "key": "until we've fixed",
+  "distractors": [
+   "until we will fix",
+   "until we fixed",
+   "until we will have fixed"
+  ],
+  "note": "until の節は未来のことでも will を使わず、現在形か現在完了で表します。現在完了にすると「直し終えるまで」が明確になります。I wouldn't ～ で強すぎない反対意見に。",
+  "pron": "SLO は「エスエルオー」。99.99% は「ナインティナイン・ポイント・ナインナイン・パーセント」。we've は「ウィーヴ」と短く、fixed の語尾は [t]。"
+ },
+ {
+  "id": "pc-10",
+  "category": "SRE・インフラ",
+  "level": 3,
+  "ja": "このポストモーテムは非難しない形式なので、誰がミスしたかではなく、プロセスのどこが失敗したかに注目しましょう。",
+  "en": "This postmortem is blameless, so let's focus on what failed in the process rather than who made the mistake.",
+  "key": "rather than",
+  "distractors": [
+   "rather",
+   "instead",
+   "rather of"
+  ],
+  "note": "A rather than B で「BではなくA」。blameless postmortem は個人を責めず仕組みの改善に集中するSREの文化です。",
+  "pron": "postmortem は post-MOR-tem で MOR を強く。blameless は BLAME-less。rather than は「ラザザン」と th を2回とも舌先で。"
+ },
+ {
+  "id": "pc-11",
+  "category": "QA・テスト",
+  "level": 1,
+  "ja": "そのバグはChromeでは再現できますが、Safariではできません。",
+  "en": "I can reproduce the bug on Chrome, but not on Safari.",
+  "key": "reproduce",
+  "distractors": [
+   "reappear",
+   "revive",
+   "remake"
+  ],
+  "note": "バグを「再現する」は reproduce。ブラウザやOS上で起きることは on Chrome / on iOS と on を使います。口語では repro とも言います。",
+  "pron": "reproduce は re-pro-DUCE で最後を強く「リプロデュース」。can は弱く「クン」。Safari は sa-FA-ri で真ん中を強く。"
+ },
+ {
+  "id": "pc-12",
+  "category": "QA・テスト",
+  "level": 1,
+  "ja": "チケットに再現手順を追加してもらえますか？",
+  "en": "Could you add the steps to reproduce to the ticket?",
+  "key": "steps to reproduce",
+  "distractors": [
+   "reproduce steps",
+   "steps of reproduce",
+   "reproducing ways"
+  ],
+  "note": "再現手順は steps to reproduce（略して STR、口語で repro steps）。バグ報告の必須項目です。add A to B で「AをBに加える」。",
+  "pron": "steps to は「ステップス・トゥ」の to を弱く「タ」。reproduce は最後の DUCE を強く。ticket は TI-cket で頭を強く。"
+ },
+ {
+  "id": "pc-13",
+  "category": "QA・テスト",
+  "level": 1,
+  "ja": "最新ビルドで回帰テストはすべて通りました。",
+  "en": "All the regression tests passed on the latest build.",
+  "key": "passed",
+  "distractors": [
+   "were passed",
+   "succeeded in",
+   "cleared"
+  ],
+  "note": "テストが「通る」は自動詞の pass。受け身にはしません。失敗は fail。「ビルドで」は on the latest build。",
+  "pron": "regression は re-GRES-sion で真ん中を強く。passed は「パスト」で語尾 [t]、passed on は「パストン」とつなげます。"
+ },
+ {
+  "id": "pc-14",
+  "category": "QA・テスト",
+  "level": 1,
+  "ja": "このテストは不安定で、10回に1回くらい失敗します。",
+  "en": "This test is flaky, so it fails about once in ten runs.",
+  "key": "flaky",
+  "distractors": [
+   "floppy",
+   "flaked",
+   "flake"
+  ],
+  "note": "コードを変えていないのに成功したり失敗したりするテストは flaky test。once in ten runs で「10回の実行に1回」。",
+  "pron": "flaky は FLAY-ky で「フレイキー」。l の後に母音を入れず fl を一気に。once は「ワンス」。"
+ },
+ {
+  "id": "pc-15",
+  "category": "QA・テスト",
+  "level": 2,
+  "ja": "これは既知の問題ですか？それとも新しくバグを起票したほうがいいですか？",
+  "en": "Is this a known issue, or should I file a new bug?",
+  "key": "file a new bug",
+  "distractors": [
+   "make a new bug",
+   "issue a new bug",
+   "put a new bug"
+  ],
+  "note": "バグ・チケットを「起票する」は file（open、log も可）。make a bug だと「バグを作り込む」に聞こえます。known issue は「既知の問題」。",
+  "pron": "known は「ノウン」で k は発音しません。issue は「イシュー」。file a は「ファイラ」とつなげます。"
+ },
+ {
+  "id": "pc-16",
+  "category": "QA・テスト",
+  "level": 2,
+  "ja": "ステージングでスモークテストが終わるまで、リリースを止めておいてもらえますか？",
+  "en": "Could you hold the release until we finish the smoke tests on staging?",
+  "key": "smoke tests",
+  "distractors": [
+   "smoking tests",
+   "smoke testings",
+   "fume tests"
+  ],
+  "note": "主要機能が最低限動くかを短時間で確かめるのが smoke test。test は可算名詞なので testings とは言いません。hold は「止めておく」。",
+  "pron": "smoke は「スモウク」と二重母音 [oʊ]。tests は語尾 sts が続くので「テスツ」と最後まで。staging は STAY-ging。"
+ },
+ {
+  "id": "pc-17",
+  "category": "QA・テスト",
+  "level": 2,
+  "ja": "次のスプリントの前に、これらのテストケースを自動化するのはどうでしょうか？",
+  "en": "Would it make sense to automate these test cases before the next sprint?",
+  "key": "Would it make sense to",
+  "distractors": [
+   "Would it make sense for",
+   "Is it make sense to",
+   "Does it make sense of"
+  ],
+  "note": "Would it make sense to ～? は「～するのは理にかなっていますか」と押しつけずに提案する言い方。Is it make sense は be 動詞と一般動詞が混ざった誤り。",
+  "pron": "Would it は「ウディッ」とつなげ、make sense は「メイクセンス」と k と s をなめらかに。automate は AU-to-mate で頭を強く。"
+ },
+ {
+  "id": "pc-18",
+  "category": "QA・テスト",
+  "level": 3,
+  "ja": "P1のバグがまだ2件残っている状態で、このリリースを承認するのは気が進みません。",
+  "en": "I'm not comfortable signing off on this release while two P1 bugs are still open.",
+  "key": "signing off on",
+  "distractors": [
+   "signing on",
+   "signing off to",
+   "signing out of"
+  ],
+  "note": "sign off on ～ は「～を正式に承認する」。I'm not comfortable ～ing は「～するのは抵抗がある」と角を立てずに断る表現。バグが未解決なのは open。",
+  "pron": "comfortable は COM-fta-ble と3音節で頭を強く「カンフタボゥ」。signing off on は「サイニンゴーフォン」とつなげます。"
+ },
+ {
+  "id": "pc-19",
+  "category": "QA・テスト",
+  "level": 3,
+  "ja": "私の環境では通りましたが、キャッシュされたデータのおかげで動いているだけではないかと疑っています。",
+  "en": "This passed in my environment, but I suspect it only works because of cached data.",
+  "key": "I suspect",
+  "distractors": [
+   "I'm suspected",
+   "I suspect that of",
+   "I'm suspecting of"
+  ],
+  "note": "I suspect (that) ～ は「～ではないかと思う（悪い可能性を疑う）」。I doubt ～ は逆に「～ではないと思う」なので混同に注意。",
+  "pron": "suspect は動詞なので sus-PECT と後ろを強く。environment は en-VI-ron-ment で VI を強く。cached は「キャッシュt」で1音節。"
+ },
+ {
+  "id": "pc-20",
+  "category": "QA・テスト",
+  "level": 3,
+  "ja": "日付に間に合わせるために回帰テストを飛ばすなら、課金機能を壊すリスクを受け入れることになります。",
+  "en": "If we skip the regression suite to hit the date, we're accepting the risk of breaking billing.",
+  "key": "accepting the risk of",
+  "distractors": [
+   "accepting the risk to",
+   "taking the risk for",
+   "accepting a risk at"
+  ],
+  "note": "the risk of ～ing で「～するリスク」。判断の結果を相手に明確に示し、決めるのは相手に委ねる言い方です。hit the date は「期日に間に合わせる」。",
+  "pron": "suite は「スイート」（sweet と同じ音）。accepting は ac-CEPT-ing。risk of は「リスコヴ」とつなげます。"
+ },
+ {
+  "id": "pc-21",
+  "category": "PM・プロダクト",
+  "level": 1,
+  "ja": "この機能は第3四半期のロードマップに入っています。",
+  "en": "This feature is on the roadmap for Q3.",
+  "key": "on the roadmap",
+  "distractors": [
+   "at the roadmap",
+   "on roadmap",
+   "over the roadmap"
+  ],
+  "note": "ロードマップに「載っている」は on the roadmap。計画表やリストの上にあるイメージで on を使います。Q3 は third quarter。",
+  "pron": "roadmap は ROAD-map で頭を強く。road の r は舌を丸めて。Q3 は「キュースリー」で three の th に注意。"
+ },
+ {
+  "id": "pc-22",
+  "category": "PM・プロダクト",
+  "level": 1,
+  "ja": "これはバックログに移しましょう。",
+  "en": "Let's move this to the backlog.",
+  "key": "to the backlog",
+  "distractors": [
+   "at the backlog",
+   "on backlog",
+   "for the backlog"
+  ],
+  "note": "move A to B で「AをBへ移す」。今すぐやらない項目を後回しにするときの定番。backlog には the を付けます。",
+  "pron": "backlog は BACK-log で頭を強く。move this は「ムーヴディス」と v と th を続けて。"
+ },
+ {
+  "id": "pc-23",
+  "category": "PM・プロダクト",
+  "level": 1,
+  "ja": "このプロジェクトの主なステークホルダーは誰ですか？",
+  "en": "Who are the main stakeholders for this project?",
+  "key": "stakeholders",
+  "distractors": [
+   "stockholders",
+   "stake holder persons",
+   "shareholders"
+  ],
+  "note": "stakeholder は利害関係者（経営層、営業、顧客など）。stockholder・shareholder は「株主」で意味が違います。",
+  "pron": "stakeholders は STAKE-hold-ers で頭を強く「ステイクホウルダーズ」。project は名詞なので PRO-ject と頭を強く。"
+ },
+ {
+  "id": "pc-24",
+  "category": "PM・プロダクト",
+  "level": 1,
+  "ja": "決める前にユーザーから意見をもらいましょう。",
+  "en": "Let's get feedback from users before we decide.",
+  "key": "get feedback from",
+  "distractors": [
+   "get feedbacks from",
+   "get a feedback of",
+   "take feedback of"
+  ],
+  "note": "feedback は不可算名詞なので a も複数の s も付けません。「～から」は from。",
+  "pron": "feedback は FEED-back で頭を強く。get feedback は get の t をほぼ飲み込んで「ゲッフィードバック」。"
+ },
+ {
+  "id": "pc-25",
+  "category": "PM・プロダクト",
+  "level": 2,
+  "ja": "これがエクスポート機能より優先度が高い理由を教えてもらえますか？",
+  "en": "Could you help me understand why this is a higher priority than the export feature?",
+  "key": "a higher priority than",
+  "distractors": [
+   "more high priority than",
+   "a higher priority to",
+   "higher prior than"
+  ],
+  "note": "Could you help me understand ～? は「納得できない」を相手を責めずに理由を尋ねる言い方。priority は high / higher で比べます。",
+  "pron": "priority は pri-OR-i-ty で OR を強く「プライオーリティ」。export は名詞・形容詞なので EX-port と頭を強く。"
+ },
+ {
+  "id": "pc-26",
+  "category": "PM・プロダクト",
+  "level": 2,
+  "ja": "仕様を確定する前に、デザインチームにも入ってもらえませんか？",
+  "en": "Could we loop in the design team before we finalize the spec?",
+  "key": "loop in",
+  "distractors": [
+   "loop on",
+   "loop into",
+   "loop at"
+  ],
+  "note": "loop in ～ は「～を話に加える、情報共有の輪に入れる」。代名詞なら loop them in の語順。finalize the spec は「仕様を確定する」。",
+  "pron": "loop in は「ルーピン」とつなげます。finalize は FI-na-lize で頭を強く「ファイナライz」。"
+ },
+ {
+  "id": "pc-27",
+  "category": "PM・プロダクト",
+  "level": 2,
+  "ja": "この機能で、私たちはユーザーのどんな課題を解決しようとしているのでしょうか？",
+  "en": "What problem are we trying to solve for users with this feature?",
+  "key": "trying to solve",
+  "distractors": [
+   "trying solving",
+   "try to solve",
+   "trying to solving"
+  ],
+  "note": "機能要望を受けたときに目的に立ち返るPMの定番の問い。be trying to ～ で「～しようとしている」。",
+  "pron": "problem は PROB-lem で頭を強く。trying to は「トライイン・タ」と to を弱く。solve は「ソーゥv」で l を舌先で。"
+ },
+ {
+  "id": "pc-28",
+  "category": "PM・プロダクト",
+  "level": 3,
+  "ja": "そちらのチームにとって重要なのは分かっていますが、ほかの何かを外さない限り、今四半期には入れられません。",
+  "en": "I know this matters to your team, but we can't fit it into this quarter without dropping something else.",
+  "key": "fit it into",
+  "distractors": [
+   "fit it to",
+   "fit it on",
+   "fill it into"
+  ],
+  "note": "fit A into B で「AをB（限られた枠）に収める」。without dropping something else でトレードオフを示し、ただ断るのではなく判断材料を渡します。",
+  "pron": "matters は「マターズ」の t が弾音化して「マダーズ」に近くなります。fit it into は「フィディティントゥ」とつなげます。quarter は QUAR-ter。"
+ },
+ {
+  "id": "pc-29",
+  "category": "PM・プロダクト",
+  "level": 3,
+  "ja": "利用データから判断すると、ダークモードの要望は優先度を下げることをおすすめします。",
+  "en": "Based on the usage data, I'd recommend we deprioritize the dark mode request.",
+  "key": "deprioritize",
+  "distractors": [
+   "unprioritize",
+   "lower prioritize",
+   "depriorize"
+  ],
+  "note": "deprioritize は「優先度を下げる」。I'd recommend (that) we ～ の後ろは動詞の原形。Based on the data で根拠を先に示すと説得力が出ます。",
+  "pron": "deprioritize は de-pri-OR-i-tize で OR を強く。usage は U-sage で「ユースィッジ」。data は「デイタ」が米国で一般的。"
+ },
+ {
+  "id": "pc-30",
+  "category": "PM・プロダクト",
+  "level": 3,
+  "ja": "期待値を調整させてください。ロードマップは計画であって、特定の日付を約束するものではありません。",
+  "en": "I'd like to manage expectations: the roadmap is a plan, not a commitment to specific dates.",
+  "key": "manage expectations",
+  "distractors": [
+   "control expectations",
+   "handle expectation",
+   "manage the expects"
+  ],
+  "note": "manage expectations は「（相手の）期待値を適切に保つ」。ステークホルダーが日付を約束と受け取らないよう、先に断っておくときに使います。",
+  "pron": "expectations は ex-pec-TA-tions で TA を強く。commitment は com-MIT-ment。specific は spe-CI-fic で真ん中を強く。"
+ },
+ {
+  "id": "pc-31",
+  "category": "データ・分析",
+  "level": 1,
+  "ja": "ダッシュボードを見ると、今週は新規登録数が5%落ちています。",
+  "en": "The dashboard shows a 5% drop in sign-ups this week.",
+  "key": "drop in",
+  "distractors": [
+   "drop of",
+   "drop at",
+   "down in"
+  ],
+  "note": "a 5% drop in ～ で「～の5%の減少」。何が増減したかは in で示します（an increase in も同じ）。sign-up は名詞でハイフンあり。",
+  "pron": "dashboard は DASH-board で頭を強く。drop in は「ドロッピン」とつなげます。sign-ups は「サイナップス」。"
+ },
+ {
+  "id": "pc-32",
+  "category": "データ・分析",
+  "level": 1,
+  "ja": "このデータはどこから来ていますか？",
+  "en": "Where does this data come from?",
+  "key": "come from",
+  "distractors": [
+   "comes from",
+   "come by",
+   "come out"
+  ],
+  "note": "does を使った疑問文なので動詞は原形 come。データの出どころ（データソース）を確かめる基本の質問です。",
+  "pron": "Where does は「ウェアダズ」。come from は「カムフロム」で from は弱く「フラム」。文末は下げ調子。"
+ },
+ {
+  "id": "pc-33",
+  "category": "データ・分析",
+  "level": 1,
+  "ja": "使ったクエリを共有してもらえますか？",
+  "en": "Could you share the query you used?",
+  "key": "you used",
+  "distractors": [
+   "you use it",
+   "which you used it",
+   "you have use"
+  ],
+  "note": "the query (that) you used は関係代名詞の省略。関係詞節の中に it を重ねて入れるのはよくある誤りです。",
+  "pron": "query は QUE-ry で「クウィアリー」。you used は「ユーユーズd」と used を「ユーズd」で。"
+ },
+ {
+  "id": "pc-34",
+  "category": "データ・分析",
+  "level": 1,
+  "ja": "アップデート後、DAU（日次アクティブユーザー）は12%増えました。",
+  "en": "Daily active users went up by 12% after the update.",
+  "key": "went up by",
+  "distractors": [
+   "went up for",
+   "went up with",
+   "raised by"
+  ],
+  "note": "増減の幅は by で表します（went up by 12%）。to にすると「12%に達した」で意味が変わります。raise は他動詞なので自分で増えるときは rise。",
+  "pron": "active は AC-tive で頭を強く。went up は「ウェンタップ」とつなげます。update は名詞なので UP-date と頭を強く。"
+ },
+ {
+  "id": "pc-35",
+  "category": "データ・分析",
+  "level": 2,
+  "ja": "コンバージョン率をデバイスの種類別に分けて見てもらえますか？",
+  "en": "Could you segment the conversion rate by device type?",
+  "key": "by device type",
+  "distractors": [
+   "to device type",
+   "with each device type",
+   "per device types"
+  ],
+  "note": "「～別に」は by（by region、by plan なども同様）。segment は「（データを）区切って分析する」。",
+  "pron": "動詞の segment は seg-MENT（名詞は SEG-ment）と後ろを強く言う人が多く、辞書では頭を強く言う形も載っています。conversion は con-VER-sion。device は de-VICE で後ろを強く。"
+ },
+ {
+  "id": "pc-36",
+  "category": "データ・分析",
+  "level": 2,
+  "ja": "A/Bテストはまだ統計的に有意になっていないので、このまま続けましょう。",
+  "en": "The A/B test hasn't reached statistical significance yet, so let's keep it running.",
+  "key": "statistical significance",
+  "distractors": [
+   "statistic significance",
+   "statistical significant",
+   "statistics meaning"
+  ],
+  "note": "「統計的有意性」は statistical significance（形容詞＋名詞）。keep it running は「動かし続ける」。",
+  "pron": "statistical は sta-TIS-ti-cal で TIS を強く。significance は sig-NIF-i-cance で NIF を強く。A/B は「エイビー」。"
+ },
+ {
+  "id": "pc-37",
+  "category": "データ・分析",
+  "level": 2,
+  "ja": "ダッシュボードに地域のフィルターを追加していただくことはできますか？",
+  "en": "Is there any chance you could add a region filter to the dashboard?",
+  "key": "Is there any chance you could",
+  "distractors": [
+   "Is there any chance you can to",
+   "Is there a chance could you",
+   "Are there any chance you could"
+  ],
+  "note": "Is there any chance you could ～? は「もしできれば～してもらえませんか」と相手の都合に配慮した依頼。chance は単数なので Is there。",
+  "pron": "Is there any は「イゼアエニ」とつなげます。chance は「チャンス」の a を [æ] で。region は RE-gion で「リージョン」。"
+ },
+ {
+  "id": "pc-38",
+  "category": "データ・分析",
+  "level": 3,
+  "ja": "相関は因果ではないので、リデザインが増加をもたらしたと言い切るのは慎重にしたほうがいいと思います。",
+  "en": "Correlation isn't causation, so I'd be careful about claiming the redesign drove the increase.",
+  "key": "be careful about claiming",
+  "distractors": [
+   "be careful for claiming",
+   "be careful of claim",
+   "be careful about to claim"
+  ],
+  "note": "be careful about ～ing は「～することに慎重になる」。about の後は動名詞です（be careful to ～ は「必ず～するよう気をつける」で別の意味になります）。drive は「（結果を）もたらす」。",
+  "pron": "correlation は cor-re-LA-tion、causation は cau-SA-tion で LA と SA を強く。increase は名詞なので IN-crease と頭を強く。"
+ },
+ {
+  "id": "pc-39",
+  "category": "データ・分析",
+  "level": 3,
+  "ja": "サンプルサイズが小さすぎて、このテストから確かな結論は出せません。",
+  "en": "The sample size is too small to draw any firm conclusions from this test.",
+  "key": "draw any firm conclusions",
+  "distractors": [
+   "take any firm conclusions",
+   "pull any firm conclusions",
+   "bring any firm conclusions"
+  ],
+  "note": "「結論を導く」は draw a conclusion。firm は「確固たる」。too ～ to ... で「…するには～すぎる」。",
+  "pron": "sample は SAM-ple で a を [æ]。draw は「ドロー」の口を縦に。conclusions は con-CLU-sions で CLU を強く。"
+ },
+ {
+  "id": "pc-40",
+  "category": "データ・分析",
+  "level": 3,
+  "ja": "経営陣にこの数字を見せる前に、テストアカウントを除外したかを念のため確認したいです。",
+  "en": "Before we present these numbers to leadership, I want to double-check that we excluded test accounts.",
+  "key": "double-check that",
+  "distractors": [
+   "double-check about",
+   "double-check of",
+   "double-checking that"
+  ],
+  "note": "double-check that ～ で「～かを再確認する」。報告前にデータの前提を確かめる、分析担当として大事な一言です。",
+  "pron": "動詞の present は pre-SENT と後ろを強く。double-check は check を強く。excluded は ex-CLU-ded。"
+ },
+ {
+  "id": "pc-41",
+  "category": "セキュリティ",
+  "level": 1,
+  "ja": "パスワードは誰にも教えないでください。",
+  "en": "Please don't share your password with anyone.",
+  "key": "share your password with",
+  "distractors": [
+   "share your password to",
+   "teach your password to",
+   "tell your password with"
+  ],
+  "note": "share A with B で「AをBと共有する（教える）」。teach は知識・技能を教えるときの語で、パスワードには使いません。",
+  "pron": "password は PASS-word で頭を強く、w はほとんど聞こえず「パスワード」より「パスワーd」。anyone は AN-y-one。"
+ },
+ {
+  "id": "pc-42",
+  "category": "セキュリティ",
+  "level": 1,
+  "ja": "ログインAPIに脆弱性が見つかりました。",
+  "en": "We found a vulnerability in the login API.",
+  "key": "vulnerability in",
+  "distractors": [
+   "vulnerability at",
+   "weakness point in",
+   "vulnerable in"
+  ],
+  "note": "「～の（中の）脆弱性」は a vulnerability in ～。vulnerable は形容詞なので名詞の位置には置けません。",
+  "pron": "vulnerability は vul-ner-a-BIL-i-ty で BIL を強く。v は下唇を噛んで。API は「エイピーアイ」。"
+ },
+ {
+  "id": "pc-43",
+  "category": "セキュリティ",
+  "level": 1,
+  "ja": "必ず二要素認証を有効にしてください。",
+  "en": "Make sure to enable two-factor authentication.",
+  "key": "Make sure to enable",
+  "distractors": [
+   "Make sure enabling",
+   "Make sure of enable",
+   "Make sure that enable"
+  ],
+  "note": "Make sure to ～ または Make sure (that) you ～ で「必ず～して」。that を使うなら後ろに主語が必要です。",
+  "pron": "enable は en-A-ble で「イネイボゥ」。authentication は au-then-ti-CA-tion で CA を強く、th は舌先を歯に。"
+ },
+ {
+  "id": "pc-44",
+  "category": "セキュリティ",
+  "level": 1,
+  "ja": "誤って怪しいリンクをクリックしてしまいました。",
+  "en": "I clicked a suspicious link by mistake.",
+  "key": "by mistake",
+  "distractors": [
+   "by mistakes",
+   "in mistake",
+   "with mistake"
+  ],
+  "note": "by mistake で「誤って」。怪しいリンクを踏んだら隠さずすぐ報告するのが鉄則です。",
+  "pron": "suspicious は sus-PI-cious で「サスピシャス」。clicked a は「クリックタ」とつなげます。mistake は mis-TAKE で後ろを強く。"
+ },
+ {
+  "id": "pc-45",
+  "category": "セキュリティ",
+  "level": 2,
+  "ja": "Kenさんはチームを離れたので、アクセス権を取り消してもらえますか？",
+  "en": "Could you revoke Ken's access now that he's left the team?",
+  "key": "now that",
+  "distractors": [
+   "now when",
+   "since now",
+   "now because"
+  ],
+  "note": "now that ～ は「（今や）～したので」。revoke access は「アクセス権を取り消す」。異動・退職時の権限削除は基本の運用です。",
+  "pron": "revoke は re-VOKE で後ろを強く「リヴォウk」。now that は that を弱く「ナウザッ」。he's left は「ヒーズレフt」。"
+ },
+ {
+  "id": "pc-46",
+  "category": "セキュリティ",
+  "level": 2,
+  "ja": "公開リポジトリに漏れたAPIキーをローテーションする必要があります。",
+  "en": "We need to rotate the API keys that were exposed in the public repo.",
+  "key": "rotate",
+  "distractors": [
+   "rotate around",
+   "turn",
+   "circulate"
+  ],
+  "note": "鍵・認証情報を新しいものに入れ替えることを rotate と言います。exposed は「（秘密情報が）露出した・漏れた」。",
+  "pron": "rotate は RO-tate で頭を強く「ロウテイt」。exposed は ex-POSED。repo は「リーポウ」で頭を強く。"
+ },
+ {
+  "id": "pc-47",
+  "category": "セキュリティ",
+  "level": 2,
+  "ja": "このサービスアカウントに、本番データベースへの書き込み権限は本当に必要ですか？",
+  "en": "Does this service account really need write access to the production database?",
+  "key": "write access to",
+  "distractors": [
+   "write access of",
+   "writing access to",
+   "write accessing to"
+  ],
+  "note": "「～への書き込み権限」は write access to ～（read access も同様）。最小権限の原則に沿って必要性を確認する質問です。",
+  "pron": "write は w を発音せず「ライt」。access は AC-cess で頭を強く。database は DA-ta-base。"
+ },
+ {
+  "id": "pc-48",
+  "category": "セキュリティ",
+  "level": 3,
+  "ja": "セキュリティインシデントの可能性があるので報告します。本番の認証情報が入ったエンジニアのノートPCが今朝盗まれました。",
+  "en": "I need to report a possible security incident: an engineer's laptop with production credentials was stolen this morning.",
+  "key": "was stolen",
+  "distractors": [
+   "was robbed",
+   "has stolen",
+   "stole"
+  ],
+  "note": "物が「盗まれた」は be stolen。rob は「人や場所から奪う」で、目的語は人・場所（I was robbed）。possible incident と言えば確定前でも早く報告できます。",
+  "pron": "credentials は cre-DEN-tials で DEN を強く。stolen は「ストウルン」で o は二重母音 [oʊ]。incident は IN-ci-dent。"
+ },
+ {
+  "id": "pc-49",
+  "category": "セキュリティ",
+  "level": 3,
+  "ja": "パッチが出るまで詳細は開示できませんが、お客様のデータには影響はありませんでした。",
+  "en": "We can't disclose the details until the patch is out, but customer data was not affected.",
+  "key": "was not affected",
+  "distractors": [
+   "was not effected",
+   "did not affect",
+   "was not influenced on"
+  ],
+  "note": "affect は動詞「影響を与える」、受け身で be affected。effect は主に名詞で綴りの混同が多い語です。開示できないことと安心材料を同時に伝える言い方。",
+  "pron": "disclose は dis-CLOSE で後ろを強く、最後の se は [z]。affected は af-FEC-ted。can't は米国式で「キャンt」、t は弱く。"
+ },
+ {
+  "id": "pc-50",
+  "category": "セキュリティ",
+  "level": 3,
+  "ja": "期限のプレッシャーは分かりますが、既知のSQLインジェクションの欠陥を抱えたまま出すのは、取れないリスクです。",
+  "en": "I understand the deadline pressure, but shipping with a known SQL injection flaw is a risk we can't afford to take.",
+  "key": "can't afford to take",
+  "distractors": [
+   "can't afford taking",
+   "can't afford to take it",
+   "can't pay to take"
+  ],
+  "note": "can't afford to ～ は「～する余裕がない、～するわけにはいかない」。a risk (that) we can't afford to take で、take の目的語は risk なので it は付けません。",
+  "pron": "SQL は「エスキューエル」または「シークェル」。injection は in-JEC-tion。afford は af-FORD で後ろを強く。"
+ },
+ {
+  "id": "pc-51",
+  "category": "面接・自己紹介",
+  "level": 1,
+  "ja": "バックエンドエンジニアとして5年の経験があります。",
+  "en": "I have five years of experience as a backend engineer.",
+  "key": "five years of experience",
+  "distractors": [
+   "five years experiences",
+   "five-year experiences",
+   "five years' experiences"
+  ],
+  "note": "経験年数は ～ years of experience。この意味の experience は不可算なので s は付けません。",
+  "pron": "experience は ex-PE-ri-ence で PE を強く。engineer は en-gi-NEER で最後を強く。years of は「イヤーゾヴ」とつなげます。"
+ },
+ {
+  "id": "pc-52",
+  "category": "面接・自己紹介",
+  "level": 1,
+  "ja": "主にPythonとAWSを使って仕事をしています。",
+  "en": "I mainly work with Python and AWS.",
+  "key": "work with",
+  "distractors": [
+   "work by",
+   "work at",
+   "work to"
+  ],
+  "note": "道具・技術を使って仕事をするときは work with。mainly は「主に」で動詞の前に置きます。",
+  "pron": "Python は PY-thon で「パイソン」の th は舌先を歯に。AWS は「エイダブリューエス」で W は DOUB-le-u。"
+ },
+ {
+  "id": "pc-53",
+  "category": "面接・自己紹介",
+  "level": 1,
+  "ja": "本日はお時間をいただきありがとうございます。",
+  "en": "Thank you for having me today.",
+  "key": "having me",
+  "distractors": [
+   "having myself",
+   "have me",
+   "to have me"
+  ],
+  "note": "Thank you for having me. は招いてもらった・場を設けてもらったことへのお礼。面接やイベントの冒頭でよく使います。for の後は動名詞。",
+  "pron": "Thank you は th を舌先で「サンキュー」。having me は「ハヴィンミー」とつなげます。"
+ },
+ {
+  "id": "pc-54",
+  "category": "面接・自己紹介",
+  "level": 1,
+  "ja": "質問をもう一度言っていただけますか？",
+  "en": "Could you repeat the question, please?",
+  "key": "repeat the question",
+  "distractors": [
+   "repeat me the question",
+   "say again the question",
+   "return the question"
+  ],
+  "note": "repeat は「もう一度言う」の意味を含むので、通常は again を足さずに言います。repeat me のように人を直接目的語にはできません。聞き取れなかったときは推測で答えず聞き返しましょう。",
+  "pron": "repeat は re-PEAT で後ろを強く。question は QUES-tion で「クェスチョン」。please は文末で軽く上げ調子に。"
+ },
+ {
+  "id": "pc-55",
+  "category": "面接・自己紹介",
+  "level": 2,
+  "ja": "現在の役割では、CI/CDパイプラインとオンコールのローテーションを担当しています。",
+  "en": "In my current role, I'm responsible for the CI/CD pipeline and on-call rotation.",
+  "key": "responsible for",
+  "distractors": [
+   "responsible of",
+   "responsible to",
+   "in charge for"
+  ],
+  "note": "be responsible for ～ で「～を担当している」。in charge を使うなら in charge of。経歴説明では担当範囲を具体的に言います。",
+  "pron": "responsible は re-SPON-si-ble で SPON を強く。pipeline は PIPE-line。rotation は ro-TA-tion。"
+ },
+ {
+  "id": "pc-56",
+  "category": "面接・自己紹介",
+  "level": 2,
+  "ja": "少し考える時間をください。",
+  "en": "Let me take a moment to think about that.",
+  "key": "take a moment to",
+  "distractors": [
+   "take a moment for think",
+   "take a moment of",
+   "have a moment for"
+  ],
+  "note": "技術的な質問ですぐ答えられないときに沈黙を避ける一言。考えた後に筋道立てて答えれば好印象です。",
+  "pron": "Let me は「レッミー」と t を飲み込みます。moment は MO-ment で頭を強く。think about that は th を2回（think と that）とも舌先で。"
+ },
+ {
+  "id": "pc-57",
+  "category": "面接・自己紹介",
+  "level": 2,
+  "ja": "チームの体制についてもう少し教えていただけますか？",
+  "en": "Could you tell me a little more about the team structure?",
+  "key": "a little more about",
+  "distractors": [
+   "a little more of",
+   "little more about",
+   "a few more about"
+  ],
+  "note": "a little more about ～ で「～についてもう少し」。a のない little は「ほとんど～ない」と否定的になります。逆質問の定番。",
+  "pron": "little は「リトゥ」の t が弾音化して「リドゥ」に近い音。structure は STRUC-ture で頭を強く。"
+ },
+ {
+  "id": "pc-58",
+  "category": "面接・自己紹介",
+  "level": 3,
+  "ja": "誇りに思っているプロジェクトの一つは、バッチ処理を再設計してAWSの費用を40%削減したことです。",
+  "en": "One project I'm proud of is cutting our AWS bill by 40% by redesigning the batch jobs.",
+  "key": "proud of",
+  "distractors": [
+   "proud for",
+   "proud with",
+   "pride of"
+  ],
+  "note": "be proud of ～ で「～を誇りに思う」。関係代名詞を省略した One project I'm proud of の形で前置詞が後ろに残ります。成果は数値で示すと伝わります。",
+  "pron": "proud of は「プラウダヴ」とつなげます。redesigning は re-de-SIGN-ing で g は発音しません。batch は「バッチ」の a を [æ]。"
+ },
+ {
+  "id": "pc-59",
+  "category": "面接・自己紹介",
+  "level": 3,
+  "ja": "本番環境でKubernetesを使ったことはありませんが、個人開発では運用しており、覚えるのは早いほうです。",
+  "en": "I haven't used Kubernetes in production, but I've run it in my side projects and I learn quickly.",
+  "key": "haven't used",
+  "distractors": [
+   "haven't use",
+   "didn't used",
+   "haven't using"
+  ],
+  "note": "経験の有無は現在完了で言います（haven't + 過去分詞）。経験がないことは正直に言い、関連する経験と学ぶ力で補うのが面接での答え方です。",
+  "pron": "Kubernetes は ku-ber-NE-tes で NE を強く「クーバネティーズ」。haven't used は「ハヴンユーズd」。"
+ },
+ {
+  "id": "pc-60",
+  "category": "面接・自己紹介",
+  "level": 3,
+  "ja": "今の会社を辞める主な理由は、もっと大きな規模でプロダクトに携わりたいからです。",
+  "en": "The main reason I'm leaving is that I want to work on products on a larger scale.",
+  "key": "on a larger scale",
+  "distractors": [
+   "in a larger scale",
+   "by a larger scale",
+   "with a larger scale"
+  ],
+  "note": "「～な規模で」は on a ～ scale（at scale も使います）。退職理由は現職の不満ではなく、やりたいことを前向きに伝えます。",
+  "pron": "reason is that は「リーズニズザッ」とつなげます。larger は LAR-ger で r を丸めて。scale は「スケイゥ」で語尾の l は暗いL。"
+ },
+ {
+  "id": "pe-01",
+  "category": "ビジネスメール",
+  "level": 1,
+  "en": "I hope this email finds you well.",
+  "ja": "お元気でお過ごしのことと存じます。",
+  "key": "finds",
+  "distractors": [
+   "find",
+   "is finding",
+   "meets"
+  ],
+  "note": "メール冒頭の決まり文句で、主語は this email、動詞は find（～の状態にあると気づく）の現在形です。久しぶりの相手や社外の相手に使い、親しい同僚には Hi Ken, hope you had a good weekend. など軽めにします。",
+  "pron": "finds は語尾の [ndz] を「ファインズ」とまとめ、「ファインドス」と母音を入れないこと。finds you はつなげて「ファインジュ」に近くなります。well の l は舌先を上の歯ぐきにつける暗い L です。"
+ },
+ {
+  "id": "pe-02",
+  "category": "ビジネスメール",
+  "level": 1,
+  "en": "I'm writing to confirm our meeting on Thursday at 2 p.m.",
+  "ja": "木曜午後2時の打ち合わせの確認でご連絡しました。",
+  "key": "to confirm",
+  "distractors": [
+   "for confirming",
+   "to confirming",
+   "for confirm"
+  ],
+  "note": "I'm writing to ～ はメールの用件を最初に伝える定番の言い方で、to の後は動詞の原形です。「確認のため」を for confirming と直訳しないこと。",
+  "pron": "confirm は後ろの firm を強く「コンファーム」。fir の母音は口をあまり開けない [ɚ] です。2 p.m. は「トゥー ピーエム」で、最後の M をはっきり言います。"
+ },
+ {
+  "id": "pe-03",
+  "category": "ビジネスメール",
+  "level": 1,
+  "en": "Please find the agenda for Monday's kickoff below.",
+  "ja": "月曜のキックオフの議題を以下にお送りします。",
+  "key": "below",
+  "distractors": [
+   "under",
+   "beneath",
+   "downward"
+  ],
+  "note": "メール本文の下に内容を書くときは below（以下に）を使います。「下記」を under と訳すのはよくある誤りです。添付なら Please find ～ attached. になります。",
+  "pron": "below は後ろの low を強く「ビロウ」。前の be は弱く短く言います。agenda も真ん中の gen を強く「アジェンダ」です。"
+ },
+ {
+  "id": "pe-04",
+  "category": "ビジネスメール",
+  "level": 1,
+  "en": "I've copied Lisa on this email, since she handles our invoices.",
+  "ja": "請求書の担当なので、Lisa を CC に入れています。",
+  "key": "copied Lisa on",
+  "distractors": [
+   "copied Lisa to",
+   "copied to Lisa",
+   "copied Lisa at"
+  ],
+  "note": "「CC に入れる」は copy 人 on 〈メール〉。口語では I'm cc'ing Lisa. とも言います。CC から外すときは I've moved Lisa to BCC. のように言います。",
+  "pron": "copied は最初の co を強く「カピード」（米国式は「カ」に近い音）。Lisa on はつなげて「リーサオン」。invoices は最初の in を強く「インヴォイスィズ」です。"
+ },
+ {
+  "id": "pe-05",
+  "category": "ビジネスメール",
+  "level": 2,
+  "en": "Could you confirm receipt of the signed documents?",
+  "ja": "署名済みの書類が届いたかご確認いただけますか。",
+  "key": "confirm receipt of",
+  "distractors": [
+   "confirm the receive of",
+   "confirm receiving of",
+   "confirm a receipt for"
+  ],
+  "note": "confirm receipt of ～ は「～を受け取ったことを知らせる」というビジネスの定型句で、receipt に冠詞は付けません。カジュアルなら Could you let me know you got the documents? でも通じます。",
+  "pron": "receipt の p は発音せず「リスィート」、後ろの ceipt を強く言います。receipt of はつなげて「リスィートヴ」。documents は最初の doc を強く言います。"
+ },
+ {
+  "id": "pe-06",
+  "category": "ビジネスメール",
+  "level": 2,
+  "en": "Just a gentle reminder that the registration deadline is this Friday.",
+  "ja": "念のため、申込締切は今週金曜日ですのでお知らせします。",
+  "key": "gentle reminder",
+  "distractors": [
+   "gentle remind",
+   "gentle reminders",
+   "mild reminded"
+  ],
+  "note": "相手を責めずに催促するときの定番。friendly reminder も同じように使えます。remind は動詞なので名詞は reminder です。",
+  "pron": "reminder は真ん中の mind を強く「リマインダァ」。gentle は最初の gen を強く、tle は「トゥ」と軽く言います。deadline は最初の dead を強く言います。"
+ },
+ {
+  "id": "pe-07",
+  "category": "ビジネスメール",
+  "level": 2,
+  "en": "I'd appreciate it if you could review the contract by Wednesday.",
+  "ja": "水曜までに契約書をご確認いただけると助かります。",
+  "key": "appreciate it if",
+  "distractors": [
+   "appreciate you if",
+   "appreciate that if",
+   "appreciate it when"
+  ],
+  "note": "I'd appreciate it if you could ～ は丁寧な依頼。appreciate は目的語が必要なので it を省かないこと。if 節の could で柔らかくなります。",
+  "pron": "appreciate は2番目の pre を強く「アプリーシエイト」。appreciate it if はつなげて「アプリーシエイリッティフ」のように t がはじく音になります。Wednesday の d は発音せず「ウェンズデイ」です。"
+ },
+ {
+  "id": "pe-08",
+  "category": "ビジネスメール",
+  "level": 3,
+  "en": "I'm afraid we won't be able to accept the revised terms as they stand.",
+  "ja": "申し訳ありませんが、修正後の条件のままではお受けできかねます。",
+  "key": "I'm afraid",
+  "distractors": [
+   "I'm scared",
+   "I'm afraid of",
+   "I'm fearing"
+  ],
+  "note": "I'm afraid ～ は悪い知らせや断りを和らげる前置きで、「怖い」という意味ではありません。as they stand（現状のままでは）を付けると、条件次第で交渉の余地があることも伝わります。",
+  "pron": "afraid は後ろの fraid を強く「アフレイド」。I'm afraid は「アイマフレイド」とつなげます。revised は後ろの vised を強く「リヴァイズド」です。"
+ },
+ {
+  "id": "pe-09",
+  "category": "ビジネスメール",
+  "level": 3,
+  "en": "Apologies for any confusion my previous email may have caused.",
+  "ja": "前回のメールで混乱を招いていましたら、申し訳ありません。",
+  "key": "may have caused",
+  "distractors": [
+   "may have causing",
+   "may have cause",
+   "might caused"
+  ],
+  "note": "may have ＋過去分詞で「（すでに）～したかもしれない」。過去のメールによる混乱を、決めつけずに謝る言い方です。続けて To clarify, ～ と訂正内容を書くと親切です。",
+  "pron": "may have は弱く「メイアヴ」とつなげ、caused は [kɔːzd] で語尾の s は濁った [z]。「コーズド」と母音を入れず「コーズd」と短く切ります。previous は最初の pre を強く言います。"
+ },
+ {
+  "id": "pe-10",
+  "category": "ビジネスメール",
+  "level": 3,
+  "en": "To avoid any misunderstanding, I've summarized the points we agreed on in the list below.",
+  "ja": "認識のずれがないよう、合意した点を下の一覧にまとめました。",
+  "key": "To avoid",
+  "distractors": [
+   "For avoiding",
+   "To avoiding",
+   "For avoid"
+  ],
+  "note": "目的を表すときは to ＋動詞の原形。「～しないように」を for ～ing で言うのは誤りです。打ち合わせ後に合意内容を文書に残し、後のトラブルを防ぐときに使います。",
+  "pron": "avoid は後ろの void を強く「アヴォイド」。misunderstanding は stand を一番強く「ミスアンダァスタンディング」。summarized は最初の sum を強く言います。"
+ },
+ {
+  "id": "pe-11",
+  "category": "電話・オンライン会議",
+  "level": 1,
+  "en": "Can you hear me okay?",
+  "ja": "こちらの声、聞こえていますか。",
+  "key": "hear me",
+  "distractors": [
+   "listen me",
+   "listen to me",
+   "hear to me"
+  ],
+  "note": "音声が届いているかの確認は hear（自然に聞こえる）を使います。listen to は「意識して耳を傾ける」なので、ここでは不自然です。画面なら Can you see my screen? です。",
+  "pron": "hear は「ヒア」と伸ばし、最後に軽く r の音を添えます。hear me はつなげて「ヒアミ」。okay は後ろの kay を強く「オウケイ」です。"
+ },
+ {
+  "id": "pe-12",
+  "category": "電話・オンライン会議",
+  "level": 1,
+  "en": "Sorry, Dan, you're on mute.",
+  "ja": "Dan さん、すみません、ミュートになっています。",
+  "key": "on mute",
+  "distractors": [
+   "in mute",
+   "at mute",
+   "under mute"
+  ],
+  "note": "「ミュート中」は be on mute。自分が戻るときは Sorry, I was on mute. と言います。相手の名前を呼ぶと、誰に言っているのかが伝わります。",
+  "pron": "mute は [mjuːt] で「ミュート」の「ュ」をしっかり入れます（moot「ムート」にならないように）。you're は「ユア」と短く弱く、on mute は「オンミュート」とつなげます。"
+ },
+ {
+  "id": "pe-13",
+  "category": "電話・オンライン会議",
+  "level": 1,
+  "en": "May I ask who's calling?",
+  "ja": "失礼ですが、どちら様でしょうか。",
+  "key": "who's calling",
+  "distractors": [
+   "who calls",
+   "who is call",
+   "who are calling"
+  ],
+  "note": "電話を受けて相手の名前を尋ねる丁寧な定型です。Who are you? は失礼に聞こえます。名乗ってもらったら Thank you, Mr. Lee. One moment, please. と続けます。",
+  "pron": "who's は「フーズ」と z で終わります。who's calling はつなげて「フーズコーリング」。calling の a は口を縦に開ける [ɔː] で、「カーリング」にならないようにします。"
+ },
+ {
+  "id": "pe-14",
+  "category": "電話・オンライン会議",
+  "level": 1,
+  "en": "Could you hold for a moment, please?",
+  "ja": "少々お待ちいただけますか。",
+  "key": "hold",
+  "distractors": [
+   "keep",
+   "hold on to",
+   "hang"
+  ],
+  "note": "電話で相手を保留にするときの言い方。hold は「（電話を切らずに）待つ」という意味です。口語では Hang on a sec. もありますが、社外の相手には hold を使います。",
+  "pron": "hold は「ホールド」ではなく二重母音の「ホウルド」。l は舌先を上の歯ぐきにつけます。for a は弱く「ファラ」とつなげます。"
+ },
+ {
+  "id": "pe-15",
+  "category": "電話・オンライン会議",
+  "level": 2,
+  "en": "You're breaking up a little. Could you say that again?",
+  "ja": "少し音声が途切れています。もう一度言っていただけますか。",
+  "key": "breaking up",
+  "distractors": [
+   "breaking down",
+   "breaking out",
+   "cutting up"
+  ],
+  "note": "break up は通話の音声が途切れること。相手の責任にせず状況を伝える言い方です。I think my connection is unstable. と自分側の問題として言うこともできます。",
+  "pron": "breaking up はつなげて「ブレイキンガップ」。ing の g はほぼ消えます。say that again は「セイザッタゲン」のようにつなげ、again の gain を強く言います。"
+ },
+ {
+  "id": "pe-16",
+  "category": "電話・オンライン会議",
+  "level": 2,
+  "en": "Could you put me through to someone in accounting?",
+  "ja": "経理部の方におつなぎいただけますか。",
+  "key": "put me through",
+  "distractors": [
+   "put me over",
+   "put me across",
+   "pass me over"
+  ],
+  "note": "put 人 through to ～ は「（電話を）～につなぐ」。受ける側は I'll put you through now. と言います。pass over は「見送る・飛ばす」という意味なので不可です。",
+  "pron": "through の th は舌先を歯に軽く当てる [θ]、「スルー」ではなく「θルー」。put me は t がほぼ消えて「プッミ」。accounting は真ん中の count を強く言います。"
+ },
+ {
+  "id": "pe-17",
+  "category": "電話・オンライン会議",
+  "level": 2,
+  "en": "I'll send a calendar invite for Tuesday at 10 a.m. Eastern.",
+  "ja": "東部時間の火曜午前10時で会議の招待を送ります。",
+  "key": "at 10 a.m.",
+  "distractors": [
+   "on 10 a.m.",
+   "in 10 a.m.",
+   "to 10 a.m."
+  ],
+  "note": "時刻は at、曜日は for Tuesday や on Tuesday。米国は時差があるので Eastern（東部時間）、Pacific（太平洋時間）のように時間帯を添えるのが普通です。",
+  "pron": "名詞の invite は最初を強く「インヴァイト」（動詞は後ろを強く）。calendar は最初の cal を強く「キャレンダァ」。Eastern は最初の East を強く言います。"
+ },
+ {
+  "id": "pe-18",
+  "category": "電話・オンライン会議",
+  "level": 3,
+  "en": "Sorry to cut you off, but could I jump in with a quick point?",
+  "ja": "お話の途中ですみませんが、一点だけよろしいですか。",
+  "key": "jump in",
+  "distractors": [
+   "jump into",
+   "jump up",
+   "jump over"
+  ],
+  "note": "jump in は会話に割って入ること。Sorry to cut you off と先に断るので失礼になりません。オンライン会議では手を挙げる機能と併せて使います。",
+  "pron": "cut you は「カッチュ」とつなげ、off ははっきり。jump in はつなげて「ジャンピン」。quick point の k と p は軽く止める程度で、point を強く言います。"
+ },
+ {
+  "id": "pe-19",
+  "category": "電話・オンライン会議",
+  "level": 3,
+  "en": "I think we lost Mark. Let's give him a minute to dial back in.",
+  "ja": "Mark さんの接続が切れたようです。入り直すまで少し待ちましょう。",
+  "key": "dial back in",
+  "distractors": [
+   "dial in back",
+   "dial again in",
+   "redial back"
+  ],
+  "note": "dial in は電話やオンライン会議に参加すること、dial back in は入り直すこと。we lost ～ で「～の接続が切れた」と、本人を責めずに言えます。",
+  "pron": "dial は最初を強く「ダイアル」と2音節で。back in はつなげて「バッキン」。give him は h が落ちて「ギヴィム」になります。"
+ },
+ {
+  "id": "pe-20",
+  "category": "電話・オンライン会議",
+  "level": 3,
+  "en": "Since we're running short on time, could we handle the remaining items over email?",
+  "ja": "時間が残り少ないので、残りの議題はメールで対応してもよろしいでしょうか。",
+  "key": "running short on",
+  "distractors": [
+   "running out on",
+   "running shortly on",
+   "getting short at"
+  ],
+  "note": "run short on time は「時間が足りなくなってきた」。run out of time（時間切れ）より手前の状況です。議題を打ち切るのではなく別の手段を提案すると角が立ちません。",
+  "pron": "running short on はつなげて「ラニングショートン」。short の or は米国式で r をしっかり。remaining は真ん中の main を強く言います。"
+ },
+ {
+  "id": "pe-21",
+  "category": "プレゼン",
+  "level": 1,
+  "en": "Today I'd like to talk about our sales results for the third quarter.",
+  "ja": "本日は第3四半期の売上結果についてお話しします。",
+  "key": "talk about",
+  "distractors": [
+   "talk",
+   "speak",
+   "say about"
+  ],
+  "note": "話題を示すときは talk about ～。speak も about が必要で、say は目的語に話題を取りません。冒頭で今日の内容を一文で示すと聞き手が理解しやすくなります。",
+  "pron": "talk の l は発音せず「トーク」。talk about はつなげて「トーカバウト」。results は後ろの sults を強く、quarter は最初の quar を強く言います。"
+ },
+ {
+  "id": "pe-22",
+  "category": "プレゼン",
+  "level": 1,
+  "en": "Let's move on to the next slide.",
+  "ja": "次のスライドに進みましょう。",
+  "key": "move on to",
+  "distractors": [
+   "move on",
+   "move into",
+   "move forward"
+  ],
+  "note": "move on to ～ は「次の～に進む」。to を落とすと文として成り立ちません。話題を変えるときは Let's move on to the budget. のようにも使えます。",
+  "pron": "move on to はつなげて「ムーヴォントゥ」。to は弱く「トゥ」。next slide は next の t がほぼ消えて「ネクスライド」になります。"
+ },
+ {
+  "id": "pe-23",
+  "category": "プレゼン",
+  "level": 1,
+  "en": "As you can see from this chart, costs went down in May.",
+  "ja": "このグラフからお分かりのとおり、5月はコストが下がりました。",
+  "key": "from this chart",
+  "distractors": [
+   "of this chart",
+   "to this chart",
+   "at this chart"
+  ],
+  "note": "As you can see from ～ で「～から分かるとおり」。in this chart も使えます。グラフを指しながら、結論（costs went down）をすぐ続けるのがポイントです。",
+  "pron": "can は弱く「クン」。see from はなめらかにつなげます。chart は「チャート」と ar を米国式の r で、costs は語尾 [sts] を母音なしで言います。"
+ },
+ {
+  "id": "pe-24",
+  "category": "プレゼン",
+  "level": 1,
+  "en": "I'll take questions at the end.",
+  "ja": "ご質問は最後にお受けします。",
+  "key": "take questions",
+  "distractors": [
+   "make questions",
+   "take question",
+   "catch questions"
+  ],
+  "note": "take questions は「質問を受け付ける」の決まった言い方です。途中の質問も歓迎なら Feel free to jump in with questions anytime. と言います。",
+  "pron": "questions は最初の ques を強く「クウェスチョンズ」。take questions は k が続くので1回で「テイクウェスチョンズ」。at the end は「アッザエンド」とつなげます。"
+ },
+ {
+  "id": "pe-25",
+  "category": "プレゼン",
+  "level": 2,
+  "en": "To give you some background, we launched the pilot in three stores last spring.",
+  "ja": "経緯を説明しますと、昨年春に3店舗で試験導入を始めました。",
+  "key": "some background",
+  "distractors": [
+   "some backgrounds",
+   "a background",
+   "the backgrounds"
+  ],
+  "note": "「経緯・背景情報」の意味の background は不可算名詞で、複数形にしません。本題の前に前提を共有するときの入り方です。",
+  "pron": "background は最初の back を強く「バックグラウンド」。launched は「ローンチト」と語尾の [tʃt] を母音なしで。pilot は最初の pi を強く「パイロット」です。"
+ },
+ {
+  "id": "pe-26",
+  "category": "プレゼン",
+  "level": 2,
+  "en": "This brings me to my next point: customer retention.",
+  "ja": "ここで次のポイント、顧客の継続率に移ります。",
+  "key": "brings me to",
+  "distractors": [
+   "brings me for",
+   "leads me for",
+   "carries me to"
+  ],
+  "note": "This brings me to ～ は、前の話から次の話題へ自然につなぐ表現です。Next, ～ だけより流れが分かりやすくなります。",
+  "pron": "brings me to は「ブリングズミトゥ」と弱くつなげ、point を強く言います。retention は真ん中の ten を強く「リテンション」です。"
+ },
+ {
+  "id": "pe-27",
+  "category": "プレゼン",
+  "level": 2,
+  "en": "I'd like to highlight three key takeaways from the pilot.",
+  "ja": "試験導入から得られた3つの要点をお伝えします。",
+  "key": "key takeaways",
+  "distractors": [
+   "key takeovers",
+   "key outtakes",
+   "key takeoffs"
+  ],
+  "note": "takeaway は「持ち帰ってほしい要点・学び」。takeover は「買収・乗っ取り」なので別の意味です。締めくくりでは The key takeaway is ～ と1つに絞ることもあります。",
+  "pron": "takeaways は最初の take を強く「テイカウェイズ」。highlight は最初の high を強く、gh は発音しません。key は「キー」とはっきり。"
+ },
+ {
+  "id": "pe-28",
+  "category": "プレゼン",
+  "level": 3,
+  "en": "If I could just finish this point, I'll come back to your question in a moment.",
+  "ja": "この点だけ先に話し終えさせてください。ご質問にはすぐ戻ります。",
+  "key": "come back to",
+  "distractors": [
+   "come back at",
+   "come again to",
+   "return back for"
+  ],
+  "note": "途中で質問されたとき、相手を無視せずに順番を守る言い方です。return back は back が重複した冗長な形なので、come back to ～ が自然です。If I could just ～ で控えめにお願いできます。",
+  "pron": "come back to はつなげて「カムバックトゥ」、back を強く。If I could は「イファイクッド」とつなげ、could の l は発音しません。moment は最初の mo を強く言います。"
+ },
+ {
+  "id": "pe-29",
+  "category": "プレゼン",
+  "level": 3,
+  "en": "I don't have that figure on hand, but I'll follow up with the details after the meeting.",
+  "ja": "その数字は手元にありませんが、会議後に詳細をお送りします。",
+  "key": "on hand",
+  "distractors": [
+   "on my hand",
+   "by hand",
+   "in my hands"
+  ],
+  "note": "on hand は「手元にすぐ使える状態で」。答えられない質問に推測で答えず、後で正確な数字を送ると約束する言い方です。",
+  "pron": "figure は最初の fig を強く「フィギャ」。on hand は「オンハンド」とつなげ、hand の a は「エァ」に近い [æ]。follow up は「ファロウアップ」とつなげ、up を強めに言います。"
+ },
+ {
+  "id": "pe-30",
+  "category": "プレゼン",
+  "level": 3,
+  "en": "While the numbers look promising, I want to be upfront about the risks.",
+  "ja": "数字は有望に見えますが、リスクについても率直にお伝えしておきます。",
+  "key": "upfront about",
+  "distractors": [
+   "upfront of",
+   "upfront for",
+   "frontal about"
+  ],
+  "note": "be upfront about ～ は「～について前もって率直に言う」。良い話の後にリスクを隠さず伝えると、提案の信頼性が上がります。",
+  "pron": "upfront は後ろの front を強く「アップフラント」、front の o は「ア」に近い音です。promising は最初の prom を強く言います。risks は語尾 [sks] を母音なしで言います。"
+ },
+ {
+  "id": "pe-31",
+  "category": "交渉・商談",
+  "level": 1,
+  "en": "Thank you for taking the time to meet with us today.",
+  "ja": "本日はお時間をいただき、ありがとうございます。",
+  "key": "taking the time",
+  "distractors": [
+   "taking a time",
+   "taking your times",
+   "spending times"
+  ],
+  "note": "take the time to ～ は「わざわざ時間を取って～する」。商談の最初のお礼の定番です。time は「時間」の意味では不可算なので a を付けません。",
+  "pron": "taking the time は the を弱く「ザ」と言い、「テイキンガタイム」に近くなります。meet with us は「ミーウィザス」のように t が弱くなります。"
+ },
+ {
+  "id": "pe-32",
+  "category": "交渉・商談",
+  "level": 1,
+  "en": "What's your budget for this project?",
+  "ja": "このプロジェクトのご予算はいくらですか。",
+  "key": "budget for",
+  "distractors": [
+   "budget to",
+   "budget at",
+   "budget in"
+  ],
+  "note": "「～の予算」は budget for ～。いきなり聞きにくいときは Do you have a budget range in mind? と幅で尋ねると柔らかくなります。",
+  "pron": "budget は最初の bud を強く「バジェット」、get は弱く「ジット」に近くなります。What's your は「ワッチュア」とつなげます。"
+ },
+ {
+  "id": "pe-33",
+  "category": "交渉・商談",
+  "level": 1,
+  "en": "Could you send us a quote?",
+  "ja": "見積もりを送っていただけますか。",
+  "key": "a quote",
+  "distractors": [
+   "a quota",
+   "a quotes",
+   "an quote"
+  ],
+  "note": "見積もり（金額）は口語で quote、書面では quotation とも言います。quota は「割り当て・ノルマ」で別の語です。概算なら a rough estimate です。",
+  "pron": "quote は「クウォウト」と二重母音で1音節。quota は「クウォウタ」と2音節になるので区別します。send us は「センダス」とつなげます。"
+ },
+ {
+  "id": "pe-34",
+  "category": "交渉・商談",
+  "level": 1,
+  "en": "Is the price negotiable?",
+  "ja": "価格は交渉可能ですか。",
+  "key": "negotiable",
+  "distractors": [
+   "negotiated",
+   "negotiating",
+   "negotiation"
+  ],
+  "note": "negotiable は「交渉の余地がある」という形容詞。答える側は The price is fixed, but the delivery terms are negotiable. のように使えます。",
+  "pron": "negotiable は2番目の go を強く「ニゴウシャブル」。ti は「シ」の音です。price の r は舌を巻いて言います。"
+ },
+ {
+  "id": "pe-35",
+  "category": "交渉・商談",
+  "level": 2,
+  "en": "Would you be open to a two-year contract instead?",
+  "ja": "代わりに2年契約というのはご検討いただけますか。",
+  "key": "open to",
+  "distractors": [
+   "open at",
+   "opened to",
+   "opening to"
+  ],
+  "note": "be open to ～ は「～を受け入れる余地がある」。相手に押し付けずに代案を出すときの言い方です。to の後は名詞か動名詞です（open to discussing ～）。",
+  "pron": "open to は「オウプントゥ」で、open は最初を強く。contract（名詞）は最初の con を強く、instead は後ろの stead を強く言います。"
+ },
+ {
+  "id": "pe-36",
+  "category": "交渉・商談",
+  "level": 2,
+  "en": "If you order 500 units or more, we can offer a 10% discount.",
+  "ja": "500個以上ご注文いただければ、10％割引いたします。",
+  "key": "a 10% discount",
+  "distractors": [
+   "10% discount",
+   "a 10% discounts",
+   "the 10% off"
+  ],
+  "note": "discount は可算名詞なので a 10% discount と冠詞が必要です。条件（If ～）を先に出すと、値引きが無条件ではないことが明確になります。",
+  "pron": "10% は「テンパーセント」で cent を強く。名詞の discount は最初の dis を強く「ディスカウント」です。units は最初の u を強く「ユーニッツ」。"
+ },
+ {
+  "id": "pe-37",
+  "category": "交渉・商談",
+  "level": 2,
+  "en": "Let me run this by my manager before I commit to anything.",
+  "ja": "何かお約束する前に、上司に確認させてください。",
+  "key": "run this by",
+  "distractors": [
+   "run this to",
+   "run this for",
+   "run this with"
+  ],
+  "note": "run ～ by 人 は「～を人に見せて意見をもらう」。その場で即決せず社内確認を挟むときの自然な言い方です。commit to ～ は「～を約束する」。",
+  "pron": "run this by は「ランディスバイ」とつなげ、by を少し強く。commit は後ろの mit を強く「コミット」。manager は最初の man を強く言います。"
+ },
+ {
+  "id": "pe-38",
+  "category": "交渉・商談",
+  "level": 3,
+  "en": "That's a bit more than we were hoping to spend. Is there any room for flexibility on price?",
+  "ja": "想定していた予算より少し高いです。価格に調整の余地はありますか。",
+  "key": "room for",
+  "distractors": [
+   "place for",
+   "room of",
+   "rooms for"
+  ],
+  "note": "room for ～ は「～の余地」で、この意味では a を付けません。「高すぎる」と言い切らず、想定より少し高いと伝えてから余地を尋ねると角が立ちません。",
+  "pron": "flexibility は bil を強く「フレクサビリティ」。room は「ルーム」と長めに。hoping to spend は「ホウピングトゥスペンド」で spend を強く言います。"
+ },
+ {
+  "id": "pe-39",
+  "category": "交渉・商談",
+  "level": 3,
+  "en": "We could meet you halfway on the delivery date if you can cover the shipping costs.",
+  "ja": "送料をご負担いただけるなら、納期は歩み寄れます。",
+  "key": "meet you halfway",
+  "distractors": [
+   "meet you in half",
+   "meet you in the halfway",
+   "see you halfway"
+  ],
+  "note": "meet 人 halfway は「歩み寄る・妥協する」。if 節で交換条件を示すと、一方的な譲歩にならずに済みます。",
+  "pron": "halfway の l は発音せず「ハーフウェイ」、way を強めに。meet you は「ミーチュ」とつなげます。delivery は2番目の li を強く言います。"
+ },
+ {
+  "id": "pe-40",
+  "category": "交渉・商談",
+  "level": 3,
+  "en": "That's the best we can do on price, but we could include free training for your team.",
+  "ja": "価格はこれが限界ですが、御社チーム向けの研修を無償でお付けできます。",
+  "key": "the best we can do",
+  "distractors": [
+   "the best we can",
+   "our best we can do",
+   "the better we can do"
+  ],
+  "note": "That's the best we can do で「これ以上は下げられない」と伝えます。断るだけで終わらず、価格以外の条件で歩み寄るのが交渉のコツです。",
+  "pron": "best we は t が弱まり「ベスウィ」。can は弱く「クン」、do をはっきり。training は最初の train を強く言います。"
+ },
+ {
+  "id": "pe-41",
+  "category": "雑談・ネットワーキング",
+  "level": 1,
+  "en": "Nice to meet you. I've heard a lot about you.",
+  "ja": "はじめまして。お噂はかねがね伺っています。",
+  "key": "heard a lot about",
+  "distractors": [
+   "heard many about",
+   "listened a lot about",
+   "heard a lot of"
+  ],
+  "note": "I've heard a lot about you. は初対面の相手への好意的な決まり文句です。具体的に From Sarah. など情報源を添えると会話が広がります。",
+  "pron": "heard は「ハード」ではなく口をあまり開けない [hɝːd]。heard a lot about はつなげて「ハーダラッダバウト」のように t がはじく音になります。"
+ },
+ {
+  "id": "pe-42",
+  "category": "雑談・ネットワーキング",
+  "level": 1,
+  "en": "How was your weekend?",
+  "ja": "週末はいかがでしたか。",
+  "key": "How was",
+  "distractors": [
+   "How is",
+   "How did",
+   "What was"
+  ],
+  "note": "月曜の雑談の定番で、終わった週末なので過去形 was。答えるときは It was nice. I went hiking. のように一言添えます。週末前なら Any plans for the weekend? です。",
+  "pron": "How was your は「ハウワズユア」と弱くつなげます。weekend は米国式では最初の week を強く「ウィーケンド」と言います。"
+ },
+ {
+  "id": "pe-43",
+  "category": "雑談・ネットワーキング",
+  "level": 1,
+  "en": "What line of work are you in?",
+  "ja": "どんなお仕事をされているんですか。",
+  "key": "line of work",
+  "distractors": [
+   "line of job",
+   "kind of works",
+   "line of working"
+  ],
+  "note": "line of work は「職種・業界」。What do you do? よりやや丁寧です。work は「仕事」の意味では不可算で、複数形にしません。",
+  "pron": "line of work は「ライノヴワーク」とつなげます。work は口をあまり開けない [wɝːk] で、walk「ウォーク」と区別します。"
+ },
+ {
+  "id": "pe-44",
+  "category": "雑談・ネットワーキング",
+  "level": 1,
+  "en": "Here's my card. Let's keep in touch.",
+  "ja": "こちらが私の名刺です。今後も連絡を取り合いましょう。",
+  "key": "keep in touch",
+  "distractors": [
+   "keep on touch",
+   "keep touching",
+   "keep the touch"
+  ],
+  "note": "keep in touch は「連絡を取り合う」。別れ際の決まり文句です。米国では名刺の代わりに LinkedIn でつながることも多く、Let's connect on LinkedIn. とも言います。",
+  "pron": "keep in touch はつなげて「キーピンタッチ」。touch の ou は「ア」の音です。Here's my は「ヒアズマイ」と短く言います。"
+ },
+ {
+  "id": "pe-45",
+  "category": "雑談・ネットワーキング",
+  "level": 2,
+  "en": "Is this your first time attending this conference?",
+  "ja": "この会議に参加されるのは初めてですか。",
+  "key": "first time attending",
+  "distractors": [
+   "first time for attending",
+   "first time attend",
+   "first time attended"
+  ],
+  "note": "「初めて～する」は first time ～ing が標準的な形です。to 不定詞や過去形にはしません。会場で知らない人に話しかけるきっかけになります。",
+  "pron": "attending は真ん中の tend を強く「アテンディング」。conference は最初の con を強く「カンファレンス」。first time は t が重なるので1回で「ファースタイム」です。"
+ },
+ {
+  "id": "pe-46",
+  "category": "雑談・ネットワーキング",
+  "level": 2,
+  "en": "I'd love to hear more about your work on the new branding campaign.",
+  "ja": "新しいブランディングのキャンペーンでのお仕事について、もっとお聞きしたいです。",
+  "key": "hear more about",
+  "distractors": [
+   "listen more about",
+   "hear more for",
+   "hear much about"
+  ],
+  "note": "I'd love to hear more about ～ は相手の話に関心を示し、会話を深める言い方です。具体的な話題を挙げると、話をちゃんと聞いていたことが伝わります。",
+  "pron": "I'd love to は「アイドラヴトゥ」と弱くつなげ、love を強く。campaign は後ろの paign を強く、g は発音せず「キャンペイン」です。"
+ },
+ {
+  "id": "pe-47",
+  "category": "雑談・ネットワーキング",
+  "level": 2,
+  "en": "It was great chatting with you. Let's grab coffee sometime.",
+  "ja": "お話しできてよかったです。今度コーヒーでもご一緒しましょう。",
+  "key": "grab coffee",
+  "distractors": [
+   "catch coffee",
+   "take a coffee",
+   "pick coffee"
+  ],
+  "note": "grab coffee は「（気軽に）コーヒーを飲みに行く」。grab a coffee とも言います。本気で誘うなら Are you free next week? と日程まで踏み込みます。",
+  "pron": "coffee は最初の co を強く「カーフィ」（米国式）。grab coffee は b を軽く止めて「グラブカーフィ」。chatting with は tt がはじく音で「チャリング」に近くなります。"
+ },
+ {
+  "id": "pe-48",
+  "category": "雑談・ネットワーキング",
+  "level": 3,
+  "en": "I'm sorry, I'm terrible with names. Could you remind me of yours?",
+  "ja": "すみません、名前を覚えるのが苦手で。お名前をもう一度伺えますか。",
+  "key": "remind me of",
+  "distractors": [
+   "remember me of",
+   "remind me",
+   "remind for me"
+  ],
+  "note": "remind 人 of ～ は「人に～を思い出させる」。remember は自分が思い出す動詞なので、この形にはなりません。名前を忘れたとき、自分の欠点として言うと相手が気を悪くしません。",
+  "pron": "remind は後ろの mind を強く「リマインド」。remind me of は「リマインミオヴ」とつなげます。terrible は最初の ter を強く言います。"
+ },
+ {
+  "id": "pe-49",
+  "category": "雑談・ネットワーキング",
+  "level": 3,
+  "en": "I should let you go, but it was great catching up.",
+  "ja": "そろそろ失礼しますね。近況が聞けてよかったです。",
+  "key": "let you go",
+  "distractors": [
+   "make you go",
+   "let you to go",
+   "leave you go"
+  ],
+  "note": "I should let you go は「（相手の時間を気遣って）話を切り上げる」ときの言い方です。自分が去りたいと言わずに会話を終えられます。let の後は to のない動詞の原形です。",
+  "pron": "let you は「レッチュ」とつなげます。catching up は「キャッチンガップ」とつなげ、up を強めに言います。"
+ },
+ {
+  "id": "pe-50",
+  "category": "雑談・ネットワーキング",
+  "level": 3,
+  "en": "Would you mind introducing me to Jen from the marketing team?",
+  "ja": "マーケティングチームの Jen さんにご紹介いただけないでしょうか。",
+  "key": "introducing me to",
+  "distractors": [
+   "introduce me to",
+   "introducing me with",
+   "introducing to me"
+  ],
+  "note": "Would you mind の後は動名詞（～ing）。紹介を頼むのは相手に手間をかけるので、Would you mind ～? の丁寧な形が合います。紹介先は to で示します。",
+  "pron": "introducing は duc を強く「イントロドゥースィング」。Would you mind は「ウッジュマインド」とつなげます。marketing は最初の mar を強く言います。"
+ },
+ {
+  "id": "pe-51",
+  "category": "依頼・社内調整",
+  "level": 1,
+  "en": "Hey Nick, do you have a minute?",
+  "ja": "Nick さん、ちょっといいですか。",
+  "key": "a minute",
+  "distractors": [
+   "minute",
+   "a minutes",
+   "the minute"
+  ],
+  "note": "話しかけるときの定番で、実際の長さにかかわらず a minute と言います。a sec もよく使います。長くなりそうなら Do you have 15 minutes today? と具体的に聞きます。",
+  "pron": "minute は最初の min を強く「ミニット」。have a は「ハヴァ」とつなげます。Hey は「ヘイ」と明るく言います。"
+ },
+ {
+  "id": "pe-52",
+  "category": "依頼・社内調整",
+  "level": 1,
+  "en": "Can you help me with this spreadsheet?",
+  "ja": "このスプレッドシートを手伝ってもらえますか。",
+  "key": "help me with",
+  "distractors": [
+   "help me for",
+   "help my",
+   "help me about"
+  ],
+  "note": "help 人 with ～ で「人の～を手伝う」。help my spreadsheet のように手伝う対象を直接目的語にはしません。",
+  "pron": "help me with は「ヘルプミウィズ」と流れるように。spreadsheet は最初の spread を強く「スプレッドシート」です。"
+ },
+ {
+  "id": "pe-53",
+  "category": "依頼・社内調整",
+  "level": 1,
+  "en": "No problem, I'll take care of it.",
+  "ja": "大丈夫です、私がやっておきます。",
+  "key": "take care of",
+  "distractors": [
+   "take care",
+   "care of",
+   "take caring of"
+  ],
+  "note": "take care of it は「それを引き受けて処理する」。頼まれごとを引き受けるときの一言です。期限を添えて I'll take care of it by noon. とするとさらに確実です。",
+  "pron": "take care of it はつなげて「テイケアロヴィット」。care の r が次の of につながります。I'll は「アイル」と短く言います。"
+ },
+ {
+  "id": "pe-54",
+  "category": "依頼・社内調整",
+  "level": 1,
+  "en": "When do you need this by?",
+  "ja": "これはいつまでに必要ですか。",
+  "key": "need this by",
+  "distractors": [
+   "need this until",
+   "need this till",
+   "need this at"
+  ],
+  "note": "期限を聞くときは by（～までに）を文末に置きます。until は「～までずっと」で、継続を表すので期限には使いません。",
+  "pron": "need this は「ニーディス」とつなげ、by を少し強く言います。When do you は「ウェンドゥユ」と弱く速く言います。"
+ },
+ {
+  "id": "pe-55",
+  "category": "依頼・社内調整",
+  "level": 2,
+  "en": "Would you be able to cover for me at the client meeting on Thursday?",
+  "ja": "木曜のクライアントとの打ち合わせ、代わりに出てもらえませんか。",
+  "key": "cover for me",
+  "distractors": [
+   "cover up for me",
+   "cover to me",
+   "cover instead me"
+  ],
+  "note": "cover for 人 は「人の代わりを務める」。cover up for は「人の失敗をかばって隠す」という別の意味です。Would you be able to ～? で相手の都合を尊重して頼めます。",
+  "pron": "cover は最初の co を強く「カヴァ」。cover for me は「カヴァフォミ」と弱くつなげます。Thursday の th は [θ] です。"
+ },
+ {
+  "id": "pe-56",
+  "category": "依頼・社内調整",
+  "level": 2,
+  "en": "I'd like to get your input on the proposal before we send it to the client.",
+  "ja": "クライアントに送る前に、この提案書についてご意見をいただきたいです。",
+  "key": "get your input on",
+  "distractors": [
+   "get your inputs on",
+   "get you input on",
+   "get your input to"
+  ],
+  "note": "get your input on ～ は「～について意見をもらう」。input は不可算名詞で s は付けません。送る前・決める前に早めに意見を求めると、関係者を巻き込めます。",
+  "pron": "input は名詞なので IN-put と頭を強く「インプット」。get your input on は「ゲッチュアインプットン」とつなげます。proposal は pro-PO-sal で PO を強く。"
+ },
+ {
+  "id": "pe-57",
+  "category": "依頼・社内調整",
+  "level": 2,
+  "en": "Could we move the budget review to Thursday afternoon?",
+  "ja": "予算レビューを木曜の午後に変更できますか。",
+  "key": "to Thursday afternoon",
+  "distractors": [
+   "over Thursday afternoon",
+   "at Thursday afternoon",
+   "in Thursday afternoon"
+  ],
+  "note": "予定の変更は move A to B（A を B に移す）。to で移動先を示します。理由を一言添えて I have a conflict on Tuesday. とすると丁寧です。",
+  "pron": "afternoon は最後の noon を強く「アフタヌーン」。budget review は review の view を強く言います。"
+ },
+ {
+  "id": "pe-58",
+  "category": "依頼・社内調整",
+  "level": 3,
+  "en": "I know you're stretched thin, but could you squeeze in a quick review before Friday?",
+  "ja": "手一杯なのは承知していますが、金曜までに少しだけ確認の時間を取っていただけませんか。",
+  "key": "squeeze in",
+  "distractors": [
+   "squeeze out",
+   "push in",
+   "squeeze into"
+  ],
+  "note": "squeeze in は「忙しい中に予定を詰め込む」。stretched thin（手一杯）と相手の状況を認めてから頼むと、無理を押し付ける印象が和らぎます。",
+  "pron": "squeeze は「スクウィーズ」と語尾を濁った [z] で。squeeze in はつなげて「スクウィーズィン」。stretched は語尾の [tʃt] を母音なしで言います。"
+ },
+ {
+  "id": "pe-59",
+  "category": "依頼・社内調整",
+  "level": 3,
+  "en": "I don't want to step on anyone's toes, so could you check with Mia's team first?",
+  "ja": "他の人の領分を侵したくないので、先に Mia さんのチームに確認してもらえますか。",
+  "key": "step on anyone's toes",
+  "distractors": [
+   "step on anyone's feet",
+   "tread anyone's toes",
+   "step anyone's toes"
+  ],
+  "note": "step on someone's toes は「人の担当や権限に踏み込んで気分を害する」という慣用句です。他部署の領域に関わる作業の前に、筋を通すときに使います。",
+  "pron": "toes は「トウズ」と二重母音で、語尾は [z]。step on はつなげて「ステッポン」。anyone's は最初の an を強く言います。"
+ },
+ {
+  "id": "pe-60",
+  "category": "依頼・社内調整",
+  "level": 3,
+  "en": "I'd love to help, but I'm at capacity until the audit is done.",
+  "ja": "お手伝いしたいのですが、監査が終わるまでは手一杯で余力がありません。",
+  "key": "at capacity",
+  "distractors": [
+   "on capacity",
+   "in capacity",
+   "by capacity"
+  ],
+  "note": "at capacity は「手一杯で余力がない」。断る理由と、いつまでかを添えると、拒否ではなく状況の共有として伝わります。I'd love to help, but ～ で相手の依頼への好意も示せます。",
+  "pron": "capacity は ca-PA-ci-ty で PA を強く「カパスィティ」。at capacity は「アットカパスィティ」とつなげます。audit は AU-dit で頭を強く「オーディット」。"
+ },
+ {
+  "id": "pe-61",
+  "category": "謝罪・クレーム対応",
+  "level": 1,
+  "en": "I'm sorry for the mistake on your invoice.",
+  "ja": "請求書に誤りがあり、申し訳ありません。",
+  "key": "sorry for",
+  "distractors": [
+   "sorry of",
+   "sorry with",
+   "sorry on"
+  ],
+  "note": "謝る対象は sorry for ～（sorry about ～ も可）。何が誤っていたかを具体的に言うと、きちんと把握していることが伝わります。",
+  "pron": "sorry は最初の so を強く「サーリ」（米国式）。sorry for は「サーリフォ」と弱くつなげます。invoice は最初の in を強く言います。"
+ },
+ {
+  "id": "pe-62",
+  "category": "謝罪・クレーム対応",
+  "level": 1,
+  "en": "Thank you for bringing this to our attention.",
+  "ja": "ご指摘いただき、ありがとうございます。",
+  "key": "to our attention",
+  "distractors": [
+   "for our attention",
+   "in our attention",
+   "at our attention"
+  ],
+  "note": "bring ～ to 人's attention は「～を人に知らせる」。苦情や指摘を受けたとき、まず感謝を伝える定番の一文です。",
+  "pron": "attention は真ん中の ten を強く「アテンション」。to our は「トゥアウア」と弱くつなげます。bringing this は「ブリンギンディス」です。"
+ },
+ {
+  "id": "pe-63",
+  "category": "謝罪・クレーム対応",
+  "level": 1,
+  "en": "That was my fault. I'll send you the correct file right away.",
+  "ja": "私のミスでした。すぐに正しいファイルをお送りします。",
+  "key": "my fault",
+  "distractors": [
+   "my miss",
+   "my false",
+   "a my fault"
+  ],
+  "note": "自分の非を認めるときは my fault や my mistake。和製英語の「ミス」をそのまま miss にしないこと。すぐに対処を続けて言うと誠実に聞こえます。",
+  "pron": "fault は「フォールト」で l をしっかり発音します。false（フォールス）と混同しないように。right away はつなげて「ライタウェイ」です。"
+ },
+ {
+  "id": "pe-64",
+  "category": "謝罪・クレーム対応",
+  "level": 1,
+  "en": "We'll send you a replacement free of charge.",
+  "ja": "無償で交換品をお送りします。",
+  "key": "free of charge",
+  "distractors": [
+   "free for charge",
+   "free from charge",
+   "charge free of"
+  ],
+  "note": "free of charge は「無料で」の正式な言い方。カジュアルには at no cost や for free も使います。お詫びと一緒に具体的な対応を伝える場面です。",
+  "pron": "free of charge はつなげて「フリーオヴチャージ」。charge の ar は米国式の r で、語尾の ge は「ジ」と短く。replacement は place を強く言います。"
+ },
+ {
+  "id": "pe-65",
+  "category": "謝罪・クレーム対応",
+  "level": 2,
+  "en": "I completely understand why you're upset.",
+  "ja": "お怒りになるのはごもっともです。",
+  "key": "why you're upset",
+  "distractors": [
+   "why are you upset",
+   "why you upset",
+   "because you're upset"
+  ],
+  "note": "understand の後に続く疑問詞節は平叙文の語順（why you're ～）。相手の気持ちを先に受け止めてから、事実確認や対応に移ります。",
+  "pron": "upset（形容詞）は後ろの set を強く「アップセット」。completely は plete を強く「カンプリートリィ」。understand は stand を強く言います。"
+ },
+ {
+  "id": "pe-66",
+  "category": "謝罪・クレーム対応",
+  "level": 2,
+  "en": "Could you send me your order number so I can track down the shipment?",
+  "ja": "配送状況をお調べしますので、ご注文番号をお送りいただけますか。",
+  "key": "track down",
+  "distractors": [
+   "track up",
+   "track on",
+   "track out"
+  ],
+  "note": "track down は「（行方を）突き止める」。何のために情報が必要なのかを so I can ～ で示すと、相手も協力しやすくなります。",
+  "pron": "track down は「トラックダウン」で、k と d が続くので k は軽く止めるだけ。shipment は最初の ship を強く言います。order number は「オーダァナンバァ」です。"
+ },
+ {
+  "id": "pe-67",
+  "category": "謝罪・クレーム対応",
+  "level": 2,
+  "en": "We've issued a full refund, which should appear on your statement within five business days.",
+  "ja": "全額を返金いたしました。5営業日以内に明細に反映される見込みです。",
+  "key": "within five business days",
+  "distractors": [
+   "until five business days",
+   "by five business days",
+   "during five business days"
+  ],
+  "note": "within ～ は「～以内に」。期間の長さを示すときに使います。by は「～までに」で日付と組み合わせます（by Friday）。should で「見込み」を表し、断言を避けています。",
+  "pron": "business は2音節で「ビズネス」（真ん中の i は発音しない）。名詞の refund は最初の re を強く「リーファンド」。within は後ろの thin を強く言います。"
+ },
+ {
+  "id": "pe-68",
+  "category": "謝罪・クレーム対応",
+  "level": 3,
+  "en": "This should never have happened, and we're taking steps to make sure it doesn't happen again.",
+  "ja": "本来あってはならないことでした。再発防止の対策を講じています。",
+  "key": "should never have happened",
+  "distractors": [
+   "must never have happened",
+   "should never happened",
+   "should have never happen"
+  ],
+  "note": "should have ＋過去分詞で「～すべきではなかったのに起きた」と過去の出来事を後悔・反省します。must have は「～したに違いない」という推量なので意味が変わります。",
+  "pron": "should never have は「シュッネヴァラヴ」と弱くつなげ、never を強く。happened は最初の hap を強く「ハプンド」と2音節です。"
+ },
+ {
+  "id": "pe-69",
+  "category": "謝罪・クレーム対応",
+  "level": 3,
+  "en": "While I can't offer a refund, I'd be happy to extend your subscription by two months.",
+  "ja": "返金はいたしかねますが、ご契約期間を2か月延長させていただきます。",
+  "key": "by two months",
+  "distractors": [
+   "with two months",
+   "of two months",
+   "at two months"
+  ],
+  "note": "extend A by ～ は「A を～だけ延長する」で、by は差・量を表します。While ～ でできないことを先に認め、代わりにできることを示すと、断りでも誠意が伝わります。",
+  "pron": "subscription は scrip を強く「サブスクリプション」。extend は後ろの tend を強く言います。months は th の後に s が続く難しい音で、「マンス」と簡略化しても通じます。"
+ },
+ {
+  "id": "pe-70",
+  "category": "謝罪・クレーム対応",
+  "level": 3,
+  "en": "I take full responsibility for the delay, and we've added a second review step going forward.",
+  "ja": "遅延の責任はすべて私にあります。今後は確認の工程を一つ追加しました。",
+  "key": "responsibility for",
+  "distractors": [
+   "responsibility of",
+   "responsible for",
+   "responsibility to"
+  ],
+  "note": "take responsibility for ～ で「～の責任を取る」。責任を認めたうえで、具体的な再発防止策（going forward＝今後は）を示すのがクレーム対応の基本です。",
+  "pron": "responsibility は bil を一番強く「リスパンサビリティ」。delay は後ろの lay を強く「ディレイ」。going forward はつなげて「ゴウイングフォーワード」です。"
+ },
+ {
+  "id": "pe-71",
+  "category": "出張・来客対応",
+  "level": 1,
+  "en": "Hi, I have a reservation under the name Tanaka.",
+  "ja": "こんにちは、田中の名前で予約しています。",
+  "key": "under the name",
+  "distractors": [
+   "for the name",
+   "at the name",
+   "on the name"
+  ],
+  "note": "ホテルやレストランで予約名を伝えるときは under the name ～。I have a reservation for two under Tanaka. のように the name を省くこともあります。",
+  "pron": "reservation は va を強く「レザヴェイション」。under the name は「アンダザネイム」と弱くつなげ、名前の部分をはっきり言います。"
+ },
+ {
+  "id": "pe-72",
+  "category": "出張・来客対応",
+  "level": 1,
+  "en": "Welcome to our office. Can I get you something to drink?",
+  "ja": "ようこそお越しくださいました。何かお飲み物はいかがですか。",
+  "key": "get you",
+  "distractors": [
+   "take you",
+   "bring for you",
+   "get for you"
+  ],
+  "note": "Can I get you ～? は「～をお持ちしましょうか」と来客をもてなす定番です。続けて We have coffee, tea, or water. と選択肢を示すと答えやすくなります。",
+  "pron": "get you は「ゲッチュ」とつなげます。something to drink は「サムスィントゥドリンク」で、drink を強く言います。office は最初の of を強く言います。"
+ },
+ {
+  "id": "pe-73",
+  "category": "出張・来客対応",
+  "level": 1,
+  "en": "Did you have any trouble finding the office?",
+  "ja": "オフィスの場所はすぐに分かりましたか。",
+  "key": "trouble finding",
+  "distractors": [
+   "trouble to find",
+   "trouble find",
+   "trouble found"
+  ],
+  "note": "have trouble ～ing で「～するのに苦労する」。来客を迎えたときの気遣いの一言です。Was it easy to find us? とも言えます。",
+  "pron": "trouble は最初の trou を強く「トラブル」、ou は「ア」の音。Did you は「ディジュ」とつなげます。finding は「ファインディング」です。"
+ },
+ {
+  "id": "pe-74",
+  "category": "出張・来客対応",
+  "level": 1,
+  "en": "I'm here to see Ms. Johnson. I have a 3 p.m. appointment.",
+  "ja": "Johnson 様にお会いしに参りました。午後3時にお約束しています。",
+  "key": "here to see",
+  "distractors": [
+   "here for see",
+   "here to meeting",
+   "here seeing"
+  ],
+  "note": "受付で訪問相手を伝える定番の言い方です。I'm here to see ～ の後に名前、続けて約束の時間を言うと話が早く進みます。",
+  "pron": "Ms. は「ミズ」で、語尾は濁った [z]。appointment は point を強く「アポイントメント」。here to see は「ヒアトゥスィー」と流れるように言います。"
+ },
+ {
+  "id": "pe-75",
+  "category": "出張・来客対応",
+  "level": 2,
+  "en": "Could you recommend a good place for dinner near the hotel?",
+  "ja": "ホテルの近くで夕食におすすめの店はありますか。",
+  "key": "near the hotel",
+  "distractors": [
+   "near from the hotel",
+   "near to hotel",
+   "nearby of the hotel"
+  ],
+  "note": "near は前置詞としてそのまま名詞を取り、from は不要です。nearby は副詞・形容詞なので of を付けません（a restaurant nearby）。",
+  "pron": "hotel は後ろの tel を強く「ホウテル」。recommend は最後の mend を強く「レコメンド」。near the は「ニアザ」とつなげます。"
+ },
+ {
+  "id": "pe-76",
+  "category": "出張・来客対応",
+  "level": 2,
+  "en": "My flight was delayed, so I'll be about 30 minutes late.",
+  "ja": "飛行機が遅れたので、30分ほど遅れて到着します。",
+  "key": "about 30 minutes late",
+  "distractors": [
+   "late about 30 minutes",
+   "about 30 minutes later",
+   "about late 30 minutes"
+  ],
+  "note": "遅刻の長さは「時間＋late」の順で言います。later は「（今から）～後に」の意味になるので不可です。早めに連絡し、理由と見込み時間を伝えるのがマナーです。",
+  "pron": "thirty は「サーディ」と th を [θ]、t ははじく音。delayed は後ろの layed を強く言います。minutes は最初の min を強く「ミニッツ」です。"
+ },
+ {
+  "id": "pe-77",
+  "category": "出張・来客対応",
+  "level": 2,
+  "en": "Let me show you around the office before the meeting starts.",
+  "ja": "会議が始まる前に、オフィスをご案内します。",
+  "key": "show you around",
+  "distractors": [
+   "show around you",
+   "show you about",
+   "show to you around"
+  ],
+  "note": "show 人 around ～ は「人に～を案内して回る」。人は show の直後に置きます。案内の後は Here's the conference room. のように一言ずつ説明します。",
+  "pron": "show you around はつなげて「ショウユアラウンド」、around の round を強く。starts は語尾 [rts] を母音なしで言います。"
+ },
+ {
+  "id": "pe-78",
+  "category": "出張・来客対応",
+  "level": 3,
+  "en": "My connecting flight was canceled. Could you rebook me on the earliest available flight?",
+  "ja": "乗り継ぎ便が欠航になりました。一番早く乗れる便に振り替えていただけますか。",
+  "key": "earliest available flight",
+  "distractors": [
+   "early available flight",
+   "most early available flight",
+   "earliest possible flights"
+  ],
+  "note": "「一番早い便」は最上級の earliest。rebook 人 on 〈便〉 で振替を頼みます。米国式の綴りは canceled（l は1つ）。",
+  "pron": "earliest は最初の ear を強く「アーリエスト」、口をあまり開けない [ɝː]。available は va を強く「アヴェイラブル」。canceled は最初の can を強く言います。"
+ },
+ {
+  "id": "pe-79",
+  "category": "出張・来客対応",
+  "level": 3,
+  "en": "There seems to be a mix-up with my reservation. I booked a non-smoking room for three nights.",
+  "ja": "予約に手違いがあるようです。禁煙室を3泊で予約しました。",
+  "key": "a mix-up",
+  "distractors": [
+   "a mix-out",
+   "a mixed",
+   "a missing-up"
+  ],
+  "note": "mix-up は「手違い・取り違え」という名詞。There seems to be ～ で、相手を責めずに問題を指摘できます。続けて予約内容を具体的に伝えると対応が早くなります。",
+  "pron": "名詞の mix-up は最初の mix を強く「ミクサップ」とつなげます。seems to be は「スィームズトゥビ」。three の th は [θ] です。"
+ },
+ {
+  "id": "pe-80",
+  "category": "出張・来客対応",
+  "level": 3,
+  "en": "We've arranged a car to pick you up at the airport, so please send me your flight details.",
+  "ja": "空港までお迎えの車を手配しましたので、便の詳細をお知らせください。",
+  "key": "pick you up",
+  "distractors": [
+   "pick up you",
+   "pick you",
+   "take you up"
+  ],
+  "note": "代名詞を目的語にするときは pick you up の語順で、pick up you にはしません。来客の送迎を手配したことを伝え、必要な情報を頼む場面です。",
+  "pron": "pick you up はつなげて「ピキュアップ」、up を強めに。arranged は後ろの ranged を強く言います。airport は最初の air を強く言います。"
  }
 ]

@@ -14,15 +14,34 @@ import json
 import pathlib
 import re
 
-CATEGORIES = [
-    "朝会・スクラム", "Slack・チャット", "報告・メール", "コードレビュー", "会議・調整",
-    "見積もり・スケジュール", "要件・仕様確認", "リリース・デプロイ", "障害対応",
-    "設計・技術議論", "顧客対応", "1on1・キャリア",
-]
+# コース（track）ごとの分野。各教材の track は分野から決まる（JSON には書かない）。
+TRACKS = {
+    "it": {
+        "title": "IT ポジション",
+        "desc": "エンジニア・SRE・QA・PM・データ・セキュリティなど、IT 職の現場で使う英語。",
+        "categories": [
+            "朝会・スクラム", "Slack・チャット", "報告・メール", "コードレビュー", "会議・調整",
+            "見積もり・スケジュール", "要件・仕様確認", "リリース・デプロイ", "障害対応",
+            "設計・技術議論", "顧客対応", "1on1・キャリア",
+            "SRE・インフラ", "QA・テスト", "PM・プロダクト", "データ・分析", "セキュリティ", "面接・自己紹介",
+        ],
+    },
+    "business": {
+        "title": "ビジネス英語",
+        "desc": "職種を問わず使う、メール・電話・会議・プレゼン・交渉・社外対応の英語。",
+        "categories": [
+            "ビジネスメール", "電話・オンライン会議", "プレゼン", "交渉・商談",
+            "雑談・ネットワーキング", "依頼・社内調整", "謝罪・クレーム対応", "出張・来客対応",
+        ],
+    },
+}
+CATEGORIES = [c for t in TRACKS.values() for c in t["categories"]]
+TRACK_OF = {c: key for key, t in TRACKS.items() for c in t["categories"]}
 LEVELS = (1, 2, 3)
-WRITING_FORMATS = ("slack", "email", "pr_comment", "ticket")
+WRITING_FORMATS = ("slack", "email", "pr_comment", "ticket", "doc")
+PASSAGE_TYPES = ("dialogue", "email", "slack", "document", "presentation")
 ID_RE = re.compile(r"^[a-z]{2}-\d{2,3}$")
-FILES = ("phrases", "scenarios", "writing", "speaking")
+FILES = ("lessons", "phrases", "scenarios", "writing", "speaking")
 
 
 class ContentError(Exception):
@@ -129,7 +148,71 @@ def check_speaking(s, problems):
         problems.append(f"{iid}: model_answer は60語までにしてください（話す練習のため）")
 
 
-CHECKS = {"phrases": check_phrase, "scenarios": check_scenario,
+def check_lesson(le, problems):
+    """テキスト（レッスン）。本文・表現・文法・語彙・確認問題を持つ。"""
+    iid = le.get("id")
+    for k in ("title", "goal"):
+        if not _text(le.get(k), 120):
+            problems.append(f"{iid}: {k} がありません（120字まで）")
+    if not _text(le.get("intro"), 600):
+        problems.append(f"{iid}: intro がありません（600字まで）")
+    pa = le.get("passage")
+    text = ""
+    if not isinstance(pa, dict) or pa.get("type") not in PASSAGE_TYPES:
+        problems.append(f"{iid}: passage.type は {PASSAGE_TYPES} のいずれかです")
+    else:
+        if "title" in pa and pa["title"] is not None and not _text(pa["title"], 160):
+            problems.append(f"{iid}: passage.title が空です")
+        lines = pa.get("lines")
+        if not isinstance(lines, list) or not 4 <= len(lines) <= 16:
+            problems.append(f"{iid}: passage.lines は4〜16行です")
+        else:
+            for n, ln in enumerate(lines):
+                if not isinstance(ln, dict) or not _text(ln.get("en"), 600) or not _text(ln.get("ja"), 600):
+                    problems.append(f"{iid}: passage.lines[{n}] に en と ja が必要です")
+                elif pa["type"] == "dialogue" and not _text(ln.get("speaker"), 40):
+                    problems.append(f"{iid}: 会話の passage.lines[{n}] に speaker が必要です")
+            text = " ".join(ln.get("en", "") for ln in lines if isinstance(ln, dict)).lower()
+            words = len(text.split())
+            if not 50 <= words <= 400:
+                problems.append(f"{iid}: 本文は50〜400語にしてください（現在 {words} 語）")
+    ex = le.get("expressions")
+    if not isinstance(ex, list) or not 3 <= len(ex) <= 6:
+        problems.append(f"{iid}: expressions は3〜6個です")
+    else:
+        for n, e in enumerate(ex):
+            if not isinstance(e, dict) or not all(_text(e.get(k), 300) for k in ("en", "ja", "note")):
+                problems.append(f"{iid}: expressions[{n}] に en・ja・note が必要です")
+            elif text and e["en"].lower().rstrip(".!?") not in text:
+                problems.append(f"{iid}: expressions[{n}]「{e['en']}」が本文にありません")
+    gr = le.get("grammar")
+    if not isinstance(gr, dict) or not _text(gr.get("title"), 80) or not _text(gr.get("explain"), 800):
+        problems.append(f"{iid}: grammar に title と explain が必要です")
+    else:
+        exs = gr.get("examples")
+        if not isinstance(exs, list) or not 2 <= len(exs) <= 4 or not all(
+                isinstance(x, dict) and _text(x.get("en"), 300) and _text(x.get("ja"), 300) for x in exs):
+            problems.append(f"{iid}: grammar.examples は en・ja を持つ2〜4個です")
+    vo = le.get("vocab")
+    if not isinstance(vo, list) or not 4 <= len(vo) <= 10 or not all(
+            isinstance(v, dict) and _text(v.get("en"), 80) and _text(v.get("ja"), 120) for v in vo):
+        problems.append(f"{iid}: vocab は en・ja を持つ4〜10個です")
+    ck = le.get("check")
+    if not isinstance(ck, list) or not 2 <= len(ck) <= 4:
+        problems.append(f"{iid}: check は2〜4問です")
+    else:
+        for n, q in enumerate(ck):
+            ch = q.get("choices") if isinstance(q, dict) else None
+            ok = (isinstance(q, dict) and _text(q.get("q"), 300) and _text(q.get("why"), 400)
+                  and isinstance(ch, list) and 3 <= len(ch) <= 4 and all(_text(c, 200) for c in ch)
+                  and len(set(ch)) == len(ch)
+                  and isinstance(q.get("answer"), int) and not isinstance(q.get("answer"), bool)
+                  and 0 <= q["answer"] < len(ch))
+            if not ok:
+                problems.append(f"{iid}: check[{n}] は q・choices(3〜4)・answer(番号)・why が必要です")
+
+
+CHECKS = {"lessons": check_lesson, "phrases": check_phrase, "scenarios": check_scenario,
           "writing": check_writing, "speaking": check_speaking}
 
 
@@ -164,6 +247,9 @@ def load_content(directory) -> dict:
     problems = validate(data)
     if problems:
         raise ContentError(problems)
+    for items in data.values():
+        for item in items:
+            item["track"] = TRACK_OF[item["category"]]
     return data
 
 

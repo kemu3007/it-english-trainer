@@ -1,8 +1,8 @@
 {
   "name": "it-english-coach",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayName": "IT英語コーチ",
-  "description": "IT の現場で使う英語を、段階別のステップで練習する。英作文・ライティング・発音・スピーキングは AI（Haiku）が採点する",
+  "description": "IT ポジションとビジネス英語の 2 コース。テキストで読んで学び、段階別のステップで練習する。英作文・ライティング・発音・スピーキングは AI（Haiku）が採点する",
   "author": "local",
   "tags": ["english", "learning"],
   "permissions": {

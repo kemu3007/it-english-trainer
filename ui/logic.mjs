@@ -62,7 +62,7 @@ export function pickMime(isSupported) {
  return '';
 }
 
-export const FORMAT_LABEL = { slack: 'Slack', email: 'メール', pr_comment: 'PR レビュー', ticket: 'チケット' };
+export const FORMAT_LABEL = { slack: 'Slack', email: 'メール', pr_comment: 'PR レビュー', ticket: 'チケット', doc: '文書' };
 export const VERDICT_LABEL = { good: 'よくできました', ok: '合格', retry: 'もう一度' };
 
 export function errorText(e) {
